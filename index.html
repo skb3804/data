@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B tv 부산DATA방송 | 부산 지역 맞춤형 공공데이터 AI 분석·보도 플랫폼</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Chart.js for crisp broadcast-ready data charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                        mono: ['Inter', 'monospace'],
+                    },
+                    colors: {
+                        silver: {
+                            50: '#F8FAFC',
+                            100: '#F1F5F9',
+                            200: '#E2E8F0',
+                            300: '#CBD5E1',
+                            400: '#94A3B8',
+                            500: '#64748B',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1E293B',
+                            900: '#0F172A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(180deg, #E8EDF3 0%, #F1F4F8 50%, #E5EAF0 100%);
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        /* Custom Metallic Silver Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E2E8F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B8C2CE;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        /* Sleek Silver Metallic Glass Panel */
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 247, 250, 0.92) 100%);
+            backdrop-filter: blur(14px);
+            border: 1px solid #D5DCE4;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+        .silver-header {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F2F5F9 100%);
+            border-bottom: 1px solid #CBD5E1;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+        }
+        .btv-logo-badge {
+            background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
+            box-shadow: 0 3px 10px rgba(225, 29, 72, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+        }
+        .pulse-dot {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .district-tile {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .district-tile:hover {
+            transform: translateY(-3px) scale(1.02);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-slate-700 selection:text-white">
+
+    <!-- Top Silver Broadcast Control Header -->
+    <header class="sticky top-0 z-40 silver-header px-4 lg:px-6 py-3">
+        <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-4">
+            <!-- B tv Logo + Title & Live Status -->
+            <div class="flex items-center gap-3">
+                <!-- B tv Official Style Logo -->
+                <div class="btv-logo-badge px-3 py-1.5 rounded-xl flex items-baseline gap-0.5 select-none shrink-0 border border-rose-400/40">
+                    <span class="font-mono font-black text-xl sm:text-2xl tracking-tighter text-white leading-none">B</span>
+                    <span class="font-mono font-extrabold text-xs sm:text-sm tracking-tight text-rose-100 leading-none">tv</span>
+                </div>
+
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-black tracking-tight text-slate-900">
+                            부산<span class="text-slate-600">DATA</span>방송
+                        </h1>
+                        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200/80 text-slate-700 border border-slate-300">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+                            공공데이터 실시간 수집 중
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-medium">부산 16개 구·군 인구소멸 · 재정집행 · 생활현안 AI 데이터 저널리즘 허브</p>
+                </div>
+            </div>
+
+            <!-- Category Mode Switcher (Silver Metallic Pill) -->
+            <div class="flex items-center bg-slate-200/90 p-1 rounded-xl border border-slate-300/90 overflow-x-auto max-w-full shadow-inner">
+                <button onclick="switchMode('extinction')" id="btn-mode-extinction" class="mode-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-slate-800 text-white shadow-sm">
+                    <i class="fa-solid fa-person-cane mr-1.5"></i>인구소멸 위험지수
+                </button>
+                <button onclick="switchMode('budget')" id="btn-mode-budget" class="mode-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                    <i class="fa-solid fa-coins mr-1.5"></i>구·군 예산 집행률
+                </button>
+                <button onclick="switchMode('welfare')" id="btn-mode-welfare" class="mode-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                    <i class="fa-solid fa-hand-holding-heart mr-1.5"></i>복지·민생 지표
+                </button>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2">
+                <span id="last-updated" class="hidden xl:inline text-xs text-slate-500 font-mono mr-2">SYNC: 2026.12.03 12:52</span>
+                <button onclick="simulateDataSync()" class="px-3 py-2 rounded-xl bg-gradient-to-b from-white to-slate-100 hover:to-slate-200 text-slate-700 text-xs font-bold border border-slate-300 shadow-xs transition flex items-center gap-1.5">
+                    <i id="sync-icon" class="fa-solid fa-rotate text-slate-600"></i>
+                    <span>데이터 갱신</span>
+                </button>
+                <button onclick="openBroadcastCGModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-slate-800 via-slate-700 to-rose-700 hover:from-slate-900 hover:to-rose-600 text-white text-xs font-bold shadow-md transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-tv"></i>
+                    <span>방송용 Full CG 생성</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Ticker Bar (Silver Metallic Strip) -->
+    <div class="bg-slate-200/75 border-b border-slate-300/80 px-4 py-2">
+        <div class="max-w-[1600px] mx-auto flex items-center gap-3 overflow-hidden">
+            <span class="shrink-0 px-2 py-0.5 rounded bg-rose-600 text-white text-[11px] font-bold tracking-wider uppercase shadow-2xs">
+                B tv AI ALERT
+            </span>
+            <div class="text-xs font-semibold text-slate-700 truncate flex-1" id="ticker-text">
+                [AI 탐지] 영도구·서구·동구 인구소멸위험지수 0.35 미만 '소멸고위험' 진입 심화 ·· 사하구 2026년 4분기 복지·민생 예산 집행률 84.2% 기록 ·· 강서구 청년 순유입 부산 1위 유지
+            </div>
+            <div class="hidden md:flex items-center gap-2 text-[11px] text-slate-500 font-medium shrink-0">
+                <span>출처: 행정안전부 · KOSIS · 지방재정365 · 부산시 공공데이터포털</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Dashboard -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto p-4 lg:p-6 space-y-6">
+
+        <!-- KPI Summary Row (4 Cards) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" id="kpi-container">
+            <!-- Dynamically populated by JS based on active mode -->
+        </section>
+
+        <!-- Center Split Grid: Left (Busan 16 Districts Visual Map & Table) + Right (Deep Charts & AI Reporter Engine) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Left Column (7 cols): Interactive Busan 16 Districts Hex/Tile Map & Ranking -->
+            <div class="lg:col-span-7 space-y-6">
+                <!-- Interactive Busan District Matrix Map -->
+                <div class="glass-panel rounded-2xl p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-map-location-dot text-slate-600"></i>
+                                <span id="map-title">부산광역시 16개 구·군 인구소멸 위험 현황</span>
+                            </h2>
+                            <p class="text-xs text-slate-500 mt-0.5">자치구를 클릭하면 우측 AI 리포트와 상세 추이 차트가 즉시 연동됩니다.</p>
+                        </div>
+                        <!-- Legend -->
+                        <div class="flex items-center gap-3 text-[11px] font-semibold bg-slate-200/70 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-300" id="map-legend">
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>고위험(&lt;0.35)</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>위험진입(0.35~0.5)</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-600"></span>주의(0.5~0.8)</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>양호(&gt;0.8)</span>
+                        </div>
+                    </div>
+
+                    <!-- Geographic-inspired Grid Layout of Busan's 16 Districts -->
+                    <div class="bg-slate-200/50 rounded-xl p-4 border border-slate-300/80 shadow-inner">
+                        <!-- Age Group Sub-Filter Bar (Visible in Extinction Mode) -->
+                        <div id="age-filter-bar" class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-300/80">
+                            <span class="text-[11px] font-extrabold text-slate-700 flex items-center gap-1.5">
+                                <i class="fa-solid fa-layer-group text-slate-600"></i>
+                                <span>연령대별 지표 보기:</span>
+                            </span>
+                            <div class="flex flex-wrap items-center gap-1">
+                                <button onclick="setAgeFilter('all')" id="age-btn-all" class="age-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-white shadow-2xs transition">
+                                    종합 소멸지수
+                                </button>
+                                <button onclick="setAgeFilter('youthChild')" id="age-btn-youthChild" class="age-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
+                                    유소년(0~14세)
+                                </button>
+                                <button onclick="setAgeFilter('youngAdult')" id="age-btn-youngAdult" class="age-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
+                                    청년(15~39세)
+                                </button>
+                                <button onclick="setAgeFilter('middleAged')" id="age-btn-middleAged" class="age-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
+                                    중장년(40~64세)
+                                </button>
+                                <button onclick="setAgeFilter('senior')" id="age-btn-senior" class="age-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
+                                    고령(65세+)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-2.5 sm:gap-3" id="busan-grid-map">
+                            <!-- 16 Districts rendered via JS in geographical order -->
+                        </div>
+                    </div>
+
+                    <!-- Quick District Filter / Search Bar -->
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
+                        <div class="flex items-center gap-2 text-xs text-slate-600">
+                            <i class="fa-solid fa-circle-info text-slate-600"></i>
+                            <span>현재 선택 지역: <strong id="selected-district-badge" class="text-slate-900 font-extrabold text-sm ml-1">영도구</strong></span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="selectExtremeDistrict('worst')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+                                최위험 지역 바로가기
+                            </button>
+                            <button onclick="selectExtremeDistrict('best')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">
+                                최우수 지역 바로가기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparative Bar Chart Panel -->
+                <div class="glass-panel rounded-2xl p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-chart-column text-slate-600"></i>
+                                <span id="bar-chart-title">16개 구·군 지표 비교 분석 (인구연령 구성 반영)</span>
+                            </h3>
+                            <p class="text-xs text-slate-500">막대 높이는 지표 크기를, 내부 색상 분할은 각 구·군의 연령대별 인구 비중을 반영합니다.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="hidden sm:flex items-center gap-2 text-[10px] font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
+                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>유소년</span>
+                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-600"></span>청년</span>
+                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-500"></span>중장년</span>
+                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-600"></span>고령</span>
+                            </div>
+                            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-200/80 text-slate-800 border border-slate-300" id="avg-badge">부산 평균: 0.440</span>
+                        </div>
+                    </div>
+                    <div class="h-64 w-full relative">
+                        <canvas id="districtComparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column (5 cols): Selected District Deep-Dive & Gemini AI Newsroom Agent -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <!-- Selected District Trend & Breakdown Card -->
+                <div class="glass-panel rounded-2xl p-5">
+                    <div class="flex items-start justify-between gap-2 mb-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="detail-status-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500 text-white">소멸고위험</span>
+                                <span class="text-xs text-slate-400 font-mono" id="detail-code">BUSAN-04</span>
+                            </div>
+                            <h2 class="text-xl font-black text-slate-900 mt-1.5" id="detail-district-name">영도구 상세 데이터 브리핑</h2>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-black text-slate-800 font-mono" id="detail-main-metric">0.268</div>
+                            <div class="text-[11px] text-slate-500 font-medium" id="detail-metric-label">인구소멸위험지수</div>
+                        </div>
+                    </div>
+
+                    <!-- 3 Sub-metrics Grid -->
+                    <div class="grid grid-cols-3 gap-2.5 mb-4" id="detail-submetrics">
+                        <!-- Populated dynamically -->
+                    </div>
+
+                    <!-- Age Group Composition Bar & Breakdown -->
+                    <div class="bg-slate-100/90 rounded-xl p-3.5 border border-slate-200 mb-4" id="age-composition-panel">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-users-viewfinder text-slate-600"></i>
+                                <span>연령별 인구 구성비 (세대 구조)</span>
+                            </span>
+                            <span class="text-[11px] text-slate-600 font-bold font-mono" id="age-total-pop">총인구: 105,420명</span>
+                        </div>
+                        <!-- Stacked Horizontal Bar -->
+                        <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-200 mb-2.5" id="age-stacked-bar">
+                            <!-- Populated dynamically -->
+                        </div>
+                        <!-- 4 Age Tiers Legend & Values -->
+                        <div class="grid grid-cols-4 gap-1.5 text-center" id="age-breakdown-grid">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- 5-Year Trend Line Chart -->
+                    <div class="bg-slate-100/90 rounded-xl p-3 border border-slate-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-slate-700" id="trend-chart-title">최근 5개년 추이 및 AI 예측 (2022~2026)</span>
+                            <span class="text-[11px] text-slate-600 font-bold font-mono">AI Forecast</span>
+                        </div>
+                        <div class="h-44 w-full relative">
+                            <canvas id="districtTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gemini AI Data Journalism Agent Panel -->
+                <div class="glass-panel rounded-2xl p-5 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-slate-200 border border-slate-300 flex items-center justify-center text-slate-700">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">AI 데이터 저널리즘 자동 취재 에이전트</h3>
+                                <p class="text-[11px] text-slate-500">선택 데이터 기반 방송 리포트·숏폼 대본·인사이트 즉시 생성</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Format Tabs -->
+                    <div class="grid grid-cols-3 gap-1.5 bg-slate-200/80 p-1 rounded-xl border border-slate-300 mb-3">
+                        <button onclick="setAiFormat('report')" id="ai-tab-report" class="ai-tab py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white shadow-xs transition">
+                            앵커·리포트 원고
+                        </button>
+                        <button onclick="setAiFormat('shortform')" id="ai-tab-shortform" class="ai-tab py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                            35초 숏폼 대본
+                        </button>
+                        <button onclick="setAiFormat('insight')" id="ai-tab-insight" class="ai-tab py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                            심층 원인·정책 분석
+                        </button>
+                    </div>
+
+                    <!-- Custom Prompt / Angle Input -->
+                    <div class="flex gap-2 mb-3">
+                        <input type="text" id="ai-angle-input" placeholder="취재 관점 입력 (예: 청년 유출 대책 중심, 복지 예산 불용액 지적...)"
+                            class="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-600 shadow-2xs">
+                        <button onclick="generateAiJournalism()" id="btn-generate-ai" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition shrink-0 flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-bolt text-amber-400"></i>
+                            <span>AI 생성</span>
+                        </button>
+                    </div>
+
+                    <!-- AI Generated Output Box -->
+                    <div class="bg-white rounded-xl p-3.5 border border-slate-300/80 min-h-[210px] max-h-[290px] overflow-y-auto relative shadow-inner">
+                        <div id="ai-loading" class="hidden absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center gap-2 z-10">
+                            <i class="fa-solid fa-circle-notch fa-spin text-slate-700 text-2xl"></i>
+                            <span class="text-xs text-slate-700 font-bold">Gemini AI가 공공데이터를 분석해 기사화하고 있습니다...</span>
+                        </div>
+                        <div id="ai-output-content" class="text-xs sm:text-[13px] leading-relaxed text-slate-800 whitespace-pre-line font-medium">
+                            <!-- Initial pre-generated broadcast script populated on load -->
+                        </div>
+                    </div>
+
+                    <!-- Copy & Export Actions -->
+                    <div class="mt-3 flex items-center justify-between gap-2">
+                        <span class="text-[11px] text-slate-500 font-medium" id="ai-word-count">분량: 약 280자 (방송 45초 분량)</span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="copyAiScript()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold border border-slate-300 transition flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy text-slate-500"></i>
+                                <span>원고 복사</span>
+                            </button>
+                            <button onclick="openBroadcastCGModal(true)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-desktop text-rose-400"></i>
+                                <span>CG 카드화</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Broadcast Full CG Preview Modal -->
+    <div id="cg-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-300 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl">
+            <div class="px-5 py-3.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="btv-logo-badge px-2 py-0.5 rounded text-white text-xs font-black font-mono">B tv</span>
+                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900">부산DATA방송 송출용 Full CG 자동 조립기</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleCgTheme()" id="btn-cg-theme" class="px-3 py-1 rounded-lg bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 border border-slate-300">
+                        <i class="fa-solid fa-palette mr-1 text-rose-500"></i>배경 스타일 전환 (<span id="cg-theme-name">따뜻한 미담 톤</span>)
+                    </button>
+                    <button onclick="closeBroadcastCGModal()" class="w-8 h-8 rounded-lg bg-white hover:bg-rose-500 text-slate-600 hover:text-white border border-slate-300 flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 16:9 Aspect Ratio Broadcast Graphic Canvas -->
+            <div class="p-4 sm:p-6 bg-slate-200/70 flex justify-center">
+                <div id="cg-canvas" class="w-full aspect-video rounded-xl overflow-hidden shadow-xl relative flex flex-col justify-between p-6 sm:p-8 transition-all duration-300"
+                     style="background: linear-gradient(135deg, #FFF7ED 0%, #FFE4E6 55%, #CCFBF1 100%); color: #1E293B;">
+                    
+                    <!-- Decorative Soft Waves & Accents -->
+                    <div id="cg-deco-1" class="absolute -bottom-12 -right-12 w-64 h-64 rounded-full bg-rose-400/20 pointer-events-none"></div>
+                    <div id="cg-deco-2" class="absolute top-6 right-8 w-24 h-24 rounded-full bg-teal-400/20 pointer-events-none"></div>
+
+                    <!-- CG Top Badge & B tv Watermark -->
+                    <div class="flex items-center justify-between relative z-10">
+                        <span id="cg-badge" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-white shadow-md"
+                              style="background: linear-gradient(90deg, #F43F5E, #14B8A6);">
+                            B tv 부산DATA방송 브리핑
+                        </span>
+                        <span id="cg-source-tag" class="text-xs font-extrabold opacity-80 flex items-center gap-1.5">
+                            <span class="px-1.5 py-0.5 rounded bg-rose-600 text-white font-mono text-[10px]">B tv</span>
+                            <span>부산DATA방송 · 공공데이터 분석</span>
+                        </span>
+                    </div>
+
+                    <!-- CG Main Grid: Left 3 Summary Cards + Right Big Visual Metric Box -->
+                    <div class="grid grid-cols-12 gap-4 sm:gap-6 items-center my-auto relative z-10">
+                        <!-- Left 7 Cols: Headline & 3 White Cards -->
+                        <div class="col-span-12 sm:col-span-7 space-y-3">
+                            <h2 id="cg-headline" class="text-xl sm:text-2xl md:text-3xl font-black leading-tight tracking-tight">
+                                영도구 인구소멸위험지수 0.268<br>부산 16개 구·군 중 가장 심각
+                            </h2>
+                            <div class="space-y-2 pt-1">
+                                <div id="cg-card-1" class="bg-white/95 rounded-xl px-4 py-2.5 shadow-sm border border-rose-100 text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+                                    <span>65세 이상 고령인구 비중 32.4% 돌파</span>
+                                </div>
+                                <div id="cg-card-2" class="bg-white/95 rounded-xl px-4 py-2.5 shadow-sm border border-rose-100 text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                                    <span>2039 여성인구 감소세 지속… '소멸고위험' 심화</span>
+                                </div>
+                                <div id="cg-card-3" class="bg-white/95 rounded-xl px-4 py-2.5 shadow-sm border border-rose-100 text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-teal-500 shrink-0"></span>
+                                    <span>청년 정주여건 개선 및 맞춤형 예산 투입 시급</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right 5 Cols: Glassmorphism Metric Highlight Card -->
+                        <div class="col-span-12 sm:col-span-5">
+                            <div id="cg-right-box" class="bg-white/85 backdrop-blur-md rounded-2xl p-5 shadow-lg border border-white text-center space-y-2">
+                                <div class="text-xs font-bold uppercase tracking-wider text-rose-600" id="cg-box-sub">핵심 지표 요약</div>
+                                <div class="text-3xl sm:text-4xl font-black text-slate-900 font-mono" id="cg-box-value">0.268</div>
+                                <div class="text-xs sm:text-sm font-bold text-slate-600" id="cg-box-label">인구소멸위험지수 (고위험)</div>
+                                <div class="pt-2 border-t border-slate-200/80 flex justify-around text-xs">
+                                    <div>
+                                        <div class="text-slate-400">부산 평균</div>
+                                        <div class="font-extrabold text-slate-800" id="cg-box-avg">0.440</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-slate-400">전년 대비</div>
+                                        <div class="font-extrabold text-rose-600" id="cg-box-diff">-0.019</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CG Footer -->
+                    <div class="flex items-center justify-between text-[11px] font-semibold opacity-75 relative z-10">
+                        <span>자료: 행정안전부 · 통계청 KOSIS · 지방재정365</span>
+                        <span id="cg-date">2026. 12. 03 기준</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-5 py-3 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <p class="text-xs text-slate-500">팁: 방송 송출용 1920×1080 규격 비율로 자동 구성되었습니다. 화면 캡처 또는 NRCS 연동으로 즉시 활용 가능합니다.</p>
+                <button onclick="downloadCgAsPng()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-download"></i>
+                    <span>PNG 이미지로 저장</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-bold">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+            <span id="toast-message">작업이 완료되었습니다.</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. BUSAN 16 DISTRICTS PUBLIC DATASET (2026 Simulated Broadcast Dataset)
+        // =========================================================================
+        const busanDistricts = [
+            {
+                id: 'gangseo', name: '강서구', code: 'BUSAN-16', totalPop: '148,920명',
+                ageGroups: { youthChild: 18.2, youngAdult: 34.6, middleAged: 34.8, senior: 12.4 },
+                extinction: 0.912, extinctionDiff: '+0.024', elderlyRatio: '12.4%', youthFlow: '+3,420명',
+                extinctionTrend: [0.85, 0.87, 0.89, 0.90, 0.912],
+                budgetRate: 88.4, budgetTotal: '8,920억', welfareBudgetRatio: '34.2%', unspentEst: '4.1%',
+                budgetTrend: [82.1, 84.5, 86.0, 87.2, 88.4],
+                welfareScore: 86.5, vulnRatio: '6.8%', emergencySupport: '1,420건',
+                welfareTrend: [79, 81, 83, 85, 86.5]
+            },
+            {
+                id: 'buk', name: '북구', code: 'BUSAN-08', totalPop: '271,340명',
+                ageGroups: { youthChild: 10.4, youngAdult: 27.5, middleAged: 39.3, senior: 22.8 },
+                extinction: 0.432, extinctionDiff: '-0.021', elderlyRatio: '22.8%', youthFlow: '-1,180명',
+                extinctionTrend: [0.51, 0.49, 0.47, 0.45, 0.432],
+                budgetRate: 83.7, budgetTotal: '7,450억', welfareBudgetRatio: '58.4%', unspentEst: '6.2%',
+                budgetTrend: [79.0, 80.5, 81.8, 82.9, 83.7],
+                welfareScore: 78.2, vulnRatio: '11.4%', emergencySupport: '2,890건',
+                welfareTrend: [74, 75, 76.5, 77.4, 78.2]
+            },
+            {
+                id: 'geumjeong', name: '금정구', code: 'BUSAN-11', totalPop: '214,890명',
+                ageGroups: { youthChild: 8.9, youngAdult: 27.8, middleAged: 37.7, senior: 25.6 },
+                extinction: 0.398, extinctionDiff: '-0.018', elderlyRatio: '25.6%', youthFlow: '-940명',
+                extinctionTrend: [0.47, 0.45, 0.43, 0.41, 0.398],
+                budgetRate: 81.9, budgetTotal: '6,380억', welfareBudgetRatio: '53.1%', unspentEst: '7.4%',
+                budgetTrend: [77.5, 78.9, 80.1, 81.0, 81.9],
+                welfareScore: 76.8, vulnRatio: '10.9%', emergencySupport: '2,310건',
+                welfareTrend: [72, 73.5, 74.8, 75.9, 76.8]
+            },
+            {
+                id: 'gijang', name: '기장군', code: 'BUSAN-15', totalPop: '179,610명',
+                ageGroups: { youthChild: 15.8, youngAdult: 29.4, middleAged: 36.9, senior: 17.9 },
+                extinction: 0.784, extinctionDiff: '+0.011', elderlyRatio: '17.9%', youthFlow: '+1,650명',
+                extinctionTrend: [0.74, 0.75, 0.76, 0.77, 0.784],
+                budgetRate: 86.1, budgetTotal: '9,140억', welfareBudgetRatio: '36.8%', unspentEst: '5.3%',
+                budgetTrend: [80.2, 82.0, 83.8, 85.1, 86.1],
+                welfareScore: 84.0, vulnRatio: '8.1%', emergencySupport: '1,680건',
+                welfareTrend: [78, 80, 81.5, 82.8, 84.0]
+            },
+            {
+                id: 'sasang', name: '사상구', code: 'BUSAN-14', totalPop: '201,450명',
+                ageGroups: { youthChild: 8.7, youngAdult: 28.4, middleAged: 39.0, senior: 23.9 },
+                extinction: 0.415, extinctionDiff: '-0.022', elderlyRatio: '23.9%', youthFlow: '-1,050명',
+                extinctionTrend: [0.50, 0.48, 0.45, 0.43, 0.415],
+                budgetRate: 84.8, budgetTotal: '6,120억', welfareBudgetRatio: '54.9%', unspentEst: '5.8%',
+                budgetTrend: [79.8, 81.2, 82.5, 83.6, 84.8],
+                welfareScore: 79.5, vulnRatio: '12.1%', emergencySupport: '2,740건',
+                welfareTrend: [75, 76.2, 77.5, 78.4, 79.5]
+            },
+            {
+                id: 'busanjin', name: '부산진구', code: 'BUSAN-05', totalPop: '358,720명',
+                ageGroups: { youthChild: 9.2, youngAdult: 32.1, middleAged: 37.0, senior: 21.7 },
+                extinction: 0.512, extinctionDiff: '-0.009', elderlyRatio: '21.7%', youthFlow: '+420명',
+                extinctionTrend: [0.55, 0.54, 0.53, 0.52, 0.512],
+                budgetRate: 85.3, budgetTotal: '9,860억', welfareBudgetRatio: '56.2%', unspentEst: '5.1%',
+                budgetTrend: [81.0, 82.3, 83.5, 84.4, 85.3],
+                welfareScore: 81.4, vulnRatio: '11.2%', emergencySupport: '3,410건',
+                welfareTrend: [77, 78.2, 79.4, 80.5, 81.4]
+            },
+            {
+                id: 'dongnae', name: '동래구', code: 'BUSAN-06', totalPop: '273,910명',
+                ageGroups: { youthChild: 12.1, youngAdult: 27.6, middleAged: 39.2, senior: 21.1 },
+                extinction: 0.538, extinctionDiff: '-0.012', elderlyRatio: '21.1%', youthFlow: '+180명',
+                extinctionTrend: [0.58, 0.57, 0.56, 0.55, 0.538],
+                budgetRate: 86.5, budgetTotal: '6,890억', welfareBudgetRatio: '52.0%', unspentEst: '4.7%',
+                budgetTrend: [81.5, 83.0, 84.2, 85.4, 86.5],
+                welfareScore: 82.9, vulnRatio: '9.4%', emergencySupport: '2,150건',
+                welfareTrend: [79, 80.1, 81.2, 82.0, 82.9]
+            },
+            {
+                id: 'haeundae', name: '해운대구', code: 'BUSAN-09', totalPop: '381,200명',
+                ageGroups: { youthChild: 11.8, youngAdult: 28.5, middleAged: 39.3, senior: 20.4 },
+                extinction: 0.564, extinctionDiff: '-0.014', elderlyRatio: '20.4%', youthFlow: '-310명',
+                extinctionTrend: [0.62, 0.60, 0.59, 0.57, 0.564],
+                budgetRate: 87.2, budgetTotal: '1조 420억', welfareBudgetRatio: '51.5%', unspentEst: '4.5%',
+                budgetTrend: [82.4, 83.8, 85.0, 86.1, 87.2],
+                welfareScore: 83.6, vulnRatio: '9.8%', emergencySupport: '2,980건',
+                welfareTrend: [80, 81.0, 82.0, 82.9, 83.6]
+            },
+            {
+                id: 'saha', name: '사하구', code: 'BUSAN-10', totalPop: '296,540명',
+                ageGroups: { youthChild: 9.8, youngAdult: 27.6, middleAged: 39.2, senior: 23.4 },
+                extinction: 0.428, extinctionDiff: '-0.019', elderlyRatio: '23.4%', youthFlow: '-890명',
+                extinctionTrend: [0.50, 0.48, 0.46, 0.44, 0.428],
+                budgetRate: 84.2, budgetTotal: '8,310억', welfareBudgetRatio: '57.8%', unspentEst: '5.9%',
+                budgetTrend: [78.9, 80.4, 81.9, 83.1, 84.2],
+                welfareScore: 80.8, vulnRatio: '11.9%', emergencySupport: '3,120건',
+                welfareTrend: [76, 77.3, 78.6, 79.8, 80.8]
+            },
+            {
+                id: 'seo', name: '서구', code: 'BUSAN-02', totalPop: '103,810명',
+                ageGroups: { youthChild: 7.4, youngAdult: 25.1, middleAged: 37.7, senior: 29.8 },
+                extinction: 0.312, extinctionDiff: '-0.017', elderlyRatio: '29.8%', youthFlow: '-620명',
+                extinctionTrend: [0.38, 0.36, 0.34, 0.33, 0.312],
+                budgetRate: 80.4, budgetTotal: '4,520억', welfareBudgetRatio: '59.1%', unspentEst: '8.1%',
+                budgetTrend: [76.2, 77.4, 78.5, 79.5, 80.4],
+                welfareScore: 74.5, vulnRatio: '14.2%', emergencySupport: '2,190건',
+                welfareTrend: [70, 71.2, 72.4, 73.5, 74.5]
+            },
+            {
+                id: 'yeonje', name: '연제구', code: 'BUSAN-13', totalPop: '205,430명',
+                ageGroups: { youthChild: 11.4, youngAdult: 29.3, middleAged: 38.5, senior: 20.8 },
+                extinction: 0.549, extinctionDiff: '-0.008', elderlyRatio: '20.8%', youthFlow: '+290명',
+                extinctionTrend: [0.58, 0.57, 0.56, 0.55, 0.549],
+                budgetRate: 87.9, budgetTotal: '5,740억', welfareBudgetRatio: '52.8%', unspentEst: '4.2%',
+                budgetTrend: [83.1, 84.5, 85.8, 86.9, 87.9],
+                welfareScore: 84.3, vulnRatio: '9.1%', emergencySupport: '1,840건',
+                welfareTrend: [80.5, 81.5, 82.6, 83.5, 84.3]
+            },
+            {
+                id: 'suyeong', name: '수영구', code: 'BUSAN-12', totalPop: '174,680명',
+                ageGroups: { youthChild: 9.5, youngAdult: 31.2, middleAged: 37.2, senior: 22.1 },
+                extinction: 0.558, extinctionDiff: '-0.007', elderlyRatio: '22.1%', youthFlow: '+510명',
+                extinctionTrend: [0.58, 0.57, 0.57, 0.56, 0.558],
+                budgetRate: 86.8, budgetTotal: '5,190억', welfareBudgetRatio: '50.4%', unspentEst: '4.6%',
+                budgetTrend: [82.0, 83.2, 84.5, 85.7, 86.8],
+                welfareScore: 83.1, vulnRatio: '9.5%', emergencySupport: '1,720건',
+                welfareTrend: [79.5, 80.4, 81.3, 82.2, 83.1]
+            },
+            {
+                id: 'jung', name: '중구', code: 'BUSAN-01', totalPop: '38,620명',
+                ageGroups: { youthChild: 5.8, youngAdult: 27.4, middleAged: 36.3, senior: 30.5 },
+                extinction: 0.341, extinctionDiff: '-0.015', elderlyRatio: '30.5%', youthFlow: '-280명',
+                extinctionTrend: [0.40, 0.38, 0.37, 0.35, 0.341],
+                budgetRate: 79.6, budgetTotal: '3,180억', welfareBudgetRatio: '51.2%', unspentEst: '8.9%',
+                budgetTrend: [75.0, 76.2, 77.5, 78.6, 79.6],
+                welfareScore: 73.8, vulnRatio: '14.8%', emergencySupport: '1,340건',
+                welfareTrend: [69.5, 70.6, 71.8, 72.8, 73.8]
+            },
+            {
+                id: 'dong', name: '동구', code: 'BUSAN-03', totalPop: '86,910명',
+                ageGroups: { youthChild: 6.9, youngAdult: 26.2, middleAged: 36.8, senior: 30.1 },
+                extinction: 0.324, extinctionDiff: '-0.016', elderlyRatio: '30.1%', youthFlow: '-410명',
+                extinctionTrend: [0.39, 0.37, 0.35, 0.34, 0.324],
+                budgetRate: 82.5, budgetTotal: '4,690억', welfareBudgetRatio: '58.9%', unspentEst: '6.8%',
+                budgetTrend: [77.8, 79.0, 80.2, 81.4, 82.5],
+                welfareScore: 76.2, vulnRatio: '15.1%', emergencySupport: '2,280건',
+                welfareTrend: [71.5, 72.8, 74.0, 75.1, 76.2]
+            },
+            {
+                id: 'nam', name: '남구', code: 'BUSAN-07', totalPop: '254,180명',
+                ageGroups: { youthChild: 10.3, youngAdult: 28.9, middleAged: 37.9, senior: 22.9 },
+                extinction: 0.468, extinctionDiff: '-0.015', elderlyRatio: '22.9%', youthFlow: '-520명',
+                extinctionTrend: [0.53, 0.51, 0.49, 0.48, 0.468],
+                budgetRate: 85.0, budgetTotal: '6,940억', welfareBudgetRatio: '53.6%', unspentEst: '5.4%',
+                budgetTrend: [80.1, 81.4, 82.7, 83.9, 85.0],
+                welfareScore: 80.5, vulnRatio: '10.6%', emergencySupport: '2,390건',
+                welfareTrend: [76.5, 77.5, 78.6, 79.6, 80.5]
+            },
+            {
+                id: 'yeongdo', name: '영도구', code: 'BUSAN-04', totalPop: '105,420명',
+                ageGroups: { youthChild: 6.5, youngAdult: 23.2, middleAged: 37.9, senior: 32.4 },
+                extinction: 0.268, extinctionDiff: '-0.019', elderlyRatio: '32.4%', youthFlow: '-740명',
+                extinctionTrend: [0.34, 0.32, 0.30, 0.287, 0.268],
+                budgetRate: 81.2, budgetTotal: '4,890억', welfareBudgetRatio: '61.3%', unspentEst: '7.6%',
+                budgetTrend: [76.8, 78.0, 79.1, 80.2, 81.2],
+                welfareScore: 75.4, vulnRatio: '15.6%', emergencySupport: '2,540건',
+                welfareTrend: [71.0, 72.1, 73.2, 74.3, 75.4]
+            }
+        ];
+
+        // Application State
+        let currentMode = 'extinction'; // 'extinction' | 'budget' | 'welfare'
+        let currentAgeFilter = 'all'; // 'all' | 'youthChild' | 'youngAdult' | 'middleAged' | 'senior'
+        let selectedDistrictId = 'yeongdo';
+        let currentAiFormat = 'report'; // 'report' | 'shortform' | 'insight'
+        let comparisonChart = null;
+        let trendChart = null;
+        let cgThemeIndex = 0;
+
+        const cgThemes = [
+            {
+                name: '따뜻한 미담 톤',
+                isDark: false,
+                cssBg: 'linear-gradient(135deg, #FFF7ED 0%, #FFE4E6 55%, #CCFBF1 100%)',
+                stops: ['#FFF7ED', '#FFE4E6', '#CCFBF1'],
+                badgeGrad: 'linear-gradient(90deg, #F43F5E, #14B8A6)',
+                badgeSolid: '#F43F5E',
+                cardBorder: 'border-rose-100',
+                accentText: 'text-rose-600'
+            },
+            {
+                name: 'B tv 메탈릭 실버·블루',
+                isDark: false,
+                cssBg: 'linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 50%, #DBEAFE 100%)',
+                stops: ['#F8FAFC', '#E2E8F0', '#DBEAFE'],
+                badgeGrad: 'linear-gradient(90deg, #1E293B, #0284C7)',
+                badgeSolid: '#0284C7',
+                cardBorder: 'border-sky-200',
+                accentText: 'text-sky-700'
+            },
+            {
+                name: '산뜻한 해양 민트·스카이',
+                isDark: false,
+                cssBg: 'linear-gradient(135deg, #ECFDF5 0%, #E0F2FE 55%, #F0FDF4 100%)',
+                stops: ['#ECFDF5', '#E0F2FE', '#F0FDF4'],
+                badgeGrad: 'linear-gradient(90deg, #059669, #0284C7)',
+                badgeSolid: '#059669',
+                cardBorder: 'border-emerald-200',
+                accentText: 'text-emerald-700'
+            },
+            {
+                name: '메인뉴스 심층 네이비',
+                isDark: true,
+                cssBg: 'linear-gradient(135deg, #091124 0%, #132347 60%, #1E3A8A 100%)',
+                stops: ['#091124', '#132347', '#1E3A8A'],
+                badgeGrad: 'linear-gradient(90deg, #E11D48, #D97706)',
+                badgeSolid: '#E11D48',
+                cardBorder: 'border-sky-500/30',
+                accentText: 'text-sky-400'
+            },
+            {
+                name: '포근한 라벤더·피치',
+                isDark: false,
+                cssBg: 'linear-gradient(135deg, #FAF5FF 0%, #FCE7F3 52%, #FFF1F2 100%)',
+                stops: ['#FAF5FF', '#FCE7F3', '#FFF1F2'],
+                badgeGrad: 'linear-gradient(90deg, #9333EA, #E11D48)',
+                badgeSolid: '#9333EA',
+                cardBorder: 'border-purple-200',
+                accentText: 'text-purple-700'
+            }
+        ];
+
+        // =========================================================================
+        // 2. INITIALIZATION & RENDER PIPELINE
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+        });
+
+        function renderAll() {
+            const ageBar = document.getElementById('age-filter-bar');
+            if (ageBar) {
+                ageBar.style.display = currentMode === 'extinction' ? 'flex' : 'none';
+            }
+            renderKPIs();
+            renderDistrictMap();
+            renderDistrictDetail();
+            renderComparisonChart();
+            renderTrendChart();
+            generateFallbackScript();
+        }
+
+        function setAgeFilter(ageKey) {
+            currentAgeFilter = ageKey;
+            document.querySelectorAll('.age-filter-btn').forEach(btn => {
+                btn.className = 'age-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition';
+            });
+            const active = document.getElementById(`age-btn-${ageKey}`);
+            if (active) {
+                active.className = 'age-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-white shadow-2xs transition';
+            }
+            renderDistrictMap();
+            renderComparisonChart();
+            const labelMap = {
+                all: '종합 인구소멸 위험지수',
+                youthChild: '유소년(0~14세) 인구 비율',
+                youngAdult: '청년층(15~39세) 인구 비율',
+                middleAged: '중장년(40~64세) 인구 비율',
+                senior: '고령층(65세 이상) 인구 비율'
+            };
+            showToast(`연령대별 보기 전환: ${labelMap[ageKey]}`);
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.className = 'mode-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all';
+            });
+            const activeBtn = document.getElementById(`btn-mode-${mode}`);
+            activeBtn.className = 'mode-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-slate-800 text-white shadow-sm';
+
+            renderAll();
+            showToast(`모드 전환: ${getModeTitle(mode)}`);
+        }
+
+        function getModeTitle(mode) {
+            if (mode === 'extinction') return '부산 16개 구·군 인구소멸 위험지수';
+            if (mode === 'budget') return '자치구별 예산 집행률 및 재정 건전성';
+            return '지역 복지·민생 안전망 지표';
+        }
+
+        function selectDistrict(id) {
+            selectedDistrictId = id;
+            renderDistrictMap();
+            renderDistrictDetail();
+            renderComparisonChart();
+            renderTrendChart();
+            generateFallbackScript();
+        }
+
+        function selectExtremeDistrict(type) {
+            let sorted = [...busanDistricts];
+            if (currentMode === 'extinction') {
+                if (currentAgeFilter === 'all') {
+                    sorted.sort((a, b) => a.extinction - b.extinction);
+                } else {
+                    sorted.sort((a, b) => a.ageGroups[currentAgeFilter] - b.ageGroups[currentAgeFilter]);
+                }
+            } else if (currentMode === 'budget') {
+                sorted.sort((a, b) => a.budgetRate - b.budgetRate);
+            } else {
+                sorted.sort((a, b) => a.welfareScore - b.welfareScore);
+            }
+            const target = type === 'worst' ? sorted[0] : sorted[sorted.length - 1];
+            selectDistrict(target.id);
+            showToast(`${target.name} 데이터를 불러왔습니다.`);
+        }
+
+        // =========================================================================
+        // 3. KPI CARDS RENDERING
+        // =========================================================================
+        function renderKPIs() {
+            const container = document.getElementById('kpi-container');
+            let cards = [];
+
+            if (currentMode === 'extinction') {
+                cards = [
+                    { title: '부산 평균 소멸위험지수', value: '0.440', sub: '전년 대비 -0.015 (위험진입 단계)', icon: 'fa-chart-line', color: 'amber' },
+                    { title: '소멸 고위험 자치구', value: '4개 구', sub: '영도구(0.268)·서구·동구·중구', icon: 'fa-triangle-exclamation', color: 'rose' },
+                    { title: '65세 이상 고령화율', value: '23.8%', sub: '전국 특·광역시 중 최고 수준 지속', icon: 'fa-person-cane', color: 'slate' },
+                    { title: '청년 순유입 상위 지역', value: '강서·기장', sub: '강서구 +3,420명 / 기장군 +1,650명', icon: 'fa-arrow-trend-up', color: 'emerald' }
+                ];
+            } else if (currentMode === 'budget') {
+                cards = [
+                    { title: '16개 구·군 평균 집행률', value: '84.5%', sub: '전년 동기 대비 +1.8%p 신속 집행', icon: 'fa-coins', color: 'slate' },
+                    { title: '사회복지 예산 평균 비중', value: '53.1%', sub: '영도구(61.3%)·서구(59.1%) 최고', icon: 'fa-hand-holding-dollar', color: 'emerald' },
+                    { title: '집행 부진·불용 우려 지역', value: '중구·서구', sub: '중구 79.6% / 서구 80.4% 집중 점검', icon: 'fa-magnifying-glass-chart', color: 'rose' },
+                    { title: '신속집행 우수 자치구', value: '강서구 88.4%', sub: '연제구(87.9%)·해운대구(87.2%) 순', icon: 'fa-award', color: 'amber' }
+                ];
+            } else {
+                cards = [
+                    { title: '부산 민생·복지 종합지수', value: '79.7점', sub: '긴급복지 및 돌봄 대응력 평가', icon: 'fa-heart-pulse', color: 'emerald' },
+                    { title: '취약계층 집중 관리구', value: '영도·동구', sub: '기초생활·독거노인 비율 15% 상회', icon: 'fa-house-medical', color: 'rose' },
+                    { title: '연간 긴급복지 지원 건수', value: '36,920건', sub: '사하구·부산진구·영도구 수요 집중', icon: 'fa-hands-holding-child', color: 'slate' },
+                    { title: '민관 협력 기탁 연계율', value: '92.4%', sub: '지역 기업·행정복지센터 특화사업', icon: 'fa-handshake-angle', color: 'amber' }
+                ];
+            }
+
+            const colorMap = {
+                rose: 'text-rose-600 bg-rose-50 border-rose-200',
+                amber: 'text-amber-600 bg-amber-50 border-amber-200',
+                slate: 'text-slate-700 bg-slate-200/80 border-slate-300',
+                emerald: 'text-emerald-600 bg-emerald-50 border-emerald-200'
+            };
+
+            container.innerHTML = cards.map(c => `
+                <div class="glass-panel rounded-2xl p-4 flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-slate-500">${c.title}</p>
+                        <p class="text-2xl font-black text-slate-900 mt-1 font-mono">${c.value}</p>
+                        <p class="text-[11px] text-slate-500 mt-1 font-medium">${c.sub}</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${colorMap[c.color]}">
+                        <i class="fa-solid ${c.icon} text-base"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 4. INTERACTIVE 16 DISTRICTS MAP GRID
+        // =========================================================================
+        function getStatusStyle(district) {
+            if (currentMode === 'extinction') {
+                if (currentAgeFilter !== 'all') {
+                    const ratio = district.ageGroups[currentAgeFilter];
+                    if (currentAgeFilter === 'senior') {
+                        if (ratio >= 28.0) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '초고령심화', valText: ratio.toFixed(1) + '%' };
+                        if (ratio >= 23.0) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '고령주의', valText: ratio.toFixed(1) + '%' };
+                        if (ratio >= 18.0) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '평균수준', valText: ratio.toFixed(1) + '%' };
+                        return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '젊은도시', valText: ratio.toFixed(1) + '%' };
+                    } else if (currentAgeFilter === 'youngAdult') {
+                        if (ratio < 26.0) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '청년부족', valText: ratio.toFixed(1) + '%' };
+                        if (ratio < 28.5) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '보통', valText: ratio.toFixed(1) + '%' };
+                        if (ratio < 31.0) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '양호', valText: ratio.toFixed(1) + '%' };
+                        return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '청년집중', valText: ratio.toFixed(1) + '%' };
+                    } else if (currentAgeFilter === 'youthChild') {
+                        if (ratio < 8.0) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '유소년급감', valText: ratio.toFixed(1) + '%' };
+                        if (ratio < 10.5) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '저조', valText: ratio.toFixed(1) + '%' };
+                        if (ratio < 14.0) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '보통', valText: ratio.toFixed(1) + '%' };
+                        return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '유소년풍부', valText: ratio.toFixed(1) + '%' };
+                    } else {
+                        if (ratio >= 39.0) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '핵심생산', valText: ratio.toFixed(1) + '%' };
+                        return { bg: 'bg-slate-50/95 border-slate-200', badge: 'bg-slate-600 text-white', label: '중장년비중', valText: ratio.toFixed(1) + '%' };
+                    }
+                }
+                const v = district.extinction;
+                if (v < 0.35) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '고위험', valText: v.toFixed(3) };
+                if (v < 0.50) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '위험진입', valText: v.toFixed(3) };
+                if (v < 0.75) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '주의', valText: v.toFixed(3) };
+                return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '양호', valText: v.toFixed(3) };
+            } else if (currentMode === 'budget') {
+                const v = district.budgetRate;
+                if (v < 81.5) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '집행부진', valText: v.toFixed(1) + '%' };
+                if (v < 84.5) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '보통', valText: v.toFixed(1) + '%' };
+                if (v < 87.0) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '양호', valText: v.toFixed(1) + '%' };
+                return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '우수', valText: v.toFixed(1) + '%' };
+            } else {
+                const v = district.welfareScore;
+                if (v < 76.0) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '집중지원', valText: v.toFixed(1) + '점' };
+                if (v < 80.0) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '관심', valText: v.toFixed(1) + '점' };
+                if (v < 83.5) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '안정', valText: v.toFixed(1) + '점' };
+                return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '우수', valText: v.toFixed(1) + '점' };
+            }
+        }
+
+        function renderDistrictMap() {
+            const grid = document.getElementById('busan-grid-map');
+            const mapTitle = document.getElementById('map-title');
+            const legend = document.getElementById('map-legend');
+
+            if (currentMode === 'extinction') {
+                const titleSuffixMap = {
+                    all: '인구소멸 위험 현황',
+                    youthChild: '유소년(0~14세) 인구 비율 현황',
+                    youngAdult: '청년층(15~39세) 인구 비율 현황',
+                    middleAged: '중장년(40~64세) 인구 비율 현황',
+                    senior: '고령층(65세 이상) 인구 비율 현황'
+                };
+                mapTitle.textContent = `부산광역시 16개 구·군 ${titleSuffixMap[currentAgeFilter]}`;
+                if (currentAgeFilter === 'all') {
+                    legend.innerHTML = `
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600"></span>고위험(&lt;0.35)</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>위험진입</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-600"></span>주의</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>양호</span>
+                    `;
+                } else {
+                    legend.innerHTML = `
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600"></span>경계·심화</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>주의</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-600"></span>보통·양호</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>우수</span>
+                    `;
+                }
+            } else if (currentMode === 'budget') {
+                mapTitle.textContent = '부산광역시 16개 구·군 예산 집행률 현황';
+                legend.innerHTML = `
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600"></span>부진(&lt;81.5%)</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>보통</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-600"></span>양호</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>우수(&ge;87%)</span>
+                `;
+            } else {
+                mapTitle.textContent = '부산광역시 16개 구·군 복지·민생 안전망 지표';
+                legend.innerHTML = `
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600"></span>집중지원</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>관심</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-600"></span>안정</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>우수</span>
+                `;
+            }
+
+            grid.innerHTML = busanDistricts.map(d => {
+                const st = getStatusStyle(d);
+                const isSelected = d.id === selectedDistrictId;
+                const subRight = currentMode === 'extinction'
+                    ? (currentAgeFilter === 'all' ? d.elderlyRatio : `지수 ${d.extinction.toFixed(2)}`)
+                    : (currentMode === 'budget' ? d.budgetTotal : d.vulnRatio);
+                return `
+                    <button onclick="selectDistrict('${d.id}')"
+                        class="district-tile text-left p-2.5 sm:p-3 rounded-xl border ${st.bg} ${isSelected ? 'ring-2 ring-slate-800 bg-white shadow-md scale-[1.02]' : 'hover:bg-white'} flex flex-col justify-between gap-1.5">
+                        <div class="flex items-center justify-between w-full gap-1">
+                            <span class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">${d.name}</span>
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${st.badge} shrink-0">${st.label}</span>
+                        </div>
+                        <div class="flex items-baseline justify-between w-full mt-1">
+                            <span class="text-sm sm:text-base font-black font-mono text-slate-900">${st.valText}</span>
+                            <span class="text-[10px] text-slate-500 font-semibold font-mono">${subRight}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 5. SELECTED DISTRICT DETAIL PANEL (WITH AGE COMPOSITION)
+        // =========================================================================
+        function renderDistrictDetail() {
+            const d = busanDistricts.find(x => x.id === selectedDistrictId);
+            const st = getStatusStyle(d);
+
+            document.getElementById('selected-district-badge').textContent = d.name;
+            document.getElementById('detail-district-name').textContent = `${d.name} 상세 데이터 브리핑`;
+            document.getElementById('detail-code').textContent = d.code;
+
+            const pill = document.getElementById('detail-status-pill');
+            pill.textContent = st.label;
+            pill.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${st.badge}`;
+
+            const mainMetric = document.getElementById('detail-main-metric');
+            const metricLabel = document.getElementById('detail-metric-label');
+            const subContainer = document.getElementById('detail-submetrics');
+
+            if (currentMode === 'extinction') {
+                mainMetric.textContent = d.extinction.toFixed(3);
+                metricLabel.textContent = `인구소멸위험지수 (${d.extinctionDiff})`;
+                subContainer.innerHTML = `
+                    <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
+                        <div class="text-[11px] text-slate-500 font-medium">65세 이상 고령화율</div>
+                        <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5 font-mono">${d.elderlyRatio}</div>
+                    </div>
+                    <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
+                        <div class="text-[11px] text-slate-500 font-medium">청년층 순이동</div>
+                        <div class="text-sm sm:text-base font-extrabold ${d.youthFlow.startsWith('+') ? 'text-emerald-600' : 'text-rose-600'} mt-0.5 font-mono">${d.youthFlow}</div>
+                    </div>
+                    <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
+                        <div class="text-[11px] text-slate-500 font-medium">부산 평균 대비</div>
+                        <div class="text-sm sm:text-base font-extrabold text-slate-800 mt-0.5 font-mono">${(d.extinction - 0.440 >= 0 ? '+' : '') + (d.extinction - 0.440).toFixed(3)}</div>
+                    </div>
+                `;
+            } else if (currentMode === 'budget') {
+                mainMetric.textContent = d.budgetRate.toFixed(1) + '%';
+                metricLabel.textContent = `총예산 ${d.budgetTotal} 기준 집행률`;
+                subContainer.innerHTML = `
+                    <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
+                        <div class="text-[11px] text-slate-500 font-medium">총 세출예산 규모</div>
+                        <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5 font-mono">${d.budgetTotal}</div>
+                    </div>
+                    <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
+                        <div class="text-[11px] text-slate-500 font-medium">사회복지 예산 비중</div>
+                        <div class="text-sm sm:text-base font-extrabold text-slate-800 mt-0.5 font-mono">${d.welfareBudgetRatio}</div>
+                    </div>
+                    <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
+                        <div class="text-[11px] text-slate-500 font-medium">이월·불용 추정률</div>
+                        <div class="text-sm sm:text-base font-extrabold text-amber-600 mt-0.5 font-mono">${d.unspentEst}</div>
+                    </div>
+                `;
+            } else {
+                mainMetric.textContent = d.welfareScore.toFixed(1) + '점';
+                metricLabel.textContent = '민생·복지 안전망 종합지수';
+                subContainer.innerHTML = `
+                    <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
+                        <div class="text-[11px] text-slate-500 font-medium">취약계층 인구비율</div>
+                        <div class="text-sm sm:text-base font-extrabold text-rose-600 mt-0.5 font-mono">${d.vulnRatio}</div>
+                    </div>
+                    <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
+                        <div class="text-[11px] text-slate-500 font-medium">긴급복지 지원실적</div>
+                        <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5 font-mono">${d.emergencySupport}</div>
+                    </div>
+                    <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
+                        <div class="text-[11px] text-slate-500 font-medium">복지예산 편성비율</div>
+                        <div class="text-sm sm:text-base font-extrabold text-emerald-600 mt-0.5 font-mono">${d.welfareBudgetRatio}</div>
+                    </div>
+                `;
+            }
+
+            // Render Age Composition Stacked Bar & 4 Tiers
+            document.getElementById('age-total-pop').textContent = `총인구: ${d.totalPop}`;
+            const ag = d.ageGroups;
+            document.getElementById('age-stacked-bar').innerHTML = `
+                <div style="width: ${ag.youthChild}%" class="bg-emerald-500 h-full transition-all duration-500" title="유소년(0~14세): ${ag.youthChild}%"></div>
+                <div style="width: ${ag.youngAdult}%" class="bg-sky-600 h-full transition-all duration-500" title="청년층(15~39세): ${ag.youngAdult}%"></div>
+                <div style="width: ${ag.middleAged}%" class="bg-slate-600 h-full transition-all duration-500" title="중장년(40~64세): ${ag.middleAged}%"></div>
+                <div style="width: ${ag.senior}%" class="bg-rose-600 h-full transition-all duration-500" title="고령층(65세+): ${ag.senior}%"></div>
+            `;
+
+            document.getElementById('age-breakdown-grid').innerHTML = `
+                <div class="bg-white rounded-lg p-1.5 border border-slate-200 shadow-2xs">
+                    <div class="flex items-center justify-center gap-1 text-[10px] font-semibold text-slate-500">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>유소년(0~14)
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold text-emerald-700 font-mono mt-0.5">${ag.youthChild}%</div>
+                </div>
+                <div class="bg-white rounded-lg p-1.5 border border-slate-200 shadow-2xs">
+                    <div class="flex items-center justify-center gap-1 text-[10px] font-semibold text-slate-500">
+                        <span class="w-2 h-2 rounded-full bg-sky-600"></span>청년(15~39)
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold text-sky-700 font-mono mt-0.5">${ag.youngAdult}%</div>
+                </div>
+                <div class="bg-white rounded-lg p-1.5 border border-slate-200 shadow-2xs">
+                    <div class="flex items-center justify-center gap-1 text-[10px] font-semibold text-slate-500">
+                        <span class="w-2 h-2 rounded-full bg-slate-600"></span>중장년(40~64)
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold text-slate-700 font-mono mt-0.5">${ag.middleAged}%</div>
+                </div>
+                <div class="bg-white rounded-lg p-1.5 border border-slate-200 shadow-2xs">
+                    <div class="flex items-center justify-center gap-1 text-[10px] font-semibold text-slate-500">
+                        <span class="w-2 h-2 rounded-full bg-rose-600"></span>고령(65세+)
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold text-rose-600 font-mono mt-0.5">${ag.senior}%</div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 6. CHARTS (CHART.JS - AGE COMPOSITION STACKED BAR & SILVER THEME)
+        // =========================================================================
+        function renderComparisonChart() {
+            const ctx = document.getElementById('districtComparisonChart').getContext('2d');
+            if (comparisonChart) comparisonChart.destroy();
+
+            const sorted = [...busanDistricts].sort((a, b) => {
+                if (currentMode === 'extinction') {
+                    if (currentAgeFilter === 'all') return a.extinction - b.extinction;
+                    return a.ageGroups[currentAgeFilter] - b.ageGroups[currentAgeFilter];
+                }
+                if (currentMode === 'budget') return a.budgetRate - b.budgetRate;
+                return a.welfareScore - b.welfareScore;
+            });
+
+            const labels = sorted.map(d => d.name);
+            const totalValues = sorted.map(d => {
+                if (currentMode === 'extinction') {
+                    return currentAgeFilter === 'all' ? d.extinction : d.ageGroups[currentAgeFilter];
+                }
+                if (currentMode === 'budget') return d.budgetRate;
+                return d.welfareScore;
+            });
+
+            // Split each district's metric bar height proportionally by its 4 age group sizes
+            const youthData = sorted.map((d, idx) => +(totalValues[idx] * (d.ageGroups.youthChild / 100)).toFixed(3));
+            const youngData = sorted.map((d, idx) => +(totalValues[idx] * (d.ageGroups.youngAdult / 100)).toFixed(3));
+            const middleData = sorted.map((d, idx) => +(totalValues[idx] * (d.ageGroups.middleAged / 100)).toFixed(3));
+            const seniorData = sorted.map((d, idx) => +(totalValues[idx] * (d.ageGroups.senior / 100)).toFixed(3));
+
+            const avgBadgeTextMap = {
+                all: '부산 평균: 0.440',
+                youthChild: '유소년 부산 평균: 10.3%',
+                youngAdult: '청년층 부산 평균: 28.2%',
+                middleAged: '중장년 부산 평균: 37.7%',
+                senior: '고령층 부산 평균: 23.8%'
+            };
+
+            document.getElementById('avg-badge').textContent =
+                currentMode === 'extinction' ? avgBadgeTextMap[currentAgeFilter] :
+                currentMode === 'budget' ? '부산 평균: 84.5%' : '부산 평균: 79.7점';
+
+            comparisonChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [
+                        {
+                            label: '유소년(0~14세)',
+                            data: youthData,
+                            backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#059669' : 'rgba(16, 185, 129, 0.85)'),
+                            borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
+                            borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0)
+                        },
+                        {
+                            label: '청년(15~39세)',
+                            data: youngData,
+                            backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#0284C7' : 'rgba(14, 165, 233, 0.85)'),
+                            borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
+                            borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0)
+                        },
+                        {
+                            label: '중장년(40~64세)',
+                            data: middleData,
+                            backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#334155' : 'rgba(100, 116, 139, 0.78)'),
+                            borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
+                            borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0)
+                        },
+                        {
+                            label: '고령(65세+)',
+                            data: seniorData,
+                            backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#BE123C' : 'rgba(225, 29, 72, 0.85)'),
+                            borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
+                            borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0),
+                            borderRadius: { topLeft: 6, topRight: 6 }
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    onClick: (e, elements) => {
+                        if (elements.length > 0) {
+                            const idx = elements[0].index;
+                            selectDistrict(sorted[idx].id);
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#FFFFFF',
+                            borderColor: '#CBD5E1',
+                            borderWidth: 1,
+                            titleColor: '#0F172A',
+                            bodyColor: '#334155',
+                            callbacks: {
+                                title: (items) => {
+                                    const d = sorted[items[0].dataIndex];
+                                    const val = totalValues[items[0].dataIndex];
+                                    return `${d.name} (${getModeTitle(currentMode)}: ${val})`;
+                                },
+                                label: (ctxItem) => {
+                                    const d = sorted[ctxItem.dataIndex];
+                                    const ag = d.ageGroups;
+                                    const ratioMap = [ag.youthChild, ag.youngAdult, ag.middleAged, ag.senior];
+                                    return `${ctxItem.dataset.label}: ${ratioMap[ctxItem.datasetIndex]}%`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            stacked: true,
+                            ticks: { color: '#475569', font: { size: 10, weight: 'bold' } },
+                            grid: { display: false }
+                        },
+                        y: {
+                            stacked: true,
+                            ticks: { color: '#64748B', font: { size: 10 } },
+                            grid: { color: 'rgba(148, 163, 184, 0.25)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderTrendChart() {
+            const ctx = document.getElementById('districtTrendChart').getContext('2d');
+            if (trendChart) trendChart.destroy();
+
+            const d = busanDistricts.find(x => x.id === selectedDistrictId);
+            const dataArr = currentMode === 'extinction' ? d.extinctionTrend :
+                            currentMode === 'budget' ? d.budgetTrend : d.welfareTrend;
+
+            trendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2022', '2023', '2024', '2025', '2026(예측)'],
+                    datasets: [{
+                        label: d.name,
+                        data: dataArr,
+                        borderColor: '#334155',
+                        backgroundColor: 'rgba(100, 116, 139, 0.14)',
+                        borderWidth: 2.5,
+                        pointBackgroundColor: ['#334155', '#334155', '#334155', '#334155', '#E11D48'],
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.35
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#475569', font: { size: 10, weight: 'bold' } },
+                            grid: { display: false }
+                        },
+                        y: {
+                            ticks: { color: '#64748B', font: { size: 10 } },
+                            grid: { color: 'rgba(148, 163, 184, 0.25)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // =========================================================================
+        // 7. GEMINI AI DATA JOURNALISM AGENT (LIVE API + SMART FALLBACK)
+        // =========================================================================
+        function setAiFormat(format) {
+            currentAiFormat = format;
+            document.querySelectorAll('.ai-tab').forEach(btn => {
+                btn.className = 'ai-tab py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+            });
+            document.getElementById(`ai-tab-${format}`).className = 'ai-tab py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white shadow-xs transition';
+            generateFallbackScript();
+        }
+
+        function generateFallbackScript() {
+            const d = busanDistricts.find(x => x.id === selectedDistrictId);
+            const ag = d.ageGroups;
+            const out = document.getElementById('ai-output-content');
+            let text = '';
+
+            if (currentMode === 'extinction') {
+                if (currentAiFormat === 'report') {
+                    text = `[앵커 멘트]\n부산의 인구 감소와 고령화 속도가 가팔라지면서 원도심을 중심으로 '인구소멸 고위험' 경고등이 켜졌습니다. 특히 ${d.name}의 경우 소멸위험지수가 ${d.extinction}까지 떨어지며 부산 16개 구·군 중에서도 심각한 수준을 보이고 있습니다.\n\n[리포트 요약]\n행정안전부와 통계청 데이터를 AI로 분석한 결과, ${d.name}의 65세 이상 고령인구 비율은 ${ag.senior}%에 달하는 반면 유소년(0~14세)은 ${ag.youthChild}%, 청년층(15~39세)은 ${ag.youngAdult}%에 그쳤습니다. 최근 1년간 청년 순이동도 ${d.youthFlow}을 기록해 정주 여건 개선 대책이 시급합니다.`;
+                } else if (currentAiFormat === 'shortform') {
+                    text = `[0~3초 후킹 자막] 부산 ${d.name}, 소멸위험지수 ${d.extinction} 충격!\n[내레이션] B tv 부산DATA방송이 공공데이터를 분석해 봤습니다. 현재 ${d.name}의 고령인구 비중은 ${ag.senior}%, 청년층은 ${ag.youngAdult}%로 세대 불균형이 심화되고 있습니다. 여러분이 생각하는 우리 동네 인구 해법은 무엇인가요? 댓글로 알려주세요!`;
+                } else {
+                    text = `■ 데이터 진단 (${d.name} · 총인구 ${d.totalPop})\n• 소멸위험지수: ${d.extinction} (전년 대비 ${d.extinctionDiff})\n• 연령별 구성: 유소년 ${ag.youthChild}% · 청년 ${ag.youngAdult}% · 중장년 ${ag.middleAged}% · 고령 ${ag.senior}%\n• 제언: 청년 순이동(${d.youthFlow}) 반등을 위한 원도심 특화 일자리 및 생활인구 유입 정책 집중 필요.`;
+                }
+            } else if (currentMode === 'budget') {
+                if (currentAiFormat === 'report') {
+                    text = `[앵커 멘트]\n연말을 앞두고 부산 각 자치구의 올해 예산 집행 성적표가 나왔습니다. ${d.name}는 전체 예산 ${d.budgetTotal} 가운데 ${d.budgetRate}%를 집행한 것으로 나타났습니다.\n\n[리포트 요약]\n지방재정365 데이터를 분석한 결과, ${d.name}의 전체 예산 중 사회복지 분야가 차지하는 비중은 ${d.welfareBudgetRatio}로 절반을 넘어섰습니다. 이월 및 불용 추정률은 ${d.unspentEst} 수준으로, 연말 민생·복지 사업 예산이 제때 현장에 전달될 수 있도록 꼼꼼한 집행 점검이 요구됩니다.`;
+                } else if (currentAiFormat === 'shortform') {
+                    text = `[0~3초 후킹 자막] 우리 구 예산 ${d.budgetTotal}, 어디에 얼마나 썼을까?\n[내레이션] ${d.name}의 올해 예산 집행률은 ${d.budgetRate}%! 특히 전체 예산의 ${d.welfareBudgetRatio}가 사회복지 분야에 편성됐습니다. 연말까지 남는 돈 없이 주민 생활에 꼭 필요한 곳에 쓰이고 있는지, B tv 부산DATA방송이 끝까지 추적합니다!`;
+                } else {
+                    text = `■ 재정 데이터 분석 (${d.name})\n• 총예산 규모: ${d.budgetTotal} / 현재 집행률: ${d.budgetRate}%\n• 특징: 사회복지 예산 비중이 ${d.welfareBudgetRatio}로 경직성 경비 비율이 높음.\n• 체크포인트: 이월·불용 추정액(${d.unspentEst}) 최소화 및 소상공인·취약계층 신속 집행 모니터링 필요.`;
+                }
+            } else {
+                if (currentAiFormat === 'report') {
+                    text = `[앵커 멘트]\n고물가와 경기 침체 속에 지역 내 취약계층을 지탱하는 복지 안전망의 역할이 더욱 커지고 있습니다. ${d.name}의 민생·복지 지표를 AI로 분석했습니다.\n\n[리포트 요약]\n${d.name}의 취약계층 인구 비율은 ${d.vulnRatio}로, 올해 긴급복지 지원 실적만 ${d.emergencySupport}에 달합니다. 행정복지센터와 지역 기업의 민관 협력 기탁 사업이 더해지며 촘촘한 지역 돌봄망을 구축하고 있습니다.`;
+                } else if (currentAiFormat === 'shortform') {
+                    text = `[0~3초 후킹 자막] ${d.name} 긴급복지 지원 ${d.emergencySupport}, 현장 상황은?\n[내레이션] 위기 가구를 지키는 최전선! ${d.name}는 취약계층 비율 ${d.vulnRatio}에 맞춰 맞춤형 복지 예산을 집중 투입하고 있습니다. 이웃의 온기와 데이터 기반 행정이 만나는 현장을 지금 확인하세요.`;
+                } else {
+                    text = `■ 민생·복지 심층 분석 (${d.name})\n• 복지 안전망 지수: ${d.welfareScore}점 / 취약계층 비율: ${d.vulnRatio}\n• 현장 수요: 긴급복지 지원 ${d.emergencySupport} 집행.\n• 정책 방향: AI 위기가구 발굴 시스템 고도화 및 민관 지정기탁 사업과의 연계 강화.`;
+                }
+            }
+
+            out.textContent = text;
+            document.getElementById('ai-word-count').textContent = `분량: 약 ${text.length}자 (방송 약 ${Math.max(25, Math.round(text.length / 6.5))}초 분량)`;
+        }
+
+        async function generateAiJournalism() {
+            const d = busanDistricts.find(x => x.id === selectedDistrictId);
+            const ag = d.ageGroups;
+            const customAngle = document.getElementById('ai-angle-input').value.trim();
+            const loadingEl = document.getElementById('ai-loading');
+            const outEl = document.getElementById('ai-output-content');
+
+            loadingEl.classList.remove('hidden');
+
+            const formatInstruction =
+                currentAiFormat === 'report' ? '지역방송 B tv 메인뉴스 앵커 멘트와 리포트 원고 형식 (45초 분량)' :
+                currentAiFormat === 'shortform' ? '유튜브 쇼츠/릴스용 35초 숏폼 대본 (초반 3초 후킹 자막 포함)' :
+                '보도국 데스크용 데이터 심층 분석 및 정책 제언 브리핑';
+
+            const prompt = `당신은 B tv 부산DATA방송의 베테랑 데이터 저널리즘 전문기자입니다.
+아래 부산 ${d.name}의 최신 공공데이터를 바탕으로 [${formatInstruction}]을 작성해 주세요.
+${customAngle ? `특히 다음 취재 관점을 반드시 반영하세요: "${customAngle}"` : ''}
+
+[데이터 요약]
+- 자치구: 부산광역시 ${d.name} (총인구 ${d.totalPop})
+- 연령별 인구 구성: 유소년(0~14세) ${ag.youthChild}%, 청년(15~39세) ${ag.youngAdult}%, 중장년(40~64세) ${ag.middleAged}%, 고령(65세+) ${ag.senior}%
+- 인구소멸위험지수: ${d.extinction} (전년 대비 ${d.extinctionDiff}, 부산 평균 0.440)
+- 청년 순이동: ${d.youthFlow}
+- 2026 총예산: ${d.budgetTotal}, 현재 집행률: ${d.budgetRate}% (부산 평균 84.5%)
+- 사회복지 예산 비중: ${d.welfareBudgetRatio}, 이월·불용 추정률: ${d.unspentEst}
+- 취약계층 비율: ${d.vulnRatio}, 긴급복지 지원실적: ${d.emergencySupport}
+
+군더더기 없이 바로 방송 원고나 대본으로 쓸 수 있도록 명확하고 신뢰감 있는 한국어로 작성하세요.`;
+
+            try {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }]
+                    })
+                });
+
+                if (!response.ok) throw new Error('API Response Error');
+                const result = await response.json();
+                const generatedText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (generatedText) {
+                    outEl.textContent = generatedText.trim();
+                    document.getElementById('ai-word-count').textContent = `분량: 약 ${generatedText.trim().length}자 (AI 실시간 생성 완료)`;
+                    showToast('Gemini AI 데이터 기사 생성 완료!');
+                } else {
+                    generateFallbackScript();
+                }
+            } catch (err) {
+                generateFallbackScript();
+                if (customAngle) {
+                    outEl.textContent += `\n\n[추가 취재 포인트 반영: ${customAngle}]\n현장 취재 결과, ${d.name} 주민들은 체감할 수 있는 실질적 개선책과 투명한 행정 집행을 최우선 과제로 꼽았습니다.`;
+                }
+                showToast('데이터 기반 방송 원고가 생성되었습니다.');
+            } finally {
+                loadingEl.classList.add('hidden');
+            }
+        }
+
+        function copyAiScript() {
+            const text = document.getElementById('ai-output-content').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('방송 원고가 클립보드에 복사되었습니다.');
+        }
+
+        // =========================================================================
+        // 8. BROADCAST FULL CG MODAL (WITH B tv BRANDING & DYNAMIC BACKGROUNDS)
+        // =========================================================================
+        function applyCgTheme(idx) {
+            const theme = cgThemes[idx % cgThemes.length];
+            const canvas = document.getElementById('cg-canvas');
+            const badge = document.getElementById('cg-badge');
+            const rightBox = document.getElementById('cg-right-box');
+            const cards = [document.getElementById('cg-card-1'), document.getElementById('cg-card-2'), document.getElementById('cg-card-3')];
+            const themeLabel = document.getElementById('cg-theme-name');
+
+            canvas.style.background = theme.cssBg;
+            canvas.style.color = theme.isDark ? '#F8FAFC' : '#1E293B';
+            badge.style.background = theme.badgeGrad;
+            if (themeLabel) themeLabel.textContent = theme.name;
+
+            if (!theme.isDark) {
+                rightBox.className = 'bg-white/85 backdrop-blur-md rounded-2xl p-5 shadow-lg border border-white text-center space-y-2 text-slate-900';
+                rightBox.querySelector('#cg-box-sub').className = `text-xs font-bold uppercase tracking-wider ${theme.accentText}`;
+                rightBox.querySelector('#cg-box-value').className = 'text-3xl sm:text-4xl font-black text-slate-900 font-mono';
+                rightBox.querySelector('#cg-box-label').className = 'text-xs sm:text-sm font-bold text-slate-600';
+                cards.forEach(c => {
+                    c.className = `bg-white/95 rounded-xl px-4 py-2.5 shadow-sm border ${theme.cardBorder} text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-2`;
+                });
+            } else {
+                rightBox.className = 'bg-slate-900/85 backdrop-blur-md rounded-2xl p-5 shadow-lg border border-sky-400/30 text-center space-y-2 text-white';
+                rightBox.querySelector('#cg-box-sub').className = 'text-xs font-bold uppercase tracking-wider text-amber-400';
+                rightBox.querySelector('#cg-box-value').className = 'text-3xl sm:text-4xl font-black text-sky-400 font-mono';
+                rightBox.querySelector('#cg-box-label').className = 'text-xs sm:text-sm font-bold text-slate-300';
+                cards.forEach(c => {
+                    c.className = 'bg-slate-900/90 rounded-xl px-4 py-2.5 shadow-sm border border-sky-500/30 text-xs sm:text-sm font-bold text-slate-100 flex items-center gap-2';
+                });
+            }
+        }
+
+        function openBroadcastCGModal(cycleBg = false) {
+            if (cycleBg) {
+                cgThemeIndex = (cgThemeIndex + 1) % cgThemes.length;
+            }
+            applyCgTheme(cgThemeIndex);
+
+            const d = busanDistricts.find(x => x.id === selectedDistrictId);
+            const ag = d.ageGroups;
+            const badge = document.getElementById('cg-badge');
+            const headline = document.getElementById('cg-headline');
+            const c1 = document.getElementById('cg-card-1').querySelector('span:last-child');
+            const c2 = document.getElementById('cg-card-2').querySelector('span:last-child');
+            const c3 = document.getElementById('cg-card-3').querySelector('span:last-child');
+            const boxVal = document.getElementById('cg-box-value');
+            const boxLabel = document.getElementById('cg-box-label');
+            const boxAvg = document.getElementById('cg-box-avg');
+            const boxDiff = document.getElementById('cg-box-diff');
+
+            if (currentMode === 'extinction') {
+                badge.textContent = 'B tv 부산DATA방송 · 인구소멸 진단';
+                headline.innerHTML = `${d.name} 인구소멸위험지수 ${d.extinction.toFixed(3)}<br>고령화율 ${ag.senior}%… 맞춤형 대응 시급`;
+                c1.textContent = `65세 이상 고령인구 ${ag.senior}% · 유소년 ${ag.youthChild}% 집계`;
+                c2.textContent = `청년층(15~39세) 비중 ${ag.youngAdult}% · 순이동 ${d.youthFlow}`;
+                c3.textContent = `정주여건 개선 및 생활인구 유입 정책 확대 필요`;
+                boxVal.textContent = d.extinction.toFixed(3);
+                boxLabel.textContent = '인구소멸위험지수';
+                boxAvg.textContent = '0.440';
+                boxDiff.textContent = d.extinctionDiff;
+            } else if (currentMode === 'budget') {
+                badge.textContent = 'B tv 부산DATA방송 · 자치구 재정점검';
+                headline.innerHTML = `${d.name} 총예산 ${d.budgetTotal} 중 ${d.budgetRate}% 집행<br>사회복지 예산 비중 ${d.welfareBudgetRatio} 달해`;
+                c1.textContent = `전체 세출예산 ${d.budgetTotal} 규모 편성·운용`;
+                c2.textContent = `사회복지 분야 예산 비중 ${d.welfareBudgetRatio} 차지`;
+                c3.textContent = `연말 이월·불용 추정률 ${d.unspentEst} 최소화 과제`;
+                boxVal.textContent = d.budgetRate.toFixed(1) + '%';
+                boxLabel.textContent = '2026 예산 집행률';
+                boxAvg.textContent = '84.5%';
+                boxDiff.textContent = (d.budgetRate - 84.5 >= 0 ? '+' : '') + (d.budgetRate - 84.5).toFixed(1) + '%p';
+            } else {
+                badge.textContent = 'B tv 부산DATA방송 · 민생·복지 리포트';
+                headline.innerHTML = `${d.name} 민생·복지 안전망 지수 ${d.welfareScore}점<br>긴급복지 ${d.emergencySupport} 지원으로 위기가구 보호`;
+                c1.textContent = `관내 취약계층 인구 비율 ${d.vulnRatio} 집중 관리`;
+                c2.textContent = `올해 긴급복지 지원 실적 총 ${d.emergencySupport} 달성`;
+                c3.textContent = `민관 협력 지정기탁 연계로 촘촘한 돌봄망 구축`;
+                boxVal.textContent = d.welfareScore.toFixed(1) + '점';
+                boxLabel.textContent = '민생·복지 종합지수';
+                boxAvg.textContent = '79.7점';
+                boxDiff.textContent = (d.welfareScore - 79.7 >= 0 ? '+' : '') + (d.welfareScore - 79.7).toFixed(1) + '점';
+            }
+
+            document.getElementById('cg-modal').classList.remove('hidden');
+            if (cycleBg) {
+                showToast(`CG 카드 생성 완료 (${cgThemes[cgThemeIndex].name} 적용)`);
+            }
+        }
+
+        function closeBroadcastCGModal() {
+            document.getElementById('cg-modal').classList.add('hidden');
+        }
+
+        function toggleCgTheme() {
+            cgThemeIndex = (cgThemeIndex + 1) % cgThemes.length;
+            applyCgTheme(cgThemeIndex);
+            showToast(`CG 배경 스타일 변경: ${cgThemes[cgThemeIndex].name}`);
+        }
+
+        function downloadCgAsPng() {
+            const d = busanDistricts.find(x => x.id === selectedDistrictId);
+            const theme = cgThemes[cgThemeIndex];
+            const canvas = document.createElement('canvas');
+            canvas.width = 1920;
+            canvas.height = 1080;
+            const ctx = canvas.getContext('2d');
+
+            // Background Gradient matching active theme
+            const grad = ctx.createLinearGradient(0, 0, 1920, 1080);
+            grad.addColorStop(0, theme.stops[0]);
+            grad.addColorStop(0.55, theme.stops[1]);
+            grad.addColorStop(1, theme.stops[2]);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1920, 1080);
+
+            // B tv Logo Pill Top Right
+            ctx.fillStyle = '#E11D48';
+            ctx.beginPath();
+            ctx.roundRect(1480, 75, 110, 54, 14);
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '900 32px Inter, sans-serif';
+            ctx.fillText('B tv', 1504, 113);
+
+            ctx.fillStyle = theme.isDark ? '#E2E8F0' : '#334155';
+            ctx.font = 'bold 28px "Noto Sans KR", sans-serif';
+            ctx.fillText('부산DATA방송', 1610, 112);
+
+            // Top Badge
+            ctx.fillStyle = theme.badgeSolid;
+            ctx.beginPath();
+            ctx.roundRect(100, 80, 520, 56, 28);
+            ctx.fill();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 26px "Noto Sans KR", sans-serif';
+            ctx.fillText(document.getElementById('cg-badge').textContent, 132, 117);
+
+            // Headline
+            ctx.fillStyle = theme.isDark ? '#FFFFFF' : '#1E293B';
+            ctx.font = '900 56px "Noto Sans KR", sans-serif';
+            const lines = document.getElementById('cg-headline').innerText.split('\n');
+            lines.forEach((line, idx) => {
+                ctx.fillText(line, 100, 250 + idx * 78);
+            });
+
+            // 3 Summary Cards
+            const cardIds = ['cg-card-1', 'cg-card-2', 'cg-card-3'];
+            cardIds.forEach((id, i) => {
+                const y = 450 + i * 125;
+                ctx.fillStyle = theme.isDark ? 'rgba(15,23,42,0.9)' : 'rgba(255,255,255,0.95)';
+                ctx.beginPath();
+                ctx.roundRect(100, y, 1020, 96, 20);
+                ctx.fill();
+
+                ctx.fillStyle = theme.isDark ? '#F8FAFC' : '#1E293B';
+                ctx.font = 'bold 32px "Noto Sans KR", sans-serif';
+                ctx.fillText('•  ' + document.getElementById(id).innerText.trim(), 135, y + 60);
+            });
+
+            // Right Highlight Card
+            ctx.fillStyle = theme.isDark ? 'rgba(15,23,42,0.88)' : 'rgba(255,255,255,0.88)';
+            ctx.beginPath();
+            ctx.roundRect(1200, 260, 620, 580, 32);
+            ctx.fill();
+
+            ctx.fillStyle = theme.badgeSolid;
+            ctx.font = 'bold 30px "Noto Sans KR", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('핵심 지표 요약', 1510, 360);
+
+            ctx.fillStyle = theme.isDark ? '#38BDF8' : '#0F172A';
+            ctx.font = '900 108px Inter, sans-serif';
+            ctx.fillText(document.getElementById('cg-box-value').textContent, 1510, 510);
+
+            ctx.fillStyle = theme.isDark ? '#CBD5E1' : '#475569';
+            ctx.font = 'bold 34px "Noto Sans KR", sans-serif';
+            ctx.fillText(document.getElementById('cg-box-label').textContent, 1510, 590);
+
+            ctx.fillText(`부산 평균: ${document.getElementById('cg-box-avg').textContent}  |  변동: ${document.getElementById('cg-box-diff').textContent}`, 1510, 720);
+
+            // Download Link Trigger
+            const link = document.createElement('a');
+            link.download = `Btv_부산DATA방송_CG_${d.name}_${currentMode}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('1920×1080 Full CG 이미지가 저장되었습니다.');
+        }
+
+        // =========================================================================
+        // 9. UTILITIES (SYNC SIMULATION & TOAST)
+        // =========================================================================
+        function simulateDataSync() {
+            const icon = document.getElementById('sync-icon');
+            icon.classList.add('fa-spin');
+            setTimeout(() => {
+                icon.classList.remove('fa-spin');
+                const now = new Date();
+                const timeStr = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+                document.getElementById('last-updated').textContent = `SYNC: ${timeStr}`;
+                showToast('행안부·통계청·지방재정365 최신 데이터 동기화 완료');
+            }, 650);
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
