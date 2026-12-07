@@ -122,13 +122,13 @@
             <!-- Category Mode Switcher (Silver Metallic Pill) -->
             <div class="flex items-center bg-slate-200/90 p-1 rounded-xl border border-slate-300/90 overflow-x-auto max-w-full shadow-inner">
                 <button onclick="switchMode('extinction')" id="btn-mode-extinction" class="mode-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-slate-800 text-white shadow-sm">
-                    <i class="fa-solid fa-person-cane mr-1.5"></i>인구소멸 위험지수
+                    <i class="fa-solid fa-people-arrows mr-1.5"></i>인구·복지 통합지수
                 </button>
                 <button onclick="switchMode('budget')" id="btn-mode-budget" class="mode-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
                     <i class="fa-solid fa-coins mr-1.5"></i>구·군 예산 집행률
                 </button>
-                <button onclick="switchMode('welfare')" id="btn-mode-welfare" class="mode-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
-                    <i class="fa-solid fa-hand-holding-heart mr-1.5"></i>복지·민생 지표
+                <button onclick="switchMode('economySafety')" id="btn-mode-economySafety" class="mode-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                    <i class="fa-solid fa-city mr-1.5"></i>상권·일자리·생활안전
                 </button>
             </div>
 
@@ -196,15 +196,21 @@
 
                     <!-- Geographic-inspired Grid Layout of Busan's 16 Districts -->
                     <div class="bg-slate-200/50 rounded-xl p-4 border border-slate-300/80 shadow-inner">
-                        <!-- Age Group & Demographic Sub-Filter Bar (Visible in Extinction Mode) -->
+                        <!-- Age Group, Demographic & Welfare Sub-Filter Bar (Visible in Extinction+Welfare Unified Mode) -->
                         <div id="age-filter-bar" class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-300/80">
                             <span class="text-[11px] font-extrabold text-slate-700 flex items-center gap-1.5">
                                 <i class="fa-solid fa-layer-group text-slate-600"></i>
-                                <span>인구·정주 세부 지표:</span>
+                                <span>인구·정주·복지 지표:</span>
                             </span>
                             <div class="flex flex-wrap items-center gap-1">
                                 <button onclick="setAgeFilter('all')" id="age-btn-all" class="age-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-white shadow-2xs transition">
                                     종합 소멸지수
+                                </button>
+                                <button onclick="setAgeFilter('welfareScore')" id="age-btn-welfareScore" class="age-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
+                                    복지안전망 지수
+                                </button>
+                                <button onclick="setAgeFilter('vulnRatio')" id="age-btn-vulnRatio" class="age-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
+                                    취약계층 비율
                                 </button>
                                 <button onclick="setAgeFilter('female2039')" id="age-btn-female2039" class="age-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
                                     2039 여성비율
@@ -221,14 +227,33 @@
                                 <button onclick="setAgeFilter('emptyHouse')" id="age-btn-emptyHouse" class="age-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
                                     빈집 비율
                                 </button>
-                                <button onclick="setAgeFilter('youthChild')" id="age-btn-youthChild" class="age-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
-                                    유소년(0~14)
-                                </button>
-                                <button onclick="setAgeFilter('youngAdult')" id="age-btn-youngAdult" class="age-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
-                                    청년(15~39)
-                                </button>
                                 <button onclick="setAgeFilter('senior')" id="age-btn-senior" class="age-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
                                     고령(65세+)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Economy, Jobs & Urban Safety Sub-Filter Bar (Visible in economySafety Mode) -->
+                        <div id="econ-filter-bar" class="hidden flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-300/80">
+                            <span class="text-[11px] font-extrabold text-slate-700 flex items-center gap-1.5">
+                                <i class="fa-solid fa-shield-halved text-slate-600"></i>
+                                <span>상권·일자리·안전 지표:</span>
+                            </span>
+                            <div class="flex flex-wrap items-center gap-1">
+                                <button onclick="setEconFilter('vitalityScore')" id="econ-btn-vitalityScore" class="econ-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-white shadow-2xs transition">
+                                    도시활력·안전 종합
+                                </button>
+                                <button onclick="setEconFilter('employmentRate')" id="econ-btn-employmentRate" class="econ-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
+                                    고용률(%)
+                                </button>
+                                <button onclick="setEconFilter('bizClosureRate')" id="econ-btn-bizClosureRate" class="econ-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
+                                    소상공인 폐업률
+                                </button>
+                                <button onclick="setEconFilter('safetyIndex')" id="econ-btn-safetyIndex" class="econ-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
+                                    지역안전지수(점)
+                                </button>
+                                <button onclick="setEconFilter('transitScore')" id="econ-btn-transitScore" class="econ-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
+                                    대중교통 접근성
                                 </button>
                             </div>
                         </div>
@@ -405,13 +430,27 @@
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-[11px] font-extrabold text-slate-700 flex items-center gap-1.5">
                                 <i class="fa-solid fa-house-user text-slate-600"></i>
-                                <span>인구·정주 환경 6대 세부 지표 (클릭 시 AI 분석 연동)</span>
+                                <span>인구·정주·복지 6대 핵심 지표 (클릭 시 AI 분석 연동)</span>
                             </span>
-                            <span class="text-[10px] text-slate-500 font-medium">KOSIS · 행안부 기준</span>
+                            <span class="text-[10px] text-slate-500 font-medium">KOSIS · 행안부 · 보건복지부</span>
                         </div>
                         <div class="grid grid-cols-3 gap-1.5" id="extinction-extra-grid">
                             <!-- Populated dynamically -->
                         </div>
+                    </div>
+                </div>
+
+                <!-- Economy & Urban Safety Panel (Shown in economySafety Mode) -->
+                <div class="hidden bg-slate-100/90 rounded-xl p-3.5 border border-slate-200 mb-4" id="econ-safety-panel">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                            <i class="fa-solid fa-briefcase text-slate-600"></i>
+                            <span>지역경제 · 상권 · 도시안전 6대 진단 지표</span>
+                        </span>
+                        <span class="text-[11px] text-slate-600 font-bold font-mono" id="econ-grdp-badge">1인당 GRDP: 3,420만원</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5" id="econ-safety-grid">
+                        <!-- Populated dynamically -->
                     </div>
                 </div>
 
@@ -658,7 +697,7 @@
             {
                 id: 'gangseo', name: '강서구', code: 'BUSAN-16', totalPop: '148,920명',
                 ageGroups: { youthChild: 18.2, youngAdult: 34.6, middleAged: 34.8, senior: 12.4 },
-                demoExtra: { female2039: 11.3, fertilityRate: 0.98, youthNetFlow: 3420, singleHousehold: 28.4, emptyHouse: 3.2, naturalChange: '+410명', livingPop: '21.4만명' },
+                demoExtra: { female2039: 15.8, fertilityRate: 0.98, youthNetFlow: 3420, singleHousehold: 28.4, emptyHouse: 3.9, naturalChange: '+410명', livingPop: '21.4만명' },
                 extinction: 0.912, extinctionDiff: '+0.024', elderlyRatio: '12.4%', youthFlow: '+3,420명',
                 extinctionTrend: [0.85, 0.87, 0.89, 0.90, 0.912],
                 budgetRate: 88.4, budgetTotal: '8,920억', budgetTotalNum: 8920, welfareBudgetRatio: '34.2%', unspentEst: '4.1%',
@@ -670,13 +709,14 @@
                     admin:   { label: '일반행정·안전·기타', allocated: 1320, executed: 1122, rate: 85.0 }
                 },
                 keyProjects: [
-                    { name: '에코델타시티 스마트보육·돌봄 인프라 확충', dept: '가족행복과', allocated: 420, executed: 388, status: '정상추진' },
-                    { name: '서부산 산업단지 청년 통근·정주 지원사업', dept: '일자리경제과', allocated: 315, executed: 284, status: '정상추진' },
-                    { name: '명지국제신도시 문화복합센터 건립', dept: '문화체육과', allocated: 540, executed: 464, status: '정상추진' },
-                    { name: '낙동강 하구 생태탐방로·수변공원 정비', dept: '공원녹지과', allocated: 280, executed: 241, status: '집행양호' }
+                    { name: '에코델타시티 스마트물관리·생활SOC 확충', dept: '도시개발과', allocated: 640, executed: 570, status: '집행양호' },
+                    { name: '명지국제신도시 국공립어린이집·돌봄센터 건립', dept: '가족복지과', allocated: 420, executed: 386, status: '집행양호' },
+                    { name: '녹산국가산단 청년근로자 통근버스·주거지원', dept: '일자리경제과', allocated: 310, executed: 273, status: '정상추진' },
+                    { name: '가덕도신공항 연계 도로·교통기반 정비사업', dept: '건설과', allocated: 510, executed: 439, status: '정상추진' }
                 ],
-                welfareScore: 86.5, vulnRatio: '6.8%', emergencySupport: '1,420건',
-                welfareTrend: [79, 81, 83, 85, 86.5]
+                welfareScore: 86.5, vulnRatio: '6.8%', vulnRatioNum: 6.8, emergencySupport: '1,420건',
+                welfareTrend: [79, 81, 83, 85, 86.5],
+                econSafety: { vitalityScore: 87.8, employmentRate: 66.4, bizClosureRate: 8.9, safetyIndex: 84.2, transitScore: 76.5, grdp: '4,890만원', cctvDensity: '92.4점', econTrend: [82.5, 84.0, 85.4, 86.7, 87.8] }
             },
             {
                 id: 'buk', name: '북구', code: 'BUSAN-08', totalPop: '271,340명',
@@ -698,8 +738,9 @@
                     { name: '화명생태공원 연결 보행교 안전개선', dept: '건설과', allocated: 210, executed: 174, status: '정상추진' },
                     { name: '긴급복지 생계·의료 위기가구 지원', dept: '생활보장과', allocated: 485, executed: 432, status: '집행양호' }
                 ],
-                welfareScore: 78.2, vulnRatio: '11.4%', emergencySupport: '2,890건',
-                welfareTrend: [74, 75, 76.5, 77.4, 78.2]
+                welfareScore: 78.2, vulnRatio: '11.4%', vulnRatioNum: 11.4, emergencySupport: '2,890건',
+                welfareTrend: [74, 75, 76.5, 77.4, 78.2],
+                econSafety: { vitalityScore: 76.4, employmentRate: 58.9, bizClosureRate: 11.6, safetyIndex: 79.5, transitScore: 84.2, grdp: '2,310만원', cctvDensity: '85.1점', econTrend: [74.0, 74.8, 75.3, 75.9, 76.4] }
             },
             {
                 id: 'geumjeong', name: '금정구', code: 'BUSAN-11', totalPop: '214,890명',
@@ -721,8 +762,9 @@
                     { name: '독거노인 응급안전안심 및 고독사 예방', dept: '노인장애인과', allocated: 320, executed: 282, status: '집행양호' },
                     { name: '회동수원지 생태관광 탐방인프라 조성', dept: '문화관광과', allocated: 195, executed: 158, status: '정상추진' }
                 ],
-                welfareScore: 76.8, vulnRatio: '10.9%', emergencySupport: '2,310건',
-                welfareTrend: [72, 73.5, 74.8, 75.9, 76.8]
+                welfareScore: 76.8, vulnRatio: '10.9%', vulnRatioNum: 10.9, emergencySupport: '2,310건',
+                welfareTrend: [72, 73.5, 74.8, 75.9, 76.8],
+                econSafety: { vitalityScore: 77.1, employmentRate: 57.6, bizClosureRate: 12.8, safetyIndex: 82.1, transitScore: 85.0, grdp: '2,890만원', cctvDensity: '87.4점', econTrend: [75.2, 75.8, 76.3, 76.7, 77.1] }
             },
             {
                 id: 'gijang', name: '기장군', code: 'BUSAN-15', totalPop: '179,610명',
@@ -744,8 +786,9 @@
                     { name: '오시리아 관광단지 연계 해안도로 교통개선', dept: '교통행정과', allocated: 520, executed: 437, status: '정상추진' },
                     { name: '농어촌 소득증대 및 수산자원 회복 지원', dept: '해양수산과', allocated: 340, executed: 296, status: '정상추진' }
                 ],
-                welfareScore: 84.0, vulnRatio: '8.1%', emergencySupport: '1,680건',
-                welfareTrend: [78, 80, 81.5, 82.8, 84.0]
+                welfareScore: 84.0, vulnRatio: '8.1%', vulnRatioNum: 8.1, emergencySupport: '1,680건',
+                welfareTrend: [78, 80, 81.5, 82.8, 84.0],
+                econSafety: { vitalityScore: 84.6, employmentRate: 63.8, bizClosureRate: 9.4, safetyIndex: 83.5, transitScore: 72.8, grdp: '4,410만원', cctvDensity: '88.9점', econTrend: [80.1, 81.4, 82.5, 83.6, 84.6] }
             },
             {
                 id: 'sasang', name: '사상구', code: 'BUSAN-14', totalPop: '201,450명',
@@ -767,8 +810,9 @@
                     { name: '삼락생태공원 연계 도심보행길 조성', dept: '건설과', allocated: 230, executed: 189, status: '정상추진' },
                     { name: '중장년 1인가구 고독사 예방 및 일자리 연계', dept: '희망복지과', allocated: 195, executed: 172, status: '집행양호' }
                 ],
-                welfareScore: 79.5, vulnRatio: '12.1%', emergencySupport: '2,740건',
-                welfareTrend: [75, 76.2, 77.5, 78.4, 79.5]
+                welfareScore: 79.5, vulnRatio: '12.1%', vulnRatioNum: 12.1, emergencySupport: '2,740건',
+                welfareTrend: [75, 76.2, 77.5, 78.4, 79.5],
+                econSafety: { vitalityScore: 78.9, employmentRate: 61.5, bizClosureRate: 11.2, safetyIndex: 76.8, transitScore: 86.4, grdp: '3,950만원', cctvDensity: '84.6점', econTrend: [76.2, 77.0, 77.6, 78.3, 78.9] }
             },
             {
                 id: 'busanjin', name: '부산진구', code: 'BUSAN-05', totalPop: '358,720명',
@@ -790,8 +834,9 @@
                     { name: '전포카페거리 보행환경 및 골목상권 활성화', dept: '경제관광과', allocated: 290, executed: 241, status: '정상추진' },
                     { name: '부산시민공원 주변 생활문화 인프라 확충', dept: '문화체육과', allocated: 340, executed: 282, status: '정상추진' }
                 ],
-                welfareScore: 81.4, vulnRatio: '11.2%', emergencySupport: '3,410건',
-                welfareTrend: [77, 78.2, 79.4, 80.5, 81.4]
+                welfareScore: 81.4, vulnRatio: '11.2%', vulnRatioNum: 11.2, emergencySupport: '3,410건',
+                welfareTrend: [77, 78.2, 79.4, 80.5, 81.4],
+                econSafety: { vitalityScore: 83.2, employmentRate: 60.8, bizClosureRate: 13.4, safetyIndex: 78.2, transitScore: 95.4, grdp: '3,480만원', cctvDensity: '91.8점', econTrend: [80.4, 81.1, 81.9, 82.6, 83.2] }
             },
             {
                 id: 'dongnae', name: '동래구', code: 'BUSAN-06', totalPop: '273,910명',
@@ -813,8 +858,9 @@
                     { name: '초등 돌봄교실 및 교육경비 보조금 지원', dept: '평생교육과', allocated: 245, executed: 221, status: '집행양호' },
                     { name: '어르신 활력일자리 및 경로당 현대화', dept: '노인장애인과', allocated: 460, executed: 414, status: '집행양호' }
                 ],
-                welfareScore: 82.9, vulnRatio: '9.4%', emergencySupport: '2,150건',
-                welfareTrend: [79, 80.1, 81.2, 82.0, 82.9]
+                welfareScore: 82.9, vulnRatio: '9.4%', vulnRatioNum: 9.4, emergencySupport: '2,150건',
+                welfareTrend: [79, 80.1, 81.2, 82.0, 82.9],
+                econSafety: { vitalityScore: 82.5, employmentRate: 60.2, bizClosureRate: 10.5, safetyIndex: 85.4, transitScore: 91.2, grdp: '2,760만원', cctvDensity: '90.5점', econTrend: [79.8, 80.5, 81.2, 81.9, 82.5] }
             },
             {
                 id: 'haeundae', name: '해운대구', code: 'BUSAN-09', totalPop: '381,200명',
@@ -836,8 +882,9 @@
                     { name: '기초연금 및 취약계층 맞춤형 생계지원', dept: '복지정책과', allocated: 2150, executed: 1957, status: '집행양호' },
                     { name: '해운대해수욕장 사계절 스마트 관광인프라', dept: '관광시설관리사업소', allocated: 380, executed: 334, status: '집행양호' }
                 ],
-                welfareScore: 83.6, vulnRatio: '9.8%', emergencySupport: '2,980건',
-                welfareTrend: [80, 81.0, 82.0, 82.9, 83.6]
+                welfareScore: 83.6, vulnRatio: '9.8%', vulnRatioNum: 9.8, emergencySupport: '2,980건',
+                welfareTrend: [80, 81.0, 82.0, 82.9, 83.6],
+                econSafety: { vitalityScore: 86.4, employmentRate: 62.1, bizClosureRate: 11.4, safetyIndex: 84.8, transitScore: 88.9, grdp: '3,620만원', cctvDensity: '93.1점', econTrend: [83.2, 84.1, 85.0, 85.7, 86.4] }
             },
             {
                 id: 'saha', name: '사하구', code: 'BUSAN-10', totalPop: '296,540명',
@@ -859,8 +906,9 @@
                     { name: '위기가구 긴급복지 및 고독사 예방 안전망', dept: '희망복지과', allocated: 620, executed: 552, status: '집행양호' },
                     { name: '신평·장림 일반산단 근로자 정주여건 개선', dept: '경제진흥과', allocated: 350, executed: 280, status: '일부이월' }
                 ],
-                welfareScore: 80.8, vulnRatio: '11.9%', emergencySupport: '3,120건',
-                welfareTrend: [76, 77.3, 78.6, 79.8, 80.8]
+                welfareScore: 80.8, vulnRatio: '11.9%', vulnRatioNum: 11.9, emergencySupport: '3,120건',
+                welfareTrend: [76, 77.3, 78.6, 79.8, 80.8],
+                econSafety: { vitalityScore: 78.5, employmentRate: 60.4, bizClosureRate: 11.8, safetyIndex: 79.2, transitScore: 83.6, grdp: '3,390만원', cctvDensity: '86.2점', econTrend: [75.8, 76.5, 77.2, 77.9, 78.5] }
             },
             {
                 id: 'seo', name: '서구', code: 'BUSAN-02', totalPop: '103,810명',
@@ -882,8 +930,9 @@
                     { name: '초고령 독거어르신 돌봄 및 노인일자리 확대', dept: '복지정책과', allocated: 980, executed: 843, status: '정상추진' },
                     { name: '송도해수욕장 연안안전 및 관광환경 정비', dept: '문화관광과', allocated: 190, executed: 150, status: '정상추진' }
                 ],
-                welfareScore: 74.5, vulnRatio: '14.2%', emergencySupport: '2,190건',
-                welfareTrend: [70, 71.2, 72.4, 73.5, 74.5]
+                welfareScore: 74.5, vulnRatio: '14.2%', vulnRatioNum: 14.2, emergencySupport: '2,190건',
+                welfareTrend: [70, 71.2, 72.4, 73.5, 74.5],
+                econSafety: { vitalityScore: 74.8, employmentRate: 56.8, bizClosureRate: 12.4, safetyIndex: 77.6, transitScore: 82.4, grdp: '3,120만원', cctvDensity: '84.9점', econTrend: [72.5, 73.1, 73.7, 74.2, 74.8] }
             },
             {
                 id: 'yeonje', name: '연제구', code: 'BUSAN-13', totalPop: '205,430명',
@@ -905,8 +954,9 @@
                     { name: '출산장려 및 영유아 가정양육 돌봄지원', dept: '가족복지과', allocated: 690, executed: 635, status: '집행양호' },
                     { name: '배산성지 역사문화공원 정비사업', dept: '문화체육과', allocated: 185, executed: 157, status: '정상추진' }
                 ],
-                welfareScore: 84.3, vulnRatio: '9.1%', emergencySupport: '1,840건',
-                welfareTrend: [80.5, 81.5, 82.6, 83.5, 84.3]
+                welfareScore: 84.3, vulnRatio: '9.1%', vulnRatioNum: 9.1, emergencySupport: '1,840건',
+                welfareTrend: [80.5, 81.5, 82.6, 83.5, 84.3],
+                econSafety: { vitalityScore: 84.9, employmentRate: 61.9, bizClosureRate: 10.8, safetyIndex: 86.2, transitScore: 94.8, grdp: '3,790만원', cctvDensity: '92.1점', econTrend: [81.6, 82.4, 83.3, 84.1, 84.9] }
             },
             {
                 id: 'suyeong', name: '수영구', code: 'BUSAN-12', totalPop: '174,680명',
@@ -928,8 +978,9 @@
                     { name: '어르신 맞춤형 통합돌봄 및 기초연금 지원', dept: '복지정책과', allocated: 1120, executed: 1008, status: '집행양호' },
                     { name: '민락수변공원 친환경 가족휴식공간 재조성', dept: '공원녹지과', allocated: 215, executed: 183, status: '정상추진' }
                 ],
-                welfareScore: 83.1, vulnRatio: '9.5%', emergencySupport: '1,720건',
-                welfareTrend: [79.5, 80.4, 81.3, 82.2, 83.1]
+                welfareScore: 83.1, vulnRatio: '9.5%', vulnRatioNum: 9.5, emergencySupport: '1,720건',
+                welfareTrend: [79.5, 80.4, 81.3, 82.2, 83.1],
+                econSafety: { vitalityScore: 83.8, employmentRate: 60.5, bizClosureRate: 12.1, safetyIndex: 83.9, transitScore: 91.5, grdp: '2,940만원', cctvDensity: '90.2점', econTrend: [80.8, 81.6, 82.4, 83.1, 83.8] }
             },
             {
                 id: 'jung', name: '중구', code: 'BUSAN-01', totalPop: '38,620명',
@@ -951,8 +1002,9 @@
                     { name: '원도심 1인가구·고령층 긴급돌봄 안전망 강화', dept: '주민복지과', allocated: 640, executed: 538, status: '정상추진' },
                     { name: '용두산공원 일대 야간관광 콘텐츠 확충', dept: '문화관광과', allocated: 165, executed: 129, status: '집행독려' }
                 ],
-                welfareScore: 73.8, vulnRatio: '14.8%', emergencySupport: '1,340건',
-                welfareTrend: [69.5, 70.6, 71.8, 72.8, 73.8]
+                welfareScore: 73.8, vulnRatio: '14.8%', vulnRatioNum: 14.8, emergencySupport: '1,340건',
+                welfareTrend: [69.5, 70.6, 71.8, 72.8, 73.8],
+                econSafety: { vitalityScore: 73.4, employmentRate: 57.2, bizClosureRate: 14.9, safetyIndex: 74.5, transitScore: 93.2, grdp: '5,680만원', cctvDensity: '89.4점', econTrend: [71.2, 71.8, 72.3, 72.9, 73.4] }
             },
             {
                 id: 'dong', name: '동구', code: 'BUSAN-03', totalPop: '86,910명',
@@ -974,8 +1026,9 @@
                     { name: '취약계층 집중돌봄 및 긴급복지 안전망 운영', dept: '복지정책과', allocated: 1150, executed: 1001, status: '집행양호' },
                     { name: '산복도로 노후경사지 재해위험 정비사업', dept: '안전도시과', allocated: 260, executed: 203, status: '정상추진' }
                 ],
-                welfareScore: 76.2, vulnRatio: '15.1%', emergencySupport: '2,280건',
-                welfareTrend: [71.5, 72.8, 74.0, 75.1, 76.2]
+                welfareScore: 76.2, vulnRatio: '15.1%', vulnRatioNum: 15.1, emergencySupport: '2,280건',
+                welfareTrend: [71.5, 72.8, 74.0, 75.1, 76.2],
+                econSafety: { vitalityScore: 75.6, employmentRate: 58.1, bizClosureRate: 13.7, safetyIndex: 75.9, transitScore: 90.8, grdp: '4,920만원', cctvDensity: '86.8점', econTrend: [73.0, 73.6, 74.3, 74.9, 75.6] }
             },
             {
                 id: 'nam', name: '남구', code: 'BUSAN-07', totalPop: '254,180명',
@@ -997,8 +1050,9 @@
                     { name: '우암·감만 노후주거지 생활SOC 확충사업', dept: '도시재생과', allocated: 410, executed: 328, status: '정상추진' },
                     { name: '기초연금 및 어르신 맞춤형 복지돌봄 지원', dept: '노인장애인과', allocated: 1540, executed: 1371, status: '집행양호' }
                 ],
-                welfareScore: 80.5, vulnRatio: '10.6%', emergencySupport: '2,390건',
-                welfareTrend: [76.5, 77.5, 78.6, 79.6, 80.5]
+                welfareScore: 80.5, vulnRatio: '10.6%', vulnRatioNum: 10.6, emergencySupport: '2,390건',
+                welfareTrend: [76.5, 77.5, 78.6, 79.6, 80.5],
+                econSafety: { vitalityScore: 81.7, employmentRate: 60.9, bizClosureRate: 10.9, safetyIndex: 82.6, transitScore: 87.4, grdp: '3,840만원', cctvDensity: '89.1점', econTrend: [78.8, 79.5, 80.2, 81.0, 81.7] }
             },
             {
                 id: 'yeongdo', name: '영도구', code: 'BUSAN-04', totalPop: '105,420명',
@@ -1020,14 +1074,16 @@
                     { name: '흰여울문화마을·태종대 체류형 관광인프라', dept: '문화관광과', allocated: 260, executed: 205, status: '정상추진' },
                     { name: '청년 정착 주거비·창업공간 지원사업', dept: '일자리경제과', allocated: 185, executed: 141, status: '집행독려' }
                 ],
-                welfareScore: 75.4, vulnRatio: '15.6%', emergencySupport: '2,540건',
-                welfareTrend: [71.0, 72.1, 73.2, 74.3, 75.4]
+                welfareScore: 75.4, vulnRatio: '15.6%', vulnRatioNum: 15.6, emergencySupport: '2,540건',
+                welfareTrend: [71.0, 72.1, 73.2, 74.3, 75.4],
+                econSafety: { vitalityScore: 73.9, employmentRate: 56.4, bizClosureRate: 13.2, safetyIndex: 76.2, transitScore: 78.5, grdp: '2,980만원', cctvDensity: '85.3점', econTrend: [71.5, 72.1, 72.7, 73.3, 73.9] }
             }
         ];
 
         // Application State
-        let currentMode = 'extinction'; // 'extinction' | 'budget' | 'welfare'
-        let currentAgeFilter = 'all'; // 'all' | 'youthChild' | 'youngAdult' | 'middleAged' | 'senior'
+        let currentMode = 'extinction'; // 'extinction' | 'budget' | 'economySafety'
+        let currentAgeFilter = 'all'; // 'all' | 'welfareScore' | 'vulnRatio' | 'female2039' | 'fertilityRate' | 'youthNetFlow' | 'singleHousehold' | 'emptyHouse' | 'youthChild' | 'youngAdult' | 'middleAged' | 'senior'
+        let currentEconFilter = 'vitalityScore'; // 'vitalityScore' | 'employmentRate' | 'bizClosureRate' | 'safetyIndex' | 'transitScore'
         let currentBudgetSector = 'all'; // 'all' | 'welfare' | 'economy' | 'culture' | 'admin'
         let selectedDistrictId = 'yeongdo';
         let currentAiFormat = 'report'; // 'report' | 'shortform' | 'insight'
@@ -1098,21 +1154,27 @@
         function renderAll() {
             const ageBar = document.getElementById('age-filter-bar');
             const budgetBar = document.getElementById('budget-filter-bar');
+            const econBar = document.getElementById('econ-filter-bar');
             const ageCompPanel = document.getElementById('age-composition-panel');
             const budgetCompPanel = document.getElementById('budget-composition-panel');
+            const econSafetyPanel = document.getElementById('econ-safety-panel');
             const extExtraPanel = document.getElementById('extinction-extra-indicators');
 
             if (ageBar) ageBar.style.display = currentMode === 'extinction' ? 'flex' : 'none';
             if (budgetBar) budgetBar.style.display = currentMode === 'budget' ? 'flex' : 'none';
+            if (econBar) econBar.style.display = currentMode === 'economySafety' ? 'flex' : 'none';
             if (extExtraPanel) extExtraPanel.style.display = currentMode === 'extinction' ? 'block' : 'none';
 
-            if (ageCompPanel && budgetCompPanel) {
+            if (ageCompPanel && budgetCompPanel && econSafetyPanel) {
+                ageCompPanel.classList.add('hidden');
+                budgetCompPanel.classList.add('hidden');
+                econSafetyPanel.classList.add('hidden');
                 if (currentMode === 'budget') {
-                    ageCompPanel.classList.add('hidden');
                     budgetCompPanel.classList.remove('hidden');
+                } else if (currentMode === 'economySafety') {
+                    econSafetyPanel.classList.remove('hidden');
                 } else {
                     ageCompPanel.classList.remove('hidden');
-                    budgetCompPanel.classList.add('hidden');
                 }
             }
 
@@ -1138,6 +1200,8 @@
             renderComparisonChart();
             const labelMap = {
                 all: '종합 인구소멸 위험지수',
+                welfareScore: '민생·복지 안전망 종합지수',
+                vulnRatio: '관내 취약계층 인구 비율',
                 female2039: '2039 여성인구 비율 (소멸지수 분자)',
                 fertilityRate: '합계출산율 (가임여성 1인당)',
                 youthNetFlow: '청년층(19~39세) 순이동 규모',
@@ -1148,7 +1212,28 @@
                 middleAged: '중장년(40~64세) 인구 비율',
                 senior: '고령층(65세 이상) 인구 비율'
             };
-            showToast(`인구·정주 지표 전환: ${labelMap[ageKey]}`);
+            showToast(`인구·복지 지표 전환: ${labelMap[ageKey]}`);
+        }
+
+        function setEconFilter(econKey) {
+            currentEconFilter = econKey;
+            document.querySelectorAll('.econ-filter-btn').forEach(btn => {
+                btn.className = 'econ-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition';
+            });
+            const active = document.getElementById(`econ-btn-${econKey}`);
+            if (active) {
+                active.className = 'econ-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-white shadow-2xs transition';
+            }
+            renderDistrictMap();
+            renderComparisonChart();
+            const econLabelMap = {
+                vitalityScore: '도시활력·안전 종합지수',
+                employmentRate: '자치구별 고용률 (%)',
+                bizClosureRate: '소상공인·자영업 폐업률 (%)',
+                safetyIndex: '행정안전부 지역안전지수 (점)',
+                transitScore: '대중교통 접근성 지수 (점)'
+            };
+            showToast(`상권·일자리·안전 지표 전환: ${econLabelMap[econKey]}`);
         }
 
         function setBudgetSector(sectorKey) {
@@ -1186,9 +1271,9 @@
         }
 
         function getModeTitle(mode) {
-            if (mode === 'extinction') return '부산 16개 구·군 인구소멸 위험지수';
+            if (mode === 'extinction') return '부산 16개 구·군 인구·복지 통합지수';
             if (mode === 'budget') return '자치구별 예산 집행률 및 세부내역';
-            return '지역 복지·민생 안전망 지표';
+            return '자치구별 상권·일자리·생활안전 지표';
         }
 
         function selectDistrict(id) {
@@ -1206,8 +1291,14 @@
             if (currentMode === 'extinction') {
                 if (currentAgeFilter === 'all') {
                     sorted.sort((a, b) => a.extinction - b.extinction);
-                } else if (['female2039', 'fertilityRate', 'youthNetFlow', 'singleHousehold', 'emptyHouse'].includes(currentAgeFilter)) {
+                } else if (currentAgeFilter === 'welfareScore') {
+                    sorted.sort((a, b) => a.welfareScore - b.welfareScore);
+                } else if (currentAgeFilter === 'vulnRatio') {
+                    sorted.sort((a, b) => b.vulnRatioNum - a.vulnRatioNum);
+                } else if (['female2039', 'fertilityRate', 'youthNetFlow'].includes(currentAgeFilter)) {
                     sorted.sort((a, b) => a.demoExtra[currentAgeFilter] - b.demoExtra[currentAgeFilter]);
+                } else if (['singleHousehold', 'emptyHouse'].includes(currentAgeFilter)) {
+                    sorted.sort((a, b) => b.demoExtra[currentAgeFilter] - a.demoExtra[currentAgeFilter]);
                 } else {
                     sorted.sort((a, b) => a.ageGroups[currentAgeFilter] - b.ageGroups[currentAgeFilter]);
                 }
@@ -1218,7 +1309,11 @@
                     sorted.sort((a, b) => a.budgetSectors[currentBudgetSector].rate - b.budgetSectors[currentBudgetSector].rate);
                 }
             } else {
-                sorted.sort((a, b) => a.welfareScore - b.welfareScore);
+                if (currentEconFilter === 'bizClosureRate') {
+                    sorted.sort((a, b) => b.econSafety.bizClosureRate - a.econSafety.bizClosureRate);
+                } else {
+                    sorted.sort((a, b) => a.econSafety[currentEconFilter] - b.econSafety[currentEconFilter]);
+                }
             }
             const target = type === 'worst' ? sorted[0] : sorted[sorted.length - 1];
             selectDistrict(target.id);
@@ -1234,10 +1329,10 @@
 
             if (currentMode === 'extinction') {
                 cards = [
-                    { title: '부산 평균 소멸위험지수', value: '0.440', sub: '전년 대비 -0.015 (위험진입 단계)', icon: 'fa-chart-line', color: 'amber' },
-                    { title: '소멸 고위험 자치구', value: '4개 구', sub: '영도구(0.268)·서구·동구·중구', icon: 'fa-triangle-exclamation', color: 'rose' },
-                    { title: '65세 이상 고령화율', value: '23.8%', sub: '전국 특·광역시 중 최고 수준 지속', icon: 'fa-person-cane', color: 'slate' },
-                    { title: '청년 순유입 상위 지역', value: '강서·기장', sub: '강서구 +3,420명 / 기장군 +1,650명', icon: 'fa-arrow-trend-up', color: 'emerald' }
+                    { title: '부산 평균 소멸위험지수', value: '0.440', sub: '고위험 4개구(영도·서·동·중구) 집중', icon: 'fa-chart-line', color: 'amber' },
+                    { title: '65세 이상 초고령화율', value: '23.8%', sub: '영도구(32.4%)·중구(30.5%) 최고', icon: 'fa-person-cane', color: 'rose' },
+                    { title: '민생·복지 안전망 지수', value: '79.7점', sub: '취약계층 집중관리 영도·동구(15%↑)', icon: 'fa-hand-holding-heart', color: 'slate' },
+                    { title: '연간 긴급복지 지원 실적', value: '36,920건', sub: '사하·부산진·영도구 수요 집중', icon: 'fa-hands-holding-child', color: 'emerald' }
                 ];
             } else if (currentMode === 'budget') {
                 cards = [
@@ -1248,10 +1343,10 @@
                 ];
             } else {
                 cards = [
-                    { title: '부산 민생·복지 종합지수', value: '79.7점', sub: '긴급복지 및 돌봄 대응력 평가', icon: 'fa-heart-pulse', color: 'emerald' },
-                    { title: '취약계층 집중 관리구', value: '영도·동구', sub: '기초생활·독거노인 비율 15% 상회', icon: 'fa-house-medical', color: 'rose' },
-                    { title: '연간 긴급복지 지원 건수', value: '36,920건', sub: '사하구·부산진구·영도구 수요 집중', icon: 'fa-hands-holding-child', color: 'slate' },
-                    { title: '민관 협력 기탁 연계율', value: '92.4%', sub: '지역 기업·행정복지센터 특화사업', icon: 'fa-handshake-angle', color: 'amber' }
+                    { title: '부산 평균 고용률(15~64세)', value: '60.2%', sub: '강서구(66.4%)·기장군(63.8%) 최상위', icon: 'fa-briefcase', color: 'emerald' },
+                    { title: '소상공인 평균 폐업률', value: '11.9%', sub: '중구(14.9%)·동구(13.7%) 상권 위축 경계', icon: 'fa-store-slash', color: 'rose' },
+                    { title: '지역안전지수 평균', value: '80.7점', sub: '연제구(86.2)·동래구(85.4) 안전 최우수', icon: 'fa-shield-halved', color: 'slate' },
+                    { title: '대중교통 접근성 1위', value: '부산진 95.4점', sub: '연제(94.8)·중구(93.2)·수영(91.5) 순', icon: 'fa-bus', color: 'amber' }
                 ];
             }
 
@@ -1282,6 +1377,20 @@
         function getStatusStyle(district) {
             if (currentMode === 'extinction') {
                 if (currentAgeFilter !== 'all') {
+                    if (currentAgeFilter === 'welfareScore') {
+                        const v = district.welfareScore;
+                        if (v < 76.0) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '집중지원', valText: v.toFixed(1) + '점' };
+                        if (v < 80.0) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '관심', valText: v.toFixed(1) + '점' };
+                        if (v < 83.5) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '안정', valText: v.toFixed(1) + '점' };
+                        return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '우수', valText: v.toFixed(1) + '점' };
+                    }
+                    if (currentAgeFilter === 'vulnRatio') {
+                        const vr = district.vulnRatioNum;
+                        if (vr >= 14.0) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '취약밀집', valText: vr.toFixed(1) + '%' };
+                        if (vr >= 11.5) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '주의', valText: vr.toFixed(1) + '%' };
+                        if (vr >= 9.5) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '보통', valText: vr.toFixed(1) + '%' };
+                        return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '양호', valText: vr.toFixed(1) + '%' };
+                    }
                     if (currentAgeFilter === 'female2039') {
                         const r = district.demoExtra.female2039;
                         if (r < 9.5) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '급감경계', valText: r.toFixed(1) + '%' };
@@ -1352,11 +1461,40 @@
                 if (v < 87.0) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '양호', valText: v.toFixed(1) + '%' };
                 return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '우수', valText: v.toFixed(1) + '%' };
             } else {
-                const v = district.welfareScore;
-                if (v < 76.0) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '집중지원', valText: v.toFixed(1) + '점' };
-                if (v < 80.0) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '관심', valText: v.toFixed(1) + '점' };
-                if (v < 83.5) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '안정', valText: v.toFixed(1) + '점' };
-                return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '우수', valText: v.toFixed(1) + '점' };
+                const es = district.econSafety;
+                if (currentEconFilter === 'bizClosureRate') {
+                    const c = es.bizClosureRate;
+                    if (c >= 13.0) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '폐업경계', valText: c.toFixed(1) + '%' };
+                    if (c >= 11.5) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '주의', valText: c.toFixed(1) + '%' };
+                    if (c >= 10.0) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '보통', valText: c.toFixed(1) + '%' };
+                    return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '상권안정', valText: c.toFixed(1) + '%' };
+                }
+                if (currentEconFilter === 'employmentRate') {
+                    const e = es.employmentRate;
+                    if (e < 58.0) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '고용부진', valText: e.toFixed(1) + '%' };
+                    if (e < 60.5) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '보통', valText: e.toFixed(1) + '%' };
+                    if (e < 62.5) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '양호', valText: e.toFixed(1) + '%' };
+                    return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '고용우수', valText: e.toFixed(1) + '%' };
+                }
+                if (currentEconFilter === 'safetyIndex') {
+                    const s = es.safetyIndex;
+                    if (s < 77.0) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '안전보강', valText: s.toFixed(1) + '점' };
+                    if (s < 81.0) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '보통', valText: s.toFixed(1) + '점' };
+                    if (s < 84.5) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '양호', valText: s.toFixed(1) + '점' };
+                    return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '안전우수', valText: s.toFixed(1) + '점' };
+                }
+                if (currentEconFilter === 'transitScore') {
+                    const t = es.transitScore;
+                    if (t < 78.0) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '교통소외', valText: t.toFixed(1) + '점' };
+                    if (t < 85.0) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '보통', valText: t.toFixed(1) + '점' };
+                    if (t < 91.0) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '양호', valText: t.toFixed(1) + '점' };
+                    return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '역세권우수', valText: t.toFixed(1) + '점' };
+                }
+                const v = es.vitalityScore;
+                if (v < 76.0) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '활력저하', valText: v.toFixed(1) + '점' };
+                if (v < 80.0) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '보통', valText: v.toFixed(1) + '점' };
+                if (v < 84.0) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '양호', valText: v.toFixed(1) + '점' };
+                return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '최우수', valText: v.toFixed(1) + '점' };
             }
         }
 
@@ -1367,7 +1505,9 @@
 
             if (currentMode === 'extinction') {
                 const titleSuffixMap = {
-                    all: '인구소멸 위험 현황',
+                    all: '인구·복지 통합 및 소멸위험 현황',
+                    welfareScore: '민생·복지 안전망 지수 현황',
+                    vulnRatio: '관내 취약계층 인구 비율 현황',
                     female2039: '2039 여성인구 비율 현황',
                     fertilityRate: '합계출산율 현황',
                     youthNetFlow: '청년층(19~39세) 순이동 현황',
@@ -1410,12 +1550,19 @@
                     <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>우수(&ge;87%)</span>
                 `;
             } else {
-                mapTitle.textContent = '부산광역시 16개 구·군 복지·민생 안전망 지표';
+                const econTitleMap = {
+                    vitalityScore: '도시활력·안전 종합지수 현황',
+                    employmentRate: '자치구별 고용률(%) 현황',
+                    bizClosureRate: '소상공인 폐업률(%) 현황',
+                    safetyIndex: '행정안전부 지역안전지수 현황',
+                    transitScore: '대중교통 접근성 지수 현황'
+                };
+                mapTitle.textContent = `부산광역시 16개 구·군 ${econTitleMap[currentEconFilter]}`;
                 legend.innerHTML = `
-                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600"></span>집중지원</span>
-                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>관심</span>
-                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-600"></span>안정</span>
-                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>우수</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600"></span>경계·부진</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>보통</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-600"></span>양호</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>최우수</span>
                 `;
             }
 
@@ -1423,10 +1570,10 @@
                 const st = getStatusStyle(d);
                 const isSelected = d.id === selectedDistrictId;
                 const subRight = currentMode === 'extinction'
-                    ? (currentAgeFilter === 'all' ? d.totalPop : `지수 ${d.extinction.toFixed(2)}`)
+                    ? (currentAgeFilter === 'all' ? `복지 ${d.welfareScore}점` : `지수 ${d.extinction.toFixed(2)}`)
                     : (currentMode === 'budget'
                         ? (currentBudgetSector === 'all' ? d.budgetTotal : `${d.budgetSectors[currentBudgetSector].allocated.toLocaleString()}억`)
-                        : d.vulnRatio);
+                        : d.econSafety.grdp);
                 return `
                     <button onclick="selectDistrict('${d.id}')"
                         class="district-tile text-left p-2.5 sm:p-3 rounded-xl border ${st.bg} ${isSelected ? 'ring-2 ring-slate-800 bg-white shadow-md scale-[1.02]' : 'hover:bg-white'} flex flex-col justify-between gap-1.5">
@@ -1464,19 +1611,19 @@
 
             if (currentMode === 'extinction') {
                 mainMetric.textContent = d.extinction.toFixed(3);
-                metricLabel.textContent = `인구소멸위험지수 (${d.extinctionDiff})`;
+                metricLabel.textContent = `인구소멸위험지수 (${d.extinctionDiff}) · 복지 ${d.welfareScore}점`;
                 subContainer.innerHTML = `
                     <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
-                        <div class="text-[11px] text-slate-500 font-medium">65세 이상 고령화율</div>
-                        <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5 font-mono">${d.elderlyRatio}</div>
+                        <div class="text-[11px] text-slate-500 font-medium">고령화율 / 청년순이동</div>
+                        <div class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5 font-mono">${d.elderlyRatio} <span class="${d.youthFlow.startsWith('+') ? 'text-emerald-600' : 'text-rose-600'}">(${d.youthFlow})</span></div>
                     </div>
                     <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
-                        <div class="text-[11px] text-slate-500 font-medium">청년층 순이동</div>
-                        <div class="text-sm sm:text-base font-extrabold ${d.youthFlow.startsWith('+') ? 'text-emerald-600' : 'text-rose-600'} mt-0.5 font-mono">${d.youthFlow}</div>
+                        <div class="text-[11px] text-slate-500 font-medium">취약계층 비율</div>
+                        <div class="text-sm sm:text-base font-extrabold text-rose-600 mt-0.5 font-mono">${d.vulnRatio}</div>
                     </div>
                     <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
-                        <div class="text-[11px] text-slate-500 font-medium">부산 평균 대비</div>
-                        <div class="text-sm sm:text-base font-extrabold text-slate-800 mt-0.5 font-mono">${(d.extinction - 0.440 >= 0 ? '+' : '') + (d.extinction - 0.440).toFixed(3)}</div>
+                        <div class="text-[11px] text-slate-500 font-medium">긴급복지 지원실적</div>
+                        <div class="text-sm sm:text-base font-extrabold text-emerald-700 mt-0.5 font-mono">${d.emergencySupport}</div>
                     </div>
                 `;
             } else if (currentMode === 'budget') {
@@ -1498,20 +1645,21 @@
                     </div>
                 `;
             } else {
-                mainMetric.textContent = d.welfareScore.toFixed(1) + '점';
-                metricLabel.textContent = '민생·복지 안전망 종합지수';
+                const es = d.econSafety;
+                mainMetric.textContent = es.vitalityScore.toFixed(1) + '점';
+                metricLabel.textContent = '도시활력 · 상권 · 안전 종합지수';
                 subContainer.innerHTML = `
                     <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
-                        <div class="text-[11px] text-slate-500 font-medium">취약계층 인구비율</div>
-                        <div class="text-sm sm:text-base font-extrabold text-rose-600 mt-0.5 font-mono">${d.vulnRatio}</div>
+                        <div class="text-[11px] text-slate-500 font-medium">자치구 고용률</div>
+                        <div class="text-sm sm:text-base font-extrabold text-emerald-700 mt-0.5 font-mono">${es.employmentRate}%</div>
                     </div>
                     <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
-                        <div class="text-[11px] text-slate-500 font-medium">긴급복지 지원실적</div>
-                        <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5 font-mono">${d.emergencySupport}</div>
+                        <div class="text-[11px] text-slate-500 font-medium">소상공인 폐업률</div>
+                        <div class="text-sm sm:text-base font-extrabold ${es.bizClosureRate >= 12.5 ? 'text-rose-600' : 'text-slate-900'} mt-0.5 font-mono">${es.bizClosureRate}%</div>
                     </div>
                     <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
-                        <div class="text-[11px] text-slate-500 font-medium">복지예산 편성비율</div>
-                        <div class="text-sm sm:text-base font-extrabold text-emerald-600 mt-0.5 font-mono">${d.welfareBudgetRatio}</div>
+                        <div class="text-[11px] text-slate-500 font-medium">지역안전지수</div>
+                        <div class="text-sm sm:text-base font-extrabold text-sky-700 mt-0.5 font-mono">${es.safetyIndex}점</div>
                     </div>
                 `;
             }
@@ -1562,10 +1710,32 @@
                     { label: '합계출산율', val: `${ex.fertilityRate}명`, color: ex.fertilityRate < 0.60 ? 'text-rose-600' : 'text-emerald-700', prompt: `${d.name} 합계출산율(${ex.fertilityRate}명) 현황과 보육·출산 정주여건 진단` },
                     { label: '1인가구 비율', val: `${ex.singleHousehold}%`, color: ex.singleHousehold >= 41.0 ? 'text-amber-700' : 'text-slate-900', prompt: `${d.name} 1인가구 비율(${ex.singleHousehold}%) 증가에 따른 고독사 예방 및 주거 대책` },
                     { label: '빈집 비율', val: `${ex.emptyHouse}%`, color: ex.emptyHouse >= 9.0 ? 'text-rose-600' : 'text-slate-900', prompt: `${d.name} 빈집 비율(${ex.emptyHouse}%) 실태와 원도심 빈집 정비·활용 방안` },
-                    { label: '자연증감(출생-사망)', val: ex.naturalChange, color: ex.naturalChange.startsWith('+') ? 'text-emerald-600' : 'text-rose-600', prompt: `${d.name} 인구 자연증감(${ex.naturalChange}) 추이와 고령화 대응 과제` },
+                    { label: '민생·복지 지수', val: `${d.welfareScore}점`, color: d.welfareScore < 76.0 ? 'text-rose-600' : 'text-emerald-700', prompt: `${d.name} 취약계층 비율(${d.vulnRatio})과 긴급복지 지원(${d.emergencySupport}) 현장 분석` },
                     { label: '주간 생활인구', val: ex.livingPop, color: 'text-sky-700', prompt: `${d.name} 정주인구(${d.totalPop}) 대비 생활인구(${ex.livingPop}) 유입 활성화 전략` }
                 ];
                 extraGrid.innerHTML = extraItems.map(item => `
+                    <button onclick="focusDemoIndicatorInAi('${item.prompt}')"
+                        class="bg-white hover:bg-slate-50 rounded-lg p-2 border border-slate-200 hover:border-slate-400 text-left transition shadow-2xs">
+                        <div class="text-[10px] text-slate-500 font-semibold truncate">${item.label}</div>
+                        <div class="text-xs sm:text-sm font-extrabold font-mono mt-0.5 ${item.color}">${item.val}</div>
+                    </button>
+                `).join('');
+            }
+
+            // Render Economy & Urban Safety 6 Indicators
+            const es = d.econSafety;
+            const econGrid = document.getElementById('econ-safety-grid');
+            if (econGrid && es) {
+                document.getElementById('econ-grdp-badge').textContent = `1인당 GRDP: ${es.grdp}`;
+                const econItems = [
+                    { label: '고용률 (15~64세)', val: `${es.employmentRate}%`, color: es.employmentRate >= 62.0 ? 'text-emerald-700' : 'text-slate-900', prompt: `${d.name} 고용률(${es.employmentRate}%) 추이와 지역 주력산업 일자리 활성화 방안` },
+                    { label: '소상공인 폐업률', val: `${es.bizClosureRate}%`, color: es.bizClosureRate >= 12.5 ? 'text-rose-600' : 'text-slate-900', prompt: `${d.name} 소상공인 폐업률(${es.bizClosureRate}%) 실태와 골목상권·전통시장 회생 대책` },
+                    { label: '지역안전지수', val: `${es.safetyIndex}점`, color: es.safetyIndex < 77.0 ? 'text-rose-600' : 'text-sky-700', prompt: `${d.name} 행정안전부 지역안전지수(${es.safetyIndex}점) 평가 및 재난·치안 인프라 보강 과제` },
+                    { label: '대중교통 접근성', val: `${es.transitScore}점`, color: es.transitScore >= 90.0 ? 'text-emerald-700' : 'text-slate-900', prompt: `${d.name} 대중교통 접근성(${es.transitScore}점) 분석과 교통 사각지대 해소 방안` },
+                    { label: '1인당 GRDP', val: es.grdp, color: 'text-slate-900', prompt: `${d.name} 1인당 지역내총생산(${es.grdp}) 구조와 주민 체감소득 격차 해소 제언` },
+                    { label: '방범·CCTV 밀도', val: es.cctvDensity, color: 'text-sky-700', prompt: `${d.name} 스마트 방범·CCTV 안전망(${es.cctvDensity}) 구축 현황과 야간 보행안전 점검` }
+                ];
+                econGrid.innerHTML = econItems.map(item => `
                     <button onclick="focusDemoIndicatorInAi('${item.prompt}')"
                         class="bg-white hover:bg-slate-50 rounded-lg p-2 border border-slate-200 hover:border-slate-400 text-left transition shadow-2xs">
                         <div class="text-[10px] text-slate-500 font-semibold truncate">${item.label}</div>
@@ -1823,12 +1993,15 @@
             const ctx = document.getElementById('districtComparisonChart').getContext('2d');
             if (comparisonChart) comparisonChart.destroy();
 
-            const extraMetrics = ['female2039', 'fertilityRate', 'youthNetFlow', 'singleHousehold', 'emptyHouse'];
+            const extraMetrics = ['welfareScore', 'vulnRatio', 'female2039', 'fertilityRate', 'youthNetFlow', 'singleHousehold', 'emptyHouse'];
             const isExtraExtinctionMetric = currentMode === 'extinction' && extraMetrics.includes(currentAgeFilter);
+            const isEconMode = currentMode === 'economySafety';
 
             const sorted = [...busanDistricts].sort((a, b) => {
                 if (currentMode === 'extinction') {
                     if (currentAgeFilter === 'all') return a.extinction - b.extinction;
+                    if (currentAgeFilter === 'welfareScore') return a.welfareScore - b.welfareScore;
+                    if (currentAgeFilter === 'vulnRatio') return a.vulnRatioNum - b.vulnRatioNum;
                     if (isExtraExtinctionMetric) return a.demoExtra[currentAgeFilter] - b.demoExtra[currentAgeFilter];
                     return a.ageGroups[currentAgeFilter] - b.ageGroups[currentAgeFilter];
                 }
@@ -1836,20 +2009,22 @@
                     if (currentBudgetSector === 'all') return a.budgetRate - b.budgetRate;
                     return a.budgetSectors[currentBudgetSector].rate - b.budgetSectors[currentBudgetSector].rate;
                 }
-                return a.welfareScore - b.welfareScore;
+                return a.econSafety[currentEconFilter] - b.econSafety[currentEconFilter];
             });
 
             const labels = sorted.map(d => d.name);
             const totalValues = sorted.map(d => {
                 if (currentMode === 'extinction') {
                     if (currentAgeFilter === 'all') return d.extinction;
+                    if (currentAgeFilter === 'welfareScore') return d.welfareScore;
+                    if (currentAgeFilter === 'vulnRatio') return d.vulnRatioNum;
                     if (isExtraExtinctionMetric) return d.demoExtra[currentAgeFilter];
                     return d.ageGroups[currentAgeFilter];
                 }
                 if (currentMode === 'budget') {
                     return currentBudgetSector === 'all' ? d.budgetRate : d.budgetSectors[currentBudgetSector].rate;
                 }
-                return d.welfareScore;
+                return d.econSafety[currentEconFilter];
             });
 
             const barTitleEl = document.getElementById('bar-chart-title');
@@ -1858,8 +2033,35 @@
 
             let datasets = [];
 
-            if (isExtraExtinctionMetric) {
+            if (isEconMode) {
+                const econMeta = {
+                    vitalityScore: { title: '16개 구·군 도시활력·안전 종합지수 비교 (점)', sub: '고용·상권·치안·교통 인프라를 종합한 자치구별 도시 경쟁력 비교입니다.', unit: '점' },
+                    employmentRate: { title: '16개 구·군 고용률 비교 (%)', sub: '15~64세 생산가능인구 대비 취업자 비율 비교입니다.', unit: '%' },
+                    bizClosureRate: { title: '16개 구·군 소상공인 폐업률 비교 (%)', sub: '골목상권 및 자영업 경기 체감도를 보여주는 연간 폐업률 비교입니다.', unit: '%' },
+                    safetyIndex: { title: '16개 구·군 지역안전지수 비교 (점)', sub: '화재·교통·범죄·생활안전 등 분야별 안전수준 종합 점수입니다.', unit: '점' },
+                    transitScore: { title: '16개 구·군 대중교통 접근성 지수 비교 (점)', sub: '도시철도·시내버스 환승 편의 및 도보 접근성 평가 점수입니다.', unit: '점' }
+                };
+                const meta = econMeta[currentEconFilter];
+                barTitleEl.textContent = meta.title;
+                barSubEl.textContent = meta.sub;
+                barLegendEl.innerHTML = `<span class="text-slate-700">단위: ${meta.unit} (막대 클릭 시 구별 상세 브리핑 연동)</span>`;
+
+                datasets = [{
+                    label: meta.title,
+                    data: totalValues,
+                    backgroundColor: sorted.map(d => {
+                        if (d.id === selectedDistrictId) return '#0F172A';
+                        if (currentEconFilter === 'bizClosureRate') {
+                            return d.econSafety.bizClosureRate >= 12.5 ? 'rgba(225, 29, 72, 0.85)' : 'rgba(217, 119, 6, 0.82)';
+                        }
+                        return 'rgba(2, 132, 199, 0.85)';
+                    }),
+                    borderRadius: 6
+                }];
+            } else if (isExtraExtinctionMetric) {
                 const metricMeta = {
+                    welfareScore: { title: '16개 구·군 민생·복지 안전망 종합지수 비교 (점)', sub: '긴급복지 대응력과 취약계층 돌봄 인프라 수준을 종합 비교합니다.', unit: '점' },
+                    vulnRatio: { title: '16개 구·군 취약계층 인구 비율 비교 (%)', sub: '기초생활수급자·독거노인·중증장애인 등 복지 수요 집중도 비교입니다.', unit: '%' },
                     female2039: { title: '16개 구·군 2039 여성인구 비율 비교 (%)', sub: '인구소멸위험지수의 핵심 분자인 20~39세 가임기 여성인구 비중 비교입니다.', unit: '%' },
                     fertilityRate: { title: '16개 구·군 합계출산율 비교 (명)', sub: '가임여성 1명이 평생 낳을 것으로 예상되는 평균 출생아 수 비교입니다.', unit: '명' },
                     youthNetFlow: { title: '16개 구·군 청년층(19~39세) 순이동 비교 (명)', sub: '전입에서 전출을 뺀 청년 인구 순유입(+)·순유출(-) 규모 비교입니다.', unit: '명' },
@@ -1879,7 +2081,7 @@
                         if (currentAgeFilter === 'youthNetFlow') {
                             return d.demoExtra.youthNetFlow >= 0 ? 'rgba(5, 150, 105, 0.85)' : 'rgba(225, 29, 72, 0.85)';
                         }
-                        if (currentAgeFilter === 'singleHousehold' || currentAgeFilter === 'emptyHouse') {
+                        if (['singleHousehold', 'emptyHouse', 'vulnRatio'].includes(currentAgeFilter)) {
                             return 'rgba(217, 119, 6, 0.82)';
                         }
                         return 'rgba(2, 132, 199, 0.85)';
@@ -1982,6 +2184,8 @@
 
             const avgBadgeTextMap = {
                 all: '부산 평균: 0.440',
+                welfareScore: '복지지수 부산 평균: 79.7점',
+                vulnRatio: '취약계층 부산 평균: 11.4%',
                 female2039: '2039 여성 부산 평균: 10.6%',
                 fertilityRate: '부산 평균 합계출산율: 0.68명',
                 youthNetFlow: '청년 순유입 1위: 강서구(+3,420명)',
@@ -1991,6 +2195,14 @@
                 youngAdult: '청년층 부산 평균: 28.2%',
                 middleAged: '중장년 부산 평균: 37.7%',
                 senior: '고령층 부산 평균: 23.8%'
+            };
+
+            const econAvgTextMap = {
+                vitalityScore: '도시활력 부산 평균: 80.1점',
+                employmentRate: '고용률 부산 평균: 60.2%',
+                bizClosureRate: '소상공인 폐업률 평균: 11.9%',
+                safetyIndex: '지역안전지수 평균: 80.7점',
+                transitScore: '대중교통 접근성 평균: 86.7점'
             };
 
             const budgetAvgTextMap = {
@@ -2003,7 +2215,7 @@
 
             document.getElementById('avg-badge').textContent =
                 currentMode === 'extinction' ? avgBadgeTextMap[currentAgeFilter] :
-                currentMode === 'budget' ? budgetAvgTextMap[currentBudgetSector] : '부산 평균: 79.7점';
+                currentMode === 'budget' ? budgetAvgTextMap[currentBudgetSector] : econAvgTextMap[currentEconFilter];
 
             comparisonChart = new Chart(ctx, {
                 type: 'bar',
@@ -2036,8 +2248,11 @@
                                 },
                                 label: (ctxItem) => {
                                     const d = sorted[ctxItem.dataIndex];
+                                    if (isEconMode) {
+                                        return `고용률 ${d.econSafety.employmentRate}% · 폐업률 ${d.econSafety.bizClosureRate}% · 안전지수 ${d.econSafety.safetyIndex}점`;
+                                    }
                                     if (isExtraExtinctionMetric) {
-                                        return `소멸위험지수: ${d.extinction} · 고령화율: ${d.elderlyRatio}`;
+                                        return `소멸위험지수: ${d.extinction} · 고령화율: ${d.elderlyRatio} · 복지 ${d.welfareScore}점`;
                                     }
                                     if (currentMode === 'budget') {
                                         const bs = d.budgetSectors;
@@ -2055,12 +2270,12 @@
                     },
                     scales: {
                         x: {
-                            stacked: !isExtraExtinctionMetric,
+                            stacked: !isExtraExtinctionMetric && !isEconMode,
                             ticks: { color: '#475569', font: { size: 10, weight: 'bold' } },
                             grid: { display: false }
                         },
                         y: {
-                            stacked: !isExtraExtinctionMetric,
+                            stacked: !isExtraExtinctionMetric && !isEconMode,
                             ticks: { color: '#64748B', font: { size: 10 } },
                             grid: { color: 'rgba(148, 163, 184, 0.25)' }
                         }
@@ -2075,7 +2290,7 @@
 
             const d = busanDistricts.find(x => x.id === selectedDistrictId);
             const dataArr = currentMode === 'extinction' ? d.extinctionTrend :
-                            currentMode === 'budget' ? d.budgetTrend : d.welfareTrend;
+                            currentMode === 'budget' ? d.budgetTrend : d.econSafety.econTrend;
 
             trendChart = new Chart(ctx, {
                 type: 'line',
@@ -2135,11 +2350,11 @@
 
             if (currentMode === 'extinction') {
                 if (currentAiFormat === 'report') {
-                    text = `[앵커 멘트]\n부산의 인구 감소와 고령화 속도가 가팔라지면서 원도심을 중심으로 '인구소멸 고위험' 경고등이 켜졌습니다. 특히 ${d.name}의 경우 소멸위험지수가 ${d.extinction}까지 떨어지며 부산 16개 구·군 중에서도 심각한 수준을 보이고 있습니다.\n\n[리포트 요약]\n행정안전부와 통계청 데이터를 AI로 분석한 결과, ${d.name}의 65세 이상 고령인구 비율은 ${ag.senior}%에 달하는 반면 유소년(0~14세)은 ${ag.youthChild}%, 청년층(15~39세)은 ${ag.youngAdult}%에 그쳤습니다. 최근 1년간 청년 순이동도 ${d.youthFlow}을 기록해 정주 여건 개선 대책이 시급합니다.`;
+                    text = `[앵커 멘트]\n부산의 고령화와 청년 유출이 심화되면서 원도심을 중심으로 인구소멸 위기와 복지 돌봄 수요가 동시에 커지고 있습니다. ${d.name}의 인구·복지 통합 데이터를 분석했습니다.\n\n[리포트 요약]\n${d.name}의 소멸위험지수는 ${d.extinction}로 65세 이상 고령인구 비중이 ${ag.senior}%에 달합니다. 이와 맞물려 관내 취약계층 비율도 ${d.vulnRatio}를 기록해 올해 긴급복지 지원 실적만 ${d.emergencySupport}에 이르는 등 인구 구조 변화에 맞춘 촘촘한 돌봄 예산 투입이 시급합니다.`;
                 } else if (currentAiFormat === 'shortform') {
-                    text = `[0~3초 후킹 자막] 부산 ${d.name}, 소멸위험지수 ${d.extinction} 충격!\n[내레이션] B tv 부산DATA방송이 공공데이터를 분석해 봤습니다. 현재 ${d.name}의 고령인구 비중은 ${ag.senior}%, 청년층은 ${ag.youngAdult}%로 세대 불균형이 심화되고 있습니다. 여러분이 생각하는 우리 동네 인구 해법은 무엇인가요? 댓글로 알려주세요!`;
+                    text = `[0~3초 후킹 자막] 부산 ${d.name}, 소멸지수 ${d.extinction}에 취약계층 ${d.vulnRatio}!\n[내레이션] B tv 부산DATA방송이 인구와 복지 데이터를 함께 분석했습니다. ${d.name}는 고령인구 ${ag.senior}%, 올해 긴급복지 지원만 ${d.emergencySupport}에 달합니다. 정주여건 개선과 돌봄 안전망 강화, 여러분의 생각은 어떠신가요?`;
                 } else {
-                    text = `■ 데이터 진단 (${d.name} · 총인구 ${d.totalPop})\n• 소멸위험지수: ${d.extinction} (전년 대비 ${d.extinctionDiff})\n• 연령별 구성: 유소년 ${ag.youthChild}% · 청년 ${ag.youngAdult}% · 중장년 ${ag.middleAged}% · 고령 ${ag.senior}%\n• 제언: 청년 순이동(${d.youthFlow}) 반등을 위한 원도심 특화 일자리 및 생활인구 유입 정책 집중 필요.`;
+                    text = `■ 인구·복지 통합 진단 (${d.name} · 총인구 ${d.totalPop})\n• 소멸위험지수: ${d.extinction} (전년 대비 ${d.extinctionDiff}) / 청년 순이동: ${d.youthFlow}\n• 복지 안전망: 민생·복지 지수 ${d.welfareScore}점 · 취약계층 비율 ${d.vulnRatio} · 긴급복지 ${d.emergencySupport}\n• 제언: 고령·1인가구(${d.demoExtra.singleHousehold}%) 증가에 대응한 생활밀착형 돌봄 및 청년 유입 병행 필요.`;
                 }
             } else if (currentMode === 'budget') {
                 if (currentAiFormat === 'report') {
@@ -2150,12 +2365,13 @@
                     text = `■ 재정 세부내역 진단 (${d.name} · 총예산 ${d.budgetTotal})\n• 분야별 집행률: 사회복지 ${bs.welfare.rate}% · 산업개발 ${bs.economy.rate}% · 교육문화 ${bs.culture.rate}% · 행정안전 ${bs.admin.rate}%\n• 주요 세부사업: '${topProj.name}' (${topProj.allocated}억 중 ${topProj.executed}억 집행)\n• 체크포인트: 이월·불용 추정률(${d.unspentEst}) 최소화 및 시설비성 사업의 연내 신속 집행 관리 필요.`;
                 }
             } else {
+                const es = d.econSafety;
                 if (currentAiFormat === 'report') {
-                    text = `[앵커 멘트]\n고물가와 경기 침체 속에 지역 내 취약계층을 지탱하는 복지 안전망의 역할이 더욱 커지고 있습니다. ${d.name}의 민생·복지 지표를 AI로 분석했습니다.\n\n[리포트 요약]\n${d.name}의 취약계층 인구 비율은 ${d.vulnRatio}로, 올해 긴급복지 지원 실적만 ${d.emergencySupport}에 달합니다. 사회복지·보건 분야 예산 ${bs.welfare.allocated.toLocaleString()}억 원이 집중 투입되며 촘촘한 지역 돌봄망을 구축하고 있습니다.`;
+                    text = `[앵커 멘트]\n고금리와 내수 부진 속에 지역 골목상권과 고용, 그리고 도시 안전망에 대한 주민 체감도가 엇갈리고 있습니다. ${d.name}의 상권·일자리·생활안전 지표를 AI로 분석했습니다.\n\n[리포트 요약]\n${d.name}의 고용률은 ${es.employmentRate}%, 소상공인 폐업률은 ${es.bizClosureRate}%로 나타났습니다. 행정안전부 지역안전지수는 ${es.safetyIndex}점, 대중교통 접근성은 ${es.transitScore}점을 기록해 생활 인프라 보강과 소상공인 경영안정 자금 지원이 핵심 과제로 꼽힙니다.`;
                 } else if (currentAiFormat === 'shortform') {
-                    text = `[0~3초 후킹 자막] ${d.name} 긴급복지 지원 ${d.emergencySupport}, 현장 상황은?\n[내레이션] 위기 가구를 지키는 최전선! ${d.name}는 취약계층 비율 ${d.vulnRatio}에 맞춰 복지 예산 ${bs.welfare.allocated.toLocaleString()}억 원을 집중 투입하고 있습니다. 이웃의 온기와 데이터 기반 행정이 만나는 현장을 지금 확인하세요.`;
+                    text = `[0~3초 후킹 자막] ${d.name} 소상공인 폐업률 ${es.bizClosureRate}%, 안전지수는 ${es.safetyIndex}점!\n[내레이션] 우리 동네 경제와 안전 성적표를 B tv가 공개합니다. ${d.name}의 고용률은 ${es.employmentRate}%, 대중교통 접근성은 ${es.transitScore}점! 골목상권을 살리고 더 안전한 동네를 만들기 위한 해법, 지금 확인하세요.`;
                 } else {
-                    text = `■ 민생·복지 심층 분석 (${d.name})\n• 복지 안전망 지수: ${d.welfareScore}점 / 취약계층 비율: ${d.vulnRatio}\n• 예산 투입 현황: 사회복지·보건 편성액 ${bs.welfare.allocated.toLocaleString()}억 (집행률 ${bs.welfare.rate}%)\n• 정책 방향: AI 위기가구 발굴 시스템 고도화 및 민관 지정기탁 사업과의 연계 강화.`;
+                    text = `■ 상권·일자리·생활안전 심층 분석 (${d.name})\n• 경제·고용: 고용률 ${es.employmentRate}% / 소상공인 폐업률 ${es.bizClosureRate}% / 1인당 GRDP ${es.grdp}\n• 도시안전·교통: 지역안전지수 ${es.safetyIndex}점 / 대중교통 접근성 ${es.transitScore}점 / 방범·CCTV ${es.cctvDensity}\n• 정책 방향: 영세 자영업자 임대료·디지털 전환 지원 및 노후 주거지 범죄·재난 예방 인프라 확충.`;
                 }
             }
 
@@ -2295,11 +2511,11 @@ ${projectDetails}
             const boxDiff = document.getElementById('cg-box-diff');
 
             if (currentMode === 'extinction') {
-                badge.textContent = 'B tv 부산DATA방송 · 인구소멸 진단';
-                headline.innerHTML = `${d.name} 인구소멸위험지수 ${d.extinction.toFixed(3)}<br>고령화율 ${ag.senior}%… 맞춤형 대응 시급`;
+                badge.textContent = 'B tv 부산DATA방송 · 인구·복지 통합진단';
+                headline.innerHTML = `${d.name} 인구소멸위험지수 ${d.extinction.toFixed(3)}<br>고령화율 ${ag.senior}% · 취약계층 ${d.vulnRatio}`;
                 c1.textContent = `65세 이상 고령인구 ${ag.senior}% · 유소년 ${ag.youthChild}% 집계`;
-                c2.textContent = `청년층(15~39세) 비중 ${ag.youngAdult}% · 순이동 ${d.youthFlow}`;
-                c3.textContent = `정주여건 개선 및 생활인구 유입 정책 확대 필요`;
+                c2.textContent = `관내 취약계층 ${d.vulnRatio} · 긴급복지 지원 ${d.emergencySupport}`;
+                c3.textContent = `청년 유입(${d.youthFlow}) 및 생활밀착형 돌봄 예산 확대 시급`;
                 boxVal.textContent = d.extinction.toFixed(3);
                 boxLabel.textContent = '인구소멸위험지수';
                 boxAvg.textContent = '0.440';
@@ -2315,15 +2531,16 @@ ${projectDetails}
                 boxAvg.textContent = '84.5%';
                 boxDiff.textContent = (d.budgetRate - 84.5 >= 0 ? '+' : '') + (d.budgetRate - 84.5).toFixed(1) + '%p';
             } else {
-                badge.textContent = 'B tv 부산DATA방송 · 민생·복지 리포트';
-                headline.innerHTML = `${d.name} 민생·복지 안전망 지수 ${d.welfareScore}점<br>긴급복지 ${d.emergencySupport} 지원으로 위기가구 보호`;
-                c1.textContent = `관내 취약계층 인구 비율 ${d.vulnRatio} 집중 관리`;
-                c2.textContent = `올해 긴급복지 지원 실적 총 ${d.emergencySupport} 달성`;
-                c3.textContent = `사회복지 예산 ${bs.welfare.allocated.toLocaleString()}억 투입으로 돌봄망 강화`;
-                boxVal.textContent = d.welfareScore.toFixed(1) + '점';
-                boxLabel.textContent = '민생·복지 종합지수';
-                boxAvg.textContent = '79.7점';
-                boxDiff.textContent = (d.welfareScore - 79.7 >= 0 ? '+' : '') + (d.welfareScore - 79.7).toFixed(1) + '점';
+                const es = d.econSafety;
+                badge.textContent = 'B tv 부산DATA방송 · 상권·일자리·안전 리포트';
+                headline.innerHTML = `${d.name} 도시활력·안전 종합지수 ${es.vitalityScore}점<br>고용률 ${es.employmentRate}% · 소상공인 폐업률 ${es.bizClosureRate}%`;
+                c1.textContent = `15~64세 고용률 ${es.employmentRate}% · 1인당 GRDP ${es.grdp}`;
+                c2.textContent = `소상공인 연간 폐업률 ${es.bizClosureRate}% (상권 활력 점검)`;
+                c3.textContent = `지역안전지수 ${es.safetyIndex}점 · 대중교통 접근성 ${es.transitScore}점`;
+                boxVal.textContent = es.vitalityScore.toFixed(1) + '점';
+                boxLabel.textContent = '도시활력·안전 지수';
+                boxAvg.textContent = '80.1점';
+                boxDiff.textContent = (es.vitalityScore - 80.1 >= 0 ? '+' : '') + (es.vitalityScore - 80.1).toFixed(1) + '점';
             }
 
             document.getElementById('cg-modal').classList.remove('hidden');
