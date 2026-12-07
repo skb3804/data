@@ -134,7 +134,7 @@
 
             <!-- Action Controls -->
             <div class="flex items-center gap-2">
-                <span id="last-updated" class="hidden xl:inline text-xs text-slate-500 font-mono mr-2">SYNC: 2026.12.03 12:52</span>
+                <span id="last-updated" class="hidden xl:inline text-xs text-slate-500 font-mono mr-2">SYNC: 2026.12.07 15:43</span>
                 <button onclick="simulateDataSync()" class="px-3 py-2 rounded-xl bg-gradient-to-b from-white to-slate-100 hover:to-slate-200 text-slate-700 text-xs font-bold border border-slate-300 shadow-xs transition flex items-center gap-1.5">
                     <i id="sync-icon" class="fa-solid fa-rotate text-slate-600"></i>
                     <span>데이터 갱신</span>
@@ -183,7 +183,7 @@
                                 <i class="fa-solid fa-map-location-dot text-slate-600"></i>
                                 <span id="map-title">부산광역시 16개 구·군 인구소멸 위험 현황</span>
                             </h2>
-                            <p class="text-xs text-slate-500 mt-0.5">자치구를 클릭하면 우측 AI 리포트와 상세 추이 차트가 즉시 연동됩니다.</p>
+                            <p class="text-xs text-slate-500 mt-0.5">자치구를 클릭하면 우측 AI 리포트와 상세 추이·예산 세부내역이 즉시 연동됩니다.</p>
                         </div>
                         <!-- Legend -->
                         <div class="flex items-center gap-3 text-[11px] font-semibold bg-slate-200/70 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-300" id="map-legend">
@@ -221,6 +221,31 @@
                             </div>
                         </div>
 
+                        <!-- Budget Sector Sub-Filter Bar (Visible in Budget Mode) -->
+                        <div id="budget-filter-bar" class="hidden flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-300/80">
+                            <span class="text-[11px] font-extrabold text-slate-700 flex items-center gap-1.5">
+                                <i class="fa-solid fa-folder-tree text-slate-600"></i>
+                                <span>예산 분야별 집행률:</span>
+                            </span>
+                            <div class="flex flex-wrap items-center gap-1">
+                                <button onclick="setBudgetSector('all')" id="budget-btn-all" class="budget-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-white shadow-2xs transition">
+                                    전체 예산
+                                </button>
+                                <button onclick="setBudgetSector('welfare')" id="budget-btn-welfare" class="budget-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
+                                    사회복지·보건
+                                </button>
+                                <button onclick="setBudgetSector('economy')" id="budget-btn-economy" class="budget-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
+                                    산업·교통·지역개발
+                                </button>
+                                <button onclick="setBudgetSector('culture')" id="budget-btn-culture" class="budget-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
+                                    교육·문화·환경
+                                </button>
+                                <button onclick="setBudgetSector('admin')" id="budget-btn-admin" class="budget-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition">
+                                    일반행정·안전
+                                </button>
+                            </div>
+                        </div>
+
                         <div class="grid grid-cols-4 gap-2.5 sm:gap-3" id="busan-grid-map">
                             <!-- 16 Districts rendered via JS in geographical order -->
                         </div>
@@ -234,10 +259,10 @@
                         </div>
                         <div class="flex items-center gap-1.5">
                             <button onclick="selectExtremeDistrict('worst')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
-                                최위험 지역 바로가기
+                                최위험·부진 지역
                             </button>
                             <button onclick="selectExtremeDistrict('best')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">
-                                최우수 지역 바로가기
+                                최우수 지역
                             </button>
                         </div>
                     </div>
@@ -251,10 +276,10 @@
                                 <i class="fa-solid fa-chart-column text-slate-600"></i>
                                 <span id="bar-chart-title">16개 구·군 지표 비교 분석 (인구연령 구성 반영)</span>
                             </h3>
-                            <p class="text-xs text-slate-500">막대 높이는 지표 크기를, 내부 색상 분할은 각 구·군의 연령대별 인구 비중을 반영합니다.</p>
+                            <p class="text-xs text-slate-500" id="bar-chart-subtitle">막대 높이는 지표 크기를, 내부 색상 분할은 각 구·군의 연령대별 인구 비중을 반영합니다.</p>
                         </div>
                         <div class="flex items-center gap-2">
-                            <div class="hidden sm:flex items-center gap-2 text-[10px] font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
+                            <div id="bar-chart-legend" class="hidden sm:flex items-center gap-2 text-[10px] font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
                                 <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>유소년</span>
                                 <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-600"></span>청년</span>
                                 <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-500"></span>중장년</span>
@@ -265,6 +290,58 @@
                     </div>
                     <div class="h-64 w-full relative">
                         <canvas id="districtComparisonChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- District Detailed Budget Ledger & Project Breakdown Table (Dedicated Budget Detail Card) -->
+                <div class="glass-panel rounded-2xl p-5" id="budget-detail-card">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-file-invoice-dollar text-slate-700"></i>
+                                <span id="budget-ledger-title">영도구 2026 세출예산 분야별·세부사업 집행 내역</span>
+                            </h3>
+                            <p class="text-xs text-slate-500">지방재정365 세출현황 기준 편성액·집행액·잔액 및 핵심 주요 사업별 집행 진도율</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="budget-total-pill" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-mono font-bold">총예산 4,890억</span>
+                            <button onclick="openBudgetModal()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition flex items-center gap-1">
+                                <i class="fa-solid fa-expand text-slate-500"></i>
+                                <span>전체 내역서</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4 Functional Sector Breakdown Table -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white mb-4">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-slate-600 font-bold">
+                                    <th class="py-2.5 px-3">기능별 분야</th>
+                                    <th class="py-2.5 px-3 text-right">예산현액</th>
+                                    <th class="py-2.5 px-3 text-right">집행액</th>
+                                    <th class="py-2.5 px-3 text-right">집행잔액</th>
+                                    <th class="py-2.5 px-3 text-right">집행률</th>
+                                </tr>
+                            </thead>
+                            <tbody id="budget-sector-tbody" class="divide-y divide-slate-100">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Top Key Projects Execution List -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-list-check text-slate-600"></i>
+                                <span>주요 세부사업별 집행 현황 (단위: 억원)</span>
+                            </span>
+                            <span class="text-[11px] text-slate-500 font-medium">※ 사업 클릭 시 취재 관점 자동 반영</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="budget-projects-grid">
+                            <!-- Populated dynamically -->
+                        </div>
                     </div>
                 </div>
             </div>
@@ -293,7 +370,7 @@
                         <!-- Populated dynamically -->
                     </div>
 
-                    <!-- Age Group Composition Bar & Breakdown -->
+                    <!-- Age Group Composition Bar & Breakdown (Shown in Extinction/Welfare Modes) -->
                     <div class="bg-slate-100/90 rounded-xl p-3.5 border border-slate-200 mb-4" id="age-composition-panel">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
@@ -308,6 +385,25 @@
                         </div>
                         <!-- 4 Age Tiers Legend & Values -->
                         <div class="grid grid-cols-4 gap-1.5 text-center" id="age-breakdown-grid">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Budget Composition Bar & Breakdown (Shown prominently in Budget Mode) -->
+                    <div class="hidden bg-slate-100/90 rounded-xl p-3.5 border border-slate-200 mb-4" id="budget-composition-panel">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-chart-pie text-slate-600"></i>
+                                <span>분야별 세출예산 편성 비중</span>
+                            </span>
+                            <span class="text-[11px] text-slate-600 font-bold font-mono" id="budget-exec-summary">집행액: 3,971억 / 4,890억</span>
+                        </div>
+                        <!-- Stacked Horizontal Bar -->
+                        <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-200 mb-2.5" id="budget-stacked-bar">
+                            <!-- Populated dynamically -->
+                        </div>
+                        <!-- 4 Budget Sectors Legend & Values -->
+                        <div class="grid grid-cols-4 gap-1.5 text-center" id="budget-breakdown-grid">
                             <!-- Populated dynamically -->
                         </div>
                     </div>
@@ -333,7 +429,7 @@
                             </div>
                             <div>
                                 <h3 class="text-sm sm:text-base font-extrabold text-slate-900">AI 데이터 저널리즘 자동 취재 에이전트</h3>
-                                <p class="text-[11px] text-slate-500">선택 데이터 기반 방송 리포트·숏폼 대본·인사이트 즉시 생성</p>
+                                <p class="text-[11px] text-slate-500">선택 데이터·예산 세부내역 기반 리포트·숏폼 대본 즉시 생성</p>
                             </div>
                         </div>
                     </div>
@@ -353,7 +449,7 @@
 
                     <!-- Custom Prompt / Angle Input -->
                     <div class="flex gap-2 mb-3">
-                        <input type="text" id="ai-angle-input" placeholder="취재 관점 입력 (예: 청년 유출 대책 중심, 복지 예산 불용액 지적...)"
+                        <input type="text" id="ai-angle-input" placeholder="취재 관점 입력 (예: 복지 예산 불용액 점검, 청년 일자리 사업 집행률...)"
                             class="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-600 shadow-2xs">
                         <button onclick="generateAiJournalism()" id="btn-generate-ai" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition shrink-0 flex items-center gap-1.5 shadow-sm">
                             <i class="fa-solid fa-bolt text-amber-400"></i>
@@ -390,6 +486,35 @@
             </div>
         </div>
     </main>
+
+    <!-- Full Budget Details Modal -->
+    <div id="budget-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-300 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-5 py-4 bg-slate-100 border-b border-slate-200 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="btv-logo-badge px-2 py-0.5 rounded text-white text-xs font-black font-mono">B tv</span>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900" id="budget-modal-title">영도구 2026회계연도 세출예산 세부 명세서</h3>
+                        <p class="text-[11px] text-slate-500">출처: 행정안전부 지방재정365 · 단위: 억원 (집행률은 예산현액 대비)</p>
+                    </div>
+                </div>
+                <button onclick="closeBudgetModal()" class="w-8 h-8 rounded-lg bg-white hover:bg-rose-500 text-slate-600 hover:text-white border border-slate-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-5" id="budget-modal-body">
+                <!-- Populated dynamically -->
+            </div>
+
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
+                <span class="text-xs text-slate-500">세부사업 항목을 선택하면 AI 취재 에이전트에 해당 사업 분석 관점이 자동 입력됩니다.</span>
+                <button onclick="closeBudgetModal()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Broadcast Full CG Preview Modal -->
     <div id="cg-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -476,7 +601,7 @@
                     <!-- CG Footer -->
                     <div class="flex items-center justify-between text-[11px] font-semibold opacity-75 relative z-10">
                         <span>자료: 행정안전부 · 통계청 KOSIS · 지방재정365</span>
-                        <span id="cg-date">2026. 12. 03 기준</span>
+                        <span id="cg-date">2026. 12. 07 기준</span>
                     </div>
                 </div>
             </div>
@@ -501,7 +626,7 @@
 
     <script>
         // =========================================================================
-        // 1. BUSAN 16 DISTRICTS PUBLIC DATASET (2026 Simulated Broadcast Dataset)
+        // 1. BUSAN 16 DISTRICTS PUBLIC DATASET (WITH DETAILED BUDGET BREAKDOWN)
         // =========================================================================
         const busanDistricts = [
             {
@@ -509,8 +634,20 @@
                 ageGroups: { youthChild: 18.2, youngAdult: 34.6, middleAged: 34.8, senior: 12.4 },
                 extinction: 0.912, extinctionDiff: '+0.024', elderlyRatio: '12.4%', youthFlow: '+3,420명',
                 extinctionTrend: [0.85, 0.87, 0.89, 0.90, 0.912],
-                budgetRate: 88.4, budgetTotal: '8,920억', welfareBudgetRatio: '34.2%', unspentEst: '4.1%',
+                budgetRate: 88.4, budgetTotal: '8,920억', budgetTotalNum: 8920, welfareBudgetRatio: '34.2%', unspentEst: '4.1%',
                 budgetTrend: [82.1, 84.5, 86.0, 87.2, 88.4],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 3051, executed: 2776, rate: 91.0 },
+                    economy: { label: '산업·교통·지역개발', allocated: 2854, executed: 2512, rate: 88.0 },
+                    culture: { label: '교육·문화·환경', allocated: 1695, executed: 1475, rate: 87.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 1320, executed: 1122, rate: 85.0 }
+                },
+                keyProjects: [
+                    { name: '에코델타시티 스마트보육·돌봄 인프라 확충', dept: '가족행복과', allocated: 420, executed: 388, status: '정상추진' },
+                    { name: '서부산 산업단지 청년 통근·정주 지원사업', dept: '일자리경제과', allocated: 315, executed: 284, status: '정상추진' },
+                    { name: '명지국제신도시 문화복합센터 건립', dept: '문화체육과', allocated: 540, executed: 464, status: '정상추진' },
+                    { name: '낙동강 하구 생태탐방로·수변공원 정비', dept: '공원녹지과', allocated: 280, executed: 241, status: '집행양호' }
+                ],
                 welfareScore: 86.5, vulnRatio: '6.8%', emergencySupport: '1,420건',
                 welfareTrend: [79, 81, 83, 85, 86.5]
             },
@@ -519,8 +656,20 @@
                 ageGroups: { youthChild: 10.4, youngAdult: 27.5, middleAged: 39.3, senior: 22.8 },
                 extinction: 0.432, extinctionDiff: '-0.021', elderlyRatio: '22.8%', youthFlow: '-1,180명',
                 extinctionTrend: [0.51, 0.49, 0.47, 0.45, 0.432],
-                budgetRate: 83.7, budgetTotal: '7,450억', welfareBudgetRatio: '58.4%', unspentEst: '6.2%',
+                budgetRate: 83.7, budgetTotal: '7,450억', budgetTotalNum: 7450, welfareBudgetRatio: '58.4%', unspentEst: '6.2%',
                 budgetTrend: [79.0, 80.5, 81.8, 82.9, 83.7],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 4351, executed: 3764, rate: 86.5 },
+                    economy: { label: '산업·교통·지역개발', allocated: 1192, executed: 942, rate: 79.0 },
+                    culture: { label: '교육·문화·환경', allocated: 1043, executed: 845, rate: 81.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 864, executed: 685, rate: 79.3 }
+                },
+                keyProjects: [
+                    { name: '기초연금 및 어르신 맞춤형 돌봄서비스', dept: '노인복지과', allocated: 1680, executed: 1495, status: '정상추진' },
+                    { name: '구포역세권 도시재생 뉴딜 및 상권 활성화', dept: '도시재생과', allocated: 390, executed: 296, status: '일부이월' },
+                    { name: '화명생태공원 연결 보행교 안전개선', dept: '건설과', allocated: 210, executed: 174, status: '정상추진' },
+                    { name: '긴급복지 생계·의료 위기가구 지원', dept: '생활보장과', allocated: 485, executed: 432, status: '집행양호' }
+                ],
                 welfareScore: 78.2, vulnRatio: '11.4%', emergencySupport: '2,890건',
                 welfareTrend: [74, 75, 76.5, 77.4, 78.2]
             },
@@ -529,8 +678,20 @@
                 ageGroups: { youthChild: 8.9, youngAdult: 27.8, middleAged: 37.7, senior: 25.6 },
                 extinction: 0.398, extinctionDiff: '-0.018', elderlyRatio: '25.6%', youthFlow: '-940명',
                 extinctionTrend: [0.47, 0.45, 0.43, 0.41, 0.398],
-                budgetRate: 81.9, budgetTotal: '6,380억', welfareBudgetRatio: '53.1%', unspentEst: '7.4%',
+                budgetRate: 81.9, budgetTotal: '6,380억', budgetTotalNum: 6380, welfareBudgetRatio: '53.1%', unspentEst: '7.4%',
                 budgetTrend: [77.5, 78.9, 80.1, 81.0, 81.9],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 3388, executed: 2880, rate: 85.0 },
+                    economy: { label: '산업·교통·지역개발', allocated: 1148, executed: 884, rate: 77.0 },
+                    culture: { label: '교육·문화·환경', allocated: 1021, executed: 817, rate: 80.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 823, executed: 644, rate: 78.3 }
+                },
+                keyProjects: [
+                    { name: '부산대 앞 청년창업문화거리 활성화 사업', dept: '일자리경제과', allocated: 260, executed: 203, status: '집행독려' },
+                    { name: '노포·서동 노후주거지 생활SOC 복합화', dept: '도시재생과', allocated: 440, executed: 330, status: '일부이월' },
+                    { name: '독거노인 응급안전안심 및 고독사 예방', dept: '노인장애인과', allocated: 320, executed: 282, status: '집행양호' },
+                    { name: '회동수원지 생태관광 탐방인프라 조성', dept: '문화관광과', allocated: 195, executed: 158, status: '정상추진' }
+                ],
                 welfareScore: 76.8, vulnRatio: '10.9%', emergencySupport: '2,310건',
                 welfareTrend: [72, 73.5, 74.8, 75.9, 76.8]
             },
@@ -539,8 +700,20 @@
                 ageGroups: { youthChild: 15.8, youngAdult: 29.4, middleAged: 36.9, senior: 17.9 },
                 extinction: 0.784, extinctionDiff: '+0.011', elderlyRatio: '17.9%', youthFlow: '+1,650명',
                 extinctionTrend: [0.74, 0.75, 0.76, 0.77, 0.784],
-                budgetRate: 86.1, budgetTotal: '9,140억', welfareBudgetRatio: '36.8%', unspentEst: '5.3%',
+                budgetRate: 86.1, budgetTotal: '9,140억', budgetTotalNum: 9140, welfareBudgetRatio: '36.8%', unspentEst: '5.3%',
                 budgetTrend: [80.2, 82.0, 83.8, 85.1, 86.1],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 3364, executed: 2994, rate: 89.0 },
+                    economy: { label: '산업·교통·지역개발', allocated: 2742, executed: 2331, rate: 85.0 },
+                    culture: { label: '교육·문화·환경', allocated: 1737, executed: 1476, rate: 85.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 1297, executed: 1068, rate: 82.3 }
+                },
+                keyProjects: [
+                    { name: '동남권 방사선의·과학 일반산업단지 기반조성', dept: '미래전략과', allocated: 890, executed: 765, status: '정상추진' },
+                    { name: '정관·일광 신도시 국공립어린이집 및 돌봄센터', dept: '가족복지과', allocated: 410, executed: 373, status: '집행양호' },
+                    { name: '오시리아 관광단지 연계 해안도로 교통개선', dept: '교통행정과', allocated: 520, executed: 437, status: '정상추진' },
+                    { name: '농어촌 소득증대 및 수산자원 회복 지원', dept: '해양수산과', allocated: 340, executed: 296, status: '정상추진' }
+                ],
                 welfareScore: 84.0, vulnRatio: '8.1%', emergencySupport: '1,680건',
                 welfareTrend: [78, 80, 81.5, 82.8, 84.0]
             },
@@ -549,8 +722,20 @@
                 ageGroups: { youthChild: 8.7, youngAdult: 28.4, middleAged: 39.0, senior: 23.9 },
                 extinction: 0.415, extinctionDiff: '-0.022', elderlyRatio: '23.9%', youthFlow: '-1,050명',
                 extinctionTrend: [0.50, 0.48, 0.45, 0.43, 0.415],
-                budgetRate: 84.8, budgetTotal: '6,120억', welfareBudgetRatio: '54.9%', unspentEst: '5.8%',
+                budgetRate: 84.8, budgetTotal: '6,120억', budgetTotalNum: 6120, welfareBudgetRatio: '54.9%', unspentEst: '5.8%',
                 budgetTrend: [79.8, 81.2, 82.5, 83.6, 84.8],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 3360, executed: 2940, rate: 87.5 },
+                    economy: { label: '산업·교통·지역개발', allocated: 1224, executed: 1004, rate: 82.0 },
+                    culture: { label: '교육·문화·환경', allocated: 796, executed: 653, rate: 82.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 740, executed: 593, rate: 80.1 }
+                },
+                keyProjects: [
+                    { name: '사상스마트시티 노후공단 구조고도화 지원', dept: '기업지원과', allocated: 480, executed: 398, status: '정상추진' },
+                    { name: '기초생활수급자 생계·주거급여 지원', dept: '복지정책과', allocated: 1420, executed: 1264, status: '집행양호' },
+                    { name: '삼락생태공원 연계 도심보행길 조성', dept: '건설과', allocated: 230, executed: 189, status: '정상추진' },
+                    { name: '중장년 1인가구 고독사 예방 및 일자리 연계', dept: '희망복지과', allocated: 195, executed: 172, status: '집행양호' }
+                ],
                 welfareScore: 79.5, vulnRatio: '12.1%', emergencySupport: '2,740건',
                 welfareTrend: [75, 76.2, 77.5, 78.4, 79.5]
             },
@@ -559,8 +744,20 @@
                 ageGroups: { youthChild: 9.2, youngAdult: 32.1, middleAged: 37.0, senior: 21.7 },
                 extinction: 0.512, extinctionDiff: '-0.009', elderlyRatio: '21.7%', youthFlow: '+420명',
                 extinctionTrend: [0.55, 0.54, 0.53, 0.52, 0.512],
-                budgetRate: 85.3, budgetTotal: '9,860억', welfareBudgetRatio: '56.2%', unspentEst: '5.1%',
+                budgetRate: 85.3, budgetTotal: '9,860억', budgetTotalNum: 9860, welfareBudgetRatio: '56.2%', unspentEst: '5.1%',
                 budgetTrend: [81.0, 82.3, 83.5, 84.4, 85.3],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 5541, executed: 4876, rate: 88.0 },
+                    economy: { label: '산업·교통·지역개발', allocated: 1676, executed: 1374, rate: 82.0 },
+                    culture: { label: '교육·문화·환경', allocated: 1380, executed: 1145, rate: 83.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 1263, executed: 1015, rate: 80.4 }
+                },
+                keyProjects: [
+                    { name: '서면 청년 창업·문화특구 정주 지원사업', dept: '일자리경제과', allocated: 380, executed: 323, status: '정상추진' },
+                    { name: '저소득 취약계층 맞춤형 통합돌봄 확대', dept: '주민복지과', allocated: 1890, executed: 1682, status: '집행양호' },
+                    { name: '전포카페거리 보행환경 및 골목상권 활성화', dept: '경제관광과', allocated: 290, executed: 241, status: '정상추진' },
+                    { name: '부산시민공원 주변 생활문화 인프라 확충', dept: '문화체육과', allocated: 340, executed: 282, status: '정상추진' }
+                ],
                 welfareScore: 81.4, vulnRatio: '11.2%', emergencySupport: '3,410건',
                 welfareTrend: [77, 78.2, 79.4, 80.5, 81.4]
             },
@@ -569,8 +766,20 @@
                 ageGroups: { youthChild: 12.1, youngAdult: 27.6, middleAged: 39.2, senior: 21.1 },
                 extinction: 0.538, extinctionDiff: '-0.012', elderlyRatio: '21.1%', youthFlow: '+180명',
                 extinctionTrend: [0.58, 0.57, 0.56, 0.55, 0.538],
-                budgetRate: 86.5, budgetTotal: '6,890억', welfareBudgetRatio: '52.0%', unspentEst: '4.7%',
+                budgetRate: 86.5, budgetTotal: '6,890억', budgetTotalNum: 6890, welfareBudgetRatio: '52.0%', unspentEst: '4.7%',
                 budgetTrend: [81.5, 83.0, 84.2, 85.4, 86.5],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 3583, executed: 3189, rate: 89.0 },
+                    economy: { label: '산업·교통·지역개발', allocated: 1240, executed: 1042, rate: 84.0 },
+                    culture: { label: '교육·문화·환경', allocated: 1171, executed: 995, rate: 85.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 896, executed: 734, rate: 81.9 }
+                },
+                keyProjects: [
+                    { name: '동래읍성 역사문화관광 벨트 조성사업', dept: '관광위생과', allocated: 350, executed: 298, status: '정상추진' },
+                    { name: '온천천 수질개선 및 친수보행로 정비', dept: '건설과', allocated: 280, executed: 244, status: '집행양호' },
+                    { name: '초등 돌봄교실 및 교육경비 보조금 지원', dept: '평생교육과', allocated: 245, executed: 221, status: '집행양호' },
+                    { name: '어르신 활력일자리 및 경로당 현대화', dept: '노인장애인과', allocated: 460, executed: 414, status: '집행양호' }
+                ],
                 welfareScore: 82.9, vulnRatio: '9.4%', emergencySupport: '2,150건',
                 welfareTrend: [79, 80.1, 81.2, 82.0, 82.9]
             },
@@ -579,8 +788,20 @@
                 ageGroups: { youthChild: 11.8, youngAdult: 28.5, middleAged: 39.3, senior: 20.4 },
                 extinction: 0.564, extinctionDiff: '-0.014', elderlyRatio: '20.4%', youthFlow: '-310명',
                 extinctionTrend: [0.62, 0.60, 0.59, 0.57, 0.564],
-                budgetRate: 87.2, budgetTotal: '1조 420억', welfareBudgetRatio: '51.5%', unspentEst: '4.5%',
+                budgetRate: 87.2, budgetTotal: '1조 420억', budgetTotalNum: 10420, welfareBudgetRatio: '51.5%', unspentEst: '4.5%',
                 budgetTrend: [82.4, 83.8, 85.0, 86.1, 87.2],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 5366, executed: 4829, rate: 90.0 },
+                    economy: { label: '산업·교통·지역개발', allocated: 1980, executed: 1683, rate: 85.0 },
+                    culture: { label: '교육·문화·환경', allocated: 1771, executed: 1523, rate: 86.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 1303, executed: 1051, rate: 80.7 }
+                },
+                keyProjects: [
+                    { name: '센텀2지구 도심융합특구 연계 청년일자리 지원', dept: '일자리경제과', allocated: 520, executed: 447, status: '정상추진' },
+                    { name: '반송·반여 노후주거지 생활환경 개선사업', dept: '도시재생과', allocated: 490, executed: 417, status: '정상추진' },
+                    { name: '기초연금 및 취약계층 맞춤형 생계지원', dept: '복지정책과', allocated: 2150, executed: 1957, status: '집행양호' },
+                    { name: '해운대해수욕장 사계절 스마트 관광인프라', dept: '관광시설관리사업소', allocated: 380, executed: 334, status: '집행양호' }
+                ],
                 welfareScore: 83.6, vulnRatio: '9.8%', emergencySupport: '2,980건',
                 welfareTrend: [80, 81.0, 82.0, 82.9, 83.6]
             },
@@ -589,8 +810,20 @@
                 ageGroups: { youthChild: 9.8, youngAdult: 27.6, middleAged: 39.2, senior: 23.4 },
                 extinction: 0.428, extinctionDiff: '-0.019', elderlyRatio: '23.4%', youthFlow: '-890명',
                 extinctionTrend: [0.50, 0.48, 0.46, 0.44, 0.428],
-                budgetRate: 84.2, budgetTotal: '8,310억', welfareBudgetRatio: '57.8%', unspentEst: '5.9%',
+                budgetRate: 84.2, budgetTotal: '8,310억', budgetTotalNum: 8310, welfareBudgetRatio: '57.8%', unspentEst: '5.9%',
                 budgetTrend: [78.9, 80.4, 81.9, 83.1, 84.2],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 4803, executed: 4179, rate: 87.0 },
+                    economy: { label: '산업·교통·지역개발', allocated: 1496, executed: 1212, rate: 81.0 },
+                    culture: { label: '교육·문화·환경', allocated: 1080, executed: 875, rate: 81.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 931, executed: 731, rate: 78.5 }
+                },
+                keyProjects: [
+                    { name: '다대포해수욕장 동측 연안정비 및 해양관광 조성', dept: '해양수산과', allocated: 460, executed: 373, status: '정상추진' },
+                    { name: '감천문화마을·장림포구 관광활성화 인프라', dept: '문화관광과', allocated: 310, executed: 257, status: '정상추진' },
+                    { name: '위기가구 긴급복지 및 고독사 예방 안전망', dept: '희망복지과', allocated: 620, executed: 552, status: '집행양호' },
+                    { name: '신평·장림 일반산단 근로자 정주여건 개선', dept: '경제진흥과', allocated: 350, executed: 280, status: '일부이월' }
+                ],
                 welfareScore: 80.8, vulnRatio: '11.9%', emergencySupport: '3,120건',
                 welfareTrend: [76, 77.3, 78.6, 79.8, 80.8]
             },
@@ -599,8 +832,20 @@
                 ageGroups: { youthChild: 7.4, youngAdult: 25.1, middleAged: 37.7, senior: 29.8 },
                 extinction: 0.312, extinctionDiff: '-0.017', elderlyRatio: '29.8%', youthFlow: '-620명',
                 extinctionTrend: [0.38, 0.36, 0.34, 0.33, 0.312],
-                budgetRate: 80.4, budgetTotal: '4,520억', welfareBudgetRatio: '59.1%', unspentEst: '8.1%',
+                budgetRate: 80.4, budgetTotal: '4,520억', budgetTotalNum: 4520, welfareBudgetRatio: '59.1%', unspentEst: '8.1%',
                 budgetTrend: [76.2, 77.4, 78.5, 79.5, 80.4],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 2671, executed: 2244, rate: 84.0 },
+                    economy: { label: '산업·교통·지역개발', allocated: 768, executed: 576, rate: 75.0 },
+                    culture: { label: '교육·문화·환경', allocated: 542, executed: 417, rate: 77.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 539, executed: 397, rate: 73.7 }
+                },
+                keyProjects: [
+                    { name: '의료관광특구(대학병원 연계) 스마트헬스케어', dept: '미래전략과', allocated: 280, executed: 207, status: '집행부진' },
+                    { name: '산복도로 고지대 이동편의(모노레일·경사형EV) 확충', dept: '도시재생과', allocated: 340, executed: 252, status: '일부이월' },
+                    { name: '초고령 독거어르신 돌봄 및 노인일자리 확대', dept: '복지정책과', allocated: 980, executed: 843, status: '정상추진' },
+                    { name: '송도해수욕장 연안안전 및 관광환경 정비', dept: '문화관광과', allocated: 190, executed: 150, status: '정상추진' }
+                ],
                 welfareScore: 74.5, vulnRatio: '14.2%', emergencySupport: '2,190건',
                 welfareTrend: [70, 71.2, 72.4, 73.5, 74.5]
             },
@@ -609,8 +854,20 @@
                 ageGroups: { youthChild: 11.4, youngAdult: 29.3, middleAged: 38.5, senior: 20.8 },
                 extinction: 0.549, extinctionDiff: '-0.008', elderlyRatio: '20.8%', youthFlow: '+290명',
                 extinctionTrend: [0.58, 0.57, 0.56, 0.55, 0.549],
-                budgetRate: 87.9, budgetTotal: '5,740억', welfareBudgetRatio: '52.8%', unspentEst: '4.2%',
+                budgetRate: 87.9, budgetTotal: '5,740억', budgetTotalNum: 5740, welfareBudgetRatio: '52.8%', unspentEst: '4.2%',
                 budgetTrend: [83.1, 84.5, 85.8, 86.9, 87.9],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 3031, executed: 2743, rate: 90.5 },
+                    economy: { label: '산업·교통·지역개발', allocated: 1033, executed: 888, rate: 86.0 },
+                    culture: { label: '교육·문화·환경', allocated: 918, executed: 790, rate: 86.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 758, executed: 624, rate: 82.3 }
+                },
+                keyProjects: [
+                    { name: '연산교차로·법조타운 일대 상권활성화 사업', dept: '일자리경제과', allocated: 260, executed: 229, status: '집행양호' },
+                    { name: '온천천 시민공원 친수문화공간 조성', dept: '건설과', allocated: 240, executed: 211, status: '집행양호' },
+                    { name: '출산장려 및 영유아 가정양육 돌봄지원', dept: '가족복지과', allocated: 690, executed: 635, status: '집행양호' },
+                    { name: '배산성지 역사문화공원 정비사업', dept: '문화체육과', allocated: 185, executed: 157, status: '정상추진' }
+                ],
                 welfareScore: 84.3, vulnRatio: '9.1%', emergencySupport: '1,840건',
                 welfareTrend: [80.5, 81.5, 82.6, 83.5, 84.3]
             },
@@ -619,8 +876,20 @@
                 ageGroups: { youthChild: 9.5, youngAdult: 31.2, middleAged: 37.2, senior: 22.1 },
                 extinction: 0.558, extinctionDiff: '-0.007', elderlyRatio: '22.1%', youthFlow: '+510명',
                 extinctionTrend: [0.58, 0.57, 0.57, 0.56, 0.558],
-                budgetRate: 86.8, budgetTotal: '5,190억', welfareBudgetRatio: '50.4%', unspentEst: '4.6%',
+                budgetRate: 86.8, budgetTotal: '5,190억', budgetTotalNum: 5190, welfareBudgetRatio: '50.4%', unspentEst: '4.6%',
                 budgetTrend: [82.0, 83.2, 84.5, 85.7, 86.8],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 2616, executed: 2341, rate: 89.5 },
+                    economy: { label: '산업·교통·지역개발', allocated: 934, executed: 794, rate: 85.0 },
+                    culture: { label: '교육·문화·환경', allocated: 934, executed: 803, rate: 86.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 706, executed: 567, rate: 80.3 }
+                },
+                keyProjects: [
+                    { name: '광안리 문화관광특구 및 드론쇼 야간관광 육성', dept: '문화관광과', allocated: 340, executed: 303, status: '집행양호' },
+                    { name: '수영강변 청년문화창업 밸리 조성지원', dept: '일자리경제과', allocated: 230, executed: 196, status: '정상추진' },
+                    { name: '어르신 맞춤형 통합돌봄 및 기초연금 지원', dept: '복지정책과', allocated: 1120, executed: 1008, status: '집행양호' },
+                    { name: '민락수변공원 친환경 가족휴식공간 재조성', dept: '공원녹지과', allocated: 215, executed: 183, status: '정상추진' }
+                ],
                 welfareScore: 83.1, vulnRatio: '9.5%', emergencySupport: '1,720건',
                 welfareTrend: [79.5, 80.4, 81.3, 82.2, 83.1]
             },
@@ -629,8 +898,20 @@
                 ageGroups: { youthChild: 5.8, youngAdult: 27.4, middleAged: 36.3, senior: 30.5 },
                 extinction: 0.341, extinctionDiff: '-0.015', elderlyRatio: '30.5%', youthFlow: '-280명',
                 extinctionTrend: [0.40, 0.38, 0.37, 0.35, 0.341],
-                budgetRate: 79.6, budgetTotal: '3,180억', welfareBudgetRatio: '51.2%', unspentEst: '8.9%',
+                budgetRate: 79.6, budgetTotal: '3,180억', budgetTotalNum: 3180, welfareBudgetRatio: '51.2%', unspentEst: '8.9%',
                 budgetTrend: [75.0, 76.2, 77.5, 78.6, 79.6],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 1628, executed: 1351, rate: 83.0 },
+                    economy: { label: '산업·교통·지역개발', allocated: 572, executed: 423, rate: 74.0 },
+                    culture: { label: '교육·문화·환경', allocated: 509, executed: 392, rate: 77.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 471, executed: 365, rate: 77.5 }
+                },
+                keyProjects: [
+                    { name: '자갈치·국제시장 전통시장 현대화 및 상권회복', dept: '경제진흥과', allocated: 290, executed: 215, status: '집행부진' },
+                    { name: '북항재개발 연계 원도심 보행축 개선사업', dept: '도시재생과', allocated: 240, executed: 175, status: '일부이월' },
+                    { name: '원도심 1인가구·고령층 긴급돌봄 안전망 강화', dept: '주민복지과', allocated: 640, executed: 538, status: '정상추진' },
+                    { name: '용두산공원 일대 야간관광 콘텐츠 확충', dept: '문화관광과', allocated: 165, executed: 129, status: '집행독려' }
+                ],
                 welfareScore: 73.8, vulnRatio: '14.8%', emergencySupport: '1,340건',
                 welfareTrend: [69.5, 70.6, 71.8, 72.8, 73.8]
             },
@@ -639,8 +920,20 @@
                 ageGroups: { youthChild: 6.9, youngAdult: 26.2, middleAged: 36.8, senior: 30.1 },
                 extinction: 0.324, extinctionDiff: '-0.016', elderlyRatio: '30.1%', youthFlow: '-410명',
                 extinctionTrend: [0.39, 0.37, 0.35, 0.34, 0.324],
-                budgetRate: 82.5, budgetTotal: '4,690억', welfareBudgetRatio: '58.9%', unspentEst: '6.8%',
+                budgetRate: 82.5, budgetTotal: '4,690억', budgetTotalNum: 4690, welfareBudgetRatio: '58.9%', unspentEst: '6.8%',
                 budgetTrend: [77.8, 79.0, 80.2, 81.4, 82.5],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 2762, executed: 2375, rate: 86.0 },
+                    economy: { label: '산업·교통·지역개발', allocated: 797, executed: 614, rate: 77.0 },
+                    culture: { label: '교육·문화·환경', allocated: 563, executed: 445, rate: 79.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 568, executed: 435, rate: 76.6 }
+                },
+                keyProjects: [
+                    { name: '북항재개발 배후 원도심 정주여건 개선사업', dept: '도시재생과', allocated: 380, executed: 293, status: '일부이월' },
+                    { name: '초량 이바구길 관광인프라 및 청년창업 지원', dept: '문화관광과', allocated: 220, executed: 174, status: '정상추진' },
+                    { name: '취약계층 집중돌봄 및 긴급복지 안전망 운영', dept: '복지정책과', allocated: 1150, executed: 1001, status: '집행양호' },
+                    { name: '산복도로 노후경사지 재해위험 정비사업', dept: '안전도시과', allocated: 260, executed: 203, status: '정상추진' }
+                ],
                 welfareScore: 76.2, vulnRatio: '15.1%', emergencySupport: '2,280건',
                 welfareTrend: [71.5, 72.8, 74.0, 75.1, 76.2]
             },
@@ -649,8 +942,20 @@
                 ageGroups: { youthChild: 10.3, youngAdult: 28.9, middleAged: 37.9, senior: 22.9 },
                 extinction: 0.468, extinctionDiff: '-0.015', elderlyRatio: '22.9%', youthFlow: '-520명',
                 extinctionTrend: [0.53, 0.51, 0.49, 0.48, 0.468],
-                budgetRate: 85.0, budgetTotal: '6,940억', welfareBudgetRatio: '53.6%', unspentEst: '5.4%',
+                budgetRate: 85.0, budgetTotal: '6,940억', budgetTotalNum: 6940, welfareBudgetRatio: '53.6%', unspentEst: '5.4%',
                 budgetTrend: [80.1, 81.4, 82.7, 83.9, 85.0],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 3720, executed: 3274, rate: 88.0 },
+                    economy: { label: '산업·교통·지역개발', allocated: 1249, executed: 1012, rate: 81.0 },
+                    culture: { label: '교육·문화·환경', allocated: 1041, executed: 864, rate: 83.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 930, executed: 749, rate: 80.5 }
+                },
+                keyProjects: [
+                    { name: '문현금융단지 연계 핀테크·청년일자리 허브', dept: '일자리경제과', allocated: 340, executed: 282, status: '정상추진' },
+                    { name: 'UN평화문화특구 역사관광 벨트 활성화', dept: '문화관광과', allocated: 290, executed: 244, status: '정상추진' },
+                    { name: '우암·감만 노후주거지 생활SOC 확충사업', dept: '도시재생과', allocated: 410, executed: 328, status: '정상추진' },
+                    { name: '기초연금 및 어르신 맞춤형 복지돌봄 지원', dept: '노인장애인과', allocated: 1540, executed: 1371, status: '집행양호' }
+                ],
                 welfareScore: 80.5, vulnRatio: '10.6%', emergencySupport: '2,390건',
                 welfareTrend: [76.5, 77.5, 78.6, 79.6, 80.5]
             },
@@ -659,8 +964,20 @@
                 ageGroups: { youthChild: 6.5, youngAdult: 23.2, middleAged: 37.9, senior: 32.4 },
                 extinction: 0.268, extinctionDiff: '-0.019', elderlyRatio: '32.4%', youthFlow: '-740명',
                 extinctionTrend: [0.34, 0.32, 0.30, 0.287, 0.268],
-                budgetRate: 81.2, budgetTotal: '4,890억', welfareBudgetRatio: '61.3%', unspentEst: '7.6%',
+                budgetRate: 81.2, budgetTotal: '4,890억', budgetTotalNum: 4890, welfareBudgetRatio: '61.3%', unspentEst: '7.6%',
                 budgetTrend: [76.8, 78.0, 79.1, 80.2, 81.2],
+                budgetSectors: {
+                    welfare: { label: '사회복지·보건', allocated: 2998, executed: 2548, rate: 85.0 },
+                    economy: { label: '산업·교통·지역개발', allocated: 831, executed: 623, rate: 75.0 },
+                    culture: { label: '교육·문화·환경', allocated: 538, executed: 414, rate: 77.0 },
+                    admin:   { label: '일반행정·안전·기타', allocated: 523, executed: 386, rate: 73.8 }
+                },
+                keyProjects: [
+                    { name: '초고령사회 대응 어르신 통합돌봄·기초연금', dept: '노인복지과', allocated: 1480, executed: 1273, status: '집행양호' },
+                    { name: '봉래나루·대평동 해양산업혁신지구 재생사업', dept: '도시재생과', allocated: 390, executed: 289, status: '일부이월' },
+                    { name: '흰여울문화마을·태종대 체류형 관광인프라', dept: '문화관광과', allocated: 260, executed: 205, status: '정상추진' },
+                    { name: '청년 정착 주거비·창업공간 지원사업', dept: '일자리경제과', allocated: 185, executed: 141, status: '집행독려' }
+                ],
                 welfareScore: 75.4, vulnRatio: '15.6%', emergencySupport: '2,540건',
                 welfareTrend: [71.0, 72.1, 73.2, 74.3, 75.4]
             }
@@ -669,6 +986,7 @@
         // Application State
         let currentMode = 'extinction'; // 'extinction' | 'budget' | 'welfare'
         let currentAgeFilter = 'all'; // 'all' | 'youthChild' | 'youngAdult' | 'middleAged' | 'senior'
+        let currentBudgetSector = 'all'; // 'all' | 'welfare' | 'economy' | 'culture' | 'admin'
         let selectedDistrictId = 'yeongdo';
         let currentAiFormat = 'report'; // 'report' | 'shortform' | 'insight'
         let comparisonChart = null;
@@ -737,12 +1055,27 @@
 
         function renderAll() {
             const ageBar = document.getElementById('age-filter-bar');
-            if (ageBar) {
-                ageBar.style.display = currentMode === 'extinction' ? 'flex' : 'none';
+            const budgetBar = document.getElementById('budget-filter-bar');
+            const ageCompPanel = document.getElementById('age-composition-panel');
+            const budgetCompPanel = document.getElementById('budget-composition-panel');
+
+            if (ageBar) ageBar.style.display = currentMode === 'extinction' ? 'flex' : 'none';
+            if (budgetBar) budgetBar.style.display = currentMode === 'budget' ? 'flex' : 'none';
+
+            if (ageCompPanel && budgetCompPanel) {
+                if (currentMode === 'budget') {
+                    ageCompPanel.classList.add('hidden');
+                    budgetCompPanel.classList.remove('hidden');
+                } else {
+                    ageCompPanel.classList.remove('hidden');
+                    budgetCompPanel.classList.add('hidden');
+                }
             }
+
             renderKPIs();
             renderDistrictMap();
             renderDistrictDetail();
+            renderBudgetLedger();
             renderComparisonChart();
             renderTrendChart();
             generateFallbackScript();
@@ -769,6 +1102,28 @@
             showToast(`연령대별 보기 전환: ${labelMap[ageKey]}`);
         }
 
+        function setBudgetSector(sectorKey) {
+            currentBudgetSector = sectorKey;
+            document.querySelectorAll('.budget-filter-btn').forEach(btn => {
+                btn.className = 'budget-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 hover:text-slate-900 border border-slate-300 transition';
+            });
+            const active = document.getElementById(`budget-btn-${sectorKey}`);
+            if (active) {
+                active.className = 'budget-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-white shadow-2xs transition';
+            }
+            renderDistrictMap();
+            renderDistrictDetail();
+            renderComparisonChart();
+            const sectorLabelMap = {
+                all: '전체 예산 집행률',
+                welfare: '사회복지·보건 분야 집행률',
+                economy: '산업·교통·지역개발 분야 집행률',
+                culture: '교육·문화·환경 분야 집행률',
+                admin: '일반행정·안전 분야 집행률'
+            };
+            showToast(`예산 분야 필터 적용: ${sectorLabelMap[sectorKey]}`);
+        }
+
         function switchMode(mode) {
             currentMode = mode;
             document.querySelectorAll('.mode-btn').forEach(btn => {
@@ -783,7 +1138,7 @@
 
         function getModeTitle(mode) {
             if (mode === 'extinction') return '부산 16개 구·군 인구소멸 위험지수';
-            if (mode === 'budget') return '자치구별 예산 집행률 및 재정 건전성';
+            if (mode === 'budget') return '자치구별 예산 집행률 및 세부내역';
             return '지역 복지·민생 안전망 지표';
         }
 
@@ -791,6 +1146,7 @@
             selectedDistrictId = id;
             renderDistrictMap();
             renderDistrictDetail();
+            renderBudgetLedger();
             renderComparisonChart();
             renderTrendChart();
             generateFallbackScript();
@@ -805,7 +1161,11 @@
                     sorted.sort((a, b) => a.ageGroups[currentAgeFilter] - b.ageGroups[currentAgeFilter]);
                 }
             } else if (currentMode === 'budget') {
-                sorted.sort((a, b) => a.budgetRate - b.budgetRate);
+                if (currentBudgetSector === 'all') {
+                    sorted.sort((a, b) => a.budgetRate - b.budgetRate);
+                } else {
+                    sorted.sort((a, b) => a.budgetSectors[currentBudgetSector].rate - b.budgetSectors[currentBudgetSector].rate);
+                }
             } else {
                 sorted.sort((a, b) => a.welfareScore - b.welfareScore);
             }
@@ -898,9 +1258,9 @@
                 if (v < 0.75) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '주의', valText: v.toFixed(3) };
                 return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '양호', valText: v.toFixed(3) };
             } else if (currentMode === 'budget') {
-                const v = district.budgetRate;
-                if (v < 81.5) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '집행부진', valText: v.toFixed(1) + '%' };
-                if (v < 84.5) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '보통', valText: v.toFixed(1) + '%' };
+                const v = currentBudgetSector === 'all' ? district.budgetRate : district.budgetSectors[currentBudgetSector].rate;
+                if (v < 78.5) return { bg: 'bg-rose-50/95 border-rose-200', badge: 'bg-rose-600 text-white', label: '집행부진', valText: v.toFixed(1) + '%' };
+                if (v < 83.5) return { bg: 'bg-amber-50/95 border-amber-200', badge: 'bg-amber-500 text-white', label: '보통', valText: v.toFixed(1) + '%' };
                 if (v < 87.0) return { bg: 'bg-sky-50/95 border-sky-200', badge: 'bg-sky-600 text-white', label: '양호', valText: v.toFixed(1) + '%' };
                 return { bg: 'bg-emerald-50/95 border-emerald-200', badge: 'bg-emerald-600 text-white', label: '우수', valText: v.toFixed(1) + '%' };
             } else {
@@ -942,9 +1302,16 @@
                     `;
                 }
             } else if (currentMode === 'budget') {
-                mapTitle.textContent = '부산광역시 16개 구·군 예산 집행률 현황';
+                const budgetTitleMap = {
+                    all: '전체 예산 집행률 현황',
+                    welfare: '사회복지·보건 예산 집행률 현황',
+                    economy: '산업·교통·지역개발 집행률 현황',
+                    culture: '교육·문화·환경 예산 집행률 현황',
+                    admin: '일반행정·안전 예산 집행률 현황'
+                };
+                mapTitle.textContent = `부산광역시 16개 구·군 ${budgetTitleMap[currentBudgetSector]}`;
                 legend.innerHTML = `
-                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600"></span>부진(&lt;81.5%)</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600"></span>부진(&lt;78.5%)</span>
                     <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>보통</span>
                     <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-600"></span>양호</span>
                     <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>우수(&ge;87%)</span>
@@ -964,7 +1331,9 @@
                 const isSelected = d.id === selectedDistrictId;
                 const subRight = currentMode === 'extinction'
                     ? (currentAgeFilter === 'all' ? d.elderlyRatio : `지수 ${d.extinction.toFixed(2)}`)
-                    : (currentMode === 'budget' ? d.budgetTotal : d.vulnRatio);
+                    : (currentMode === 'budget'
+                        ? (currentBudgetSector === 'all' ? d.budgetTotal : `${d.budgetSectors[currentBudgetSector].allocated.toLocaleString()}억`)
+                        : d.vulnRatio);
                 return `
                     <button onclick="selectDistrict('${d.id}')"
                         class="district-tile text-left p-2.5 sm:p-3 rounded-xl border ${st.bg} ${isSelected ? 'ring-2 ring-slate-800 bg-white shadow-md scale-[1.02]' : 'hover:bg-white'} flex flex-col justify-between gap-1.5">
@@ -982,7 +1351,7 @@
         }
 
         // =========================================================================
-        // 5. SELECTED DISTRICT DETAIL PANEL (WITH AGE COMPOSITION)
+        // 5. SELECTED DISTRICT DETAIL PANEL (AGE & BUDGET COMPOSITION)
         // =========================================================================
         function renderDistrictDetail() {
             const d = busanDistricts.find(x => x.id === selectedDistrictId);
@@ -1018,20 +1387,21 @@
                     </div>
                 `;
             } else if (currentMode === 'budget') {
-                mainMetric.textContent = d.budgetRate.toFixed(1) + '%';
-                metricLabel.textContent = `총예산 ${d.budgetTotal} 기준 집행률`;
+                const sec = currentBudgetSector === 'all' ? null : d.budgetSectors[currentBudgetSector];
+                mainMetric.textContent = (sec ? sec.rate : d.budgetRate).toFixed(1) + '%';
+                metricLabel.textContent = sec ? `${sec.label} (${sec.allocated.toLocaleString()}억) 집행률` : `총예산 ${d.budgetTotal} 기준 집행률`;
                 subContainer.innerHTML = `
                     <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
-                        <div class="text-[11px] text-slate-500 font-medium">총 세출예산 규모</div>
-                        <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5 font-mono">${d.budgetTotal}</div>
+                        <div class="text-[11px] text-slate-500 font-medium">${sec ? '분야 편성예산' : '총 세출예산 규모'}</div>
+                        <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5 font-mono">${sec ? sec.allocated.toLocaleString() + '억' : d.budgetTotal}</div>
                     </div>
                     <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
-                        <div class="text-[11px] text-slate-500 font-medium">사회복지 예산 비중</div>
-                        <div class="text-sm sm:text-base font-extrabold text-slate-800 mt-0.5 font-mono">${d.welfareBudgetRatio}</div>
+                        <div class="text-[11px] text-slate-500 font-medium">${sec ? '분야 누적집행액' : '사회복지 예산 비중'}</div>
+                        <div class="text-sm sm:text-base font-extrabold text-emerald-700 mt-0.5 font-mono">${sec ? sec.executed.toLocaleString() + '억' : d.welfareBudgetRatio}</div>
                     </div>
                     <div class="bg-slate-100/90 p-2.5 rounded-xl border border-slate-200">
-                        <div class="text-[11px] text-slate-500 font-medium">이월·불용 추정률</div>
-                        <div class="text-sm sm:text-base font-extrabold text-amber-600 mt-0.5 font-mono">${d.unspentEst}</div>
+                        <div class="text-[11px] text-slate-500 font-medium">${sec ? '미집행 잔액' : '이월·불용 추정률'}</div>
+                        <div class="text-sm sm:text-base font-extrabold text-amber-600 mt-0.5 font-mono">${sec ? (sec.allocated - sec.executed).toLocaleString() + '억' : d.unspentEst}</div>
                     </div>
                 `;
             } else {
@@ -1089,10 +1459,244 @@
                     <div class="text-xs sm:text-sm font-extrabold text-rose-600 font-mono mt-0.5">${ag.senior}%</div>
                 </div>
             `;
+
+            // Render Budget Composition Stacked Bar & 4 Sectors
+            const bs = d.budgetSectors;
+            const totalAllocated = d.budgetTotalNum;
+            const totalExecuted = bs.welfare.executed + bs.economy.executed + bs.culture.executed + bs.admin.executed;
+            const wShare = +((bs.welfare.allocated / totalAllocated) * 100).toFixed(1);
+            const eShare = +((bs.economy.allocated / totalAllocated) * 100).toFixed(1);
+            const cShare = +((bs.culture.allocated / totalAllocated) * 100).toFixed(1);
+            const aShare = +(100 - wShare - eShare - cShare).toFixed(1);
+
+            document.getElementById('budget-exec-summary').textContent = `집행액: ${totalExecuted.toLocaleString()}억 / ${totalAllocated.toLocaleString()}억`;
+            document.getElementById('budget-stacked-bar').innerHTML = `
+                <div style="width: ${wShare}%" class="bg-rose-600 h-full transition-all duration-500" title="사회복지·보건: ${wShare}% (${bs.welfare.allocated.toLocaleString()}억)"></div>
+                <div style="width: ${eShare}%" class="bg-sky-600 h-full transition-all duration-500" title="산업·교통·개발: ${eShare}% (${bs.economy.allocated.toLocaleString()}억)"></div>
+                <div style="width: ${cShare}%" class="bg-emerald-500 h-full transition-all duration-500" title="교육·문화·환경: ${cShare}% (${bs.culture.allocated.toLocaleString()}억)"></div>
+                <div style="width: ${aShare}%" class="bg-slate-600 h-full transition-all duration-500" title="일반행정·안전: ${aShare}% (${bs.admin.allocated.toLocaleString()}억)"></div>
+            `;
+
+            document.getElementById('budget-breakdown-grid').innerHTML = `
+                <div class="bg-white rounded-lg p-1.5 border border-slate-200 shadow-2xs">
+                    <div class="flex items-center justify-center gap-1 text-[10px] font-semibold text-slate-500">
+                        <span class="w-2 h-2 rounded-full bg-rose-600"></span>사회복지
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold text-rose-600 font-mono mt-0.5">${wShare}%</div>
+                    <div class="text-[10px] text-slate-400 font-mono">집행 ${bs.welfare.rate}%</div>
+                </div>
+                <div class="bg-white rounded-lg p-1.5 border border-slate-200 shadow-2xs">
+                    <div class="flex items-center justify-center gap-1 text-[10px] font-semibold text-slate-500">
+                        <span class="w-2 h-2 rounded-full bg-sky-600"></span>산업·개발
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold text-sky-700 font-mono mt-0.5">${eShare}%</div>
+                    <div class="text-[10px] text-slate-400 font-mono">집행 ${bs.economy.rate}%</div>
+                </div>
+                <div class="bg-white rounded-lg p-1.5 border border-slate-200 shadow-2xs">
+                    <div class="flex items-center justify-center gap-1 text-[10px] font-semibold text-slate-500">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>교육·문화
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold text-emerald-700 font-mono mt-0.5">${cShare}%</div>
+                    <div class="text-[10px] text-slate-400 font-mono">집행 ${bs.culture.rate}%</div>
+                </div>
+                <div class="bg-white rounded-lg p-1.5 border border-slate-200 shadow-2xs">
+                    <div class="flex items-center justify-center gap-1 text-[10px] font-semibold text-slate-500">
+                        <span class="w-2 h-2 rounded-full bg-slate-600"></span>행정·안전
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold text-slate-700 font-mono mt-0.5">${aShare}%</div>
+                    <div class="text-[10px] text-slate-400 font-mono">집행 ${bs.admin.rate}%</div>
+                </div>
+            `;
         }
 
         // =========================================================================
-        // 6. CHARTS (CHART.JS - AGE COMPOSITION STACKED BAR & SILVER THEME)
+        // 5-B. BUDGET LEDGER & KEY PROJECTS BREAKDOWN RENDERER
+        // =========================================================================
+        function renderBudgetLedger() {
+            const d = busanDistricts.find(x => x.id === selectedDistrictId);
+            const bs = d.budgetSectors;
+            const sectorsArr = [
+                { key: 'welfare', color: 'bg-rose-600', ...bs.welfare },
+                { key: 'economy', color: 'bg-sky-600', ...bs.economy },
+                { key: 'culture', color: 'bg-emerald-500', ...bs.culture },
+                { key: 'admin',   color: 'bg-slate-600', ...bs.admin }
+            ];
+
+            document.getElementById('budget-ledger-title').textContent = `${d.name} 2026 세출예산 분야별·세부사업 집행 내역`;
+            document.getElementById('budget-total-pill').textContent = `총예산 ${d.budgetTotal} (${d.budgetRate}%)`;
+
+            const tbody = document.getElementById('budget-sector-tbody');
+            const totalAlloc = d.budgetTotalNum;
+            const totalExec = sectorsArr.reduce((acc, s) => acc + s.executed, 0);
+            const totalRem = totalAlloc - totalExec;
+
+            tbody.innerHTML = sectorsArr.map(s => {
+                const rem = s.allocated - s.executed;
+                const isHighlighted = currentMode === 'budget' && currentBudgetSector === s.key;
+                const rateColor = s.rate >= 87 ? 'text-emerald-600' : s.rate < 78.5 ? 'text-rose-600' : 'text-slate-800';
+                return `
+                    <tr class="${isHighlighted ? 'bg-sky-50/90 font-bold' : 'hover:bg-slate-50'} transition">
+                        <td class="py-2.5 px-3 font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full ${s.color} shrink-0"></span>
+                            <span>${s.label}</span>
+                        </td>
+                        <td class="py-2.5 px-3 text-right font-mono text-slate-700">${s.allocated.toLocaleString()}억</td>
+                        <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">${s.executed.toLocaleString()}억</td>
+                        <td class="py-2.5 px-3 text-right font-mono text-slate-500">${rem.toLocaleString()}억</td>
+                        <td class="py-2.5 px-3 text-right font-mono font-extrabold ${rateColor}">${s.rate.toFixed(1)}%</td>
+                    </tr>
+                `;
+            }).join('') + `
+                <tr class="bg-slate-100/90 font-extrabold text-slate-900 border-t border-slate-300">
+                    <td class="py-2.5 px-3">합계 (총 세출예산)</td>
+                    <td class="py-2.5 px-3 text-right font-mono">${totalAlloc.toLocaleString()}억</td>
+                    <td class="py-2.5 px-3 text-right font-mono">${totalExec.toLocaleString()}억</td>
+                    <td class="py-2.5 px-3 text-right font-mono text-amber-700">${totalRem.toLocaleString()}억</td>
+                    <td class="py-2.5 px-3 text-right font-mono text-slate-900">${d.budgetRate.toFixed(1)}%</td>
+                </tr>
+            `;
+
+            const projGrid = document.getElementById('budget-projects-grid');
+            projGrid.innerHTML = d.keyProjects.map(p => {
+                const pRate = +((p.executed / p.allocated) * 100).toFixed(1);
+                const statusBadge = p.status === '집행양호'
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                    : p.status === '정상추진'
+                        ? 'bg-sky-100 text-sky-800 border-sky-200'
+                        : 'bg-rose-100 text-rose-800 border-rose-200';
+                const barColor = pRate >= 87 ? 'bg-emerald-500' : pRate < 77 ? 'bg-rose-500' : 'bg-sky-600';
+                return `
+                    <button onclick="focusProjectInAi('${p.name}', ${pRate}, ${p.allocated}, ${p.executed})"
+                        class="text-left bg-white hover:bg-slate-50 p-3 rounded-xl border border-slate-200 hover:border-slate-400 transition shadow-2xs flex flex-col justify-between gap-2">
+                        <div class="flex items-start justify-between gap-2 w-full">
+                            <span class="text-xs font-extrabold text-slate-900 leading-snug">${p.name}</span>
+                            <span class="px-1.5 py-0.5 rounded border text-[10px] font-bold shrink-0 ${statusBadge}">${p.status}</span>
+                        </div>
+                        <div class="w-full space-y-1">
+                            <div class="flex items-center justify-between text-[11px] text-slate-500">
+                                <span>담당: <strong class="text-slate-700">${p.dept}</strong></span>
+                                <span class="font-mono font-bold text-slate-800">${p.executed}억 / ${p.allocated}억 (${pRate}%)</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="${barColor} h-full rounded-full" style="width: ${pRate}%"></div>
+                            </div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function focusProjectInAi(projectName, rate, allocated, executed) {
+            const d = busanDistricts.find(x => x.id === selectedDistrictId);
+            const input = document.getElementById('ai-angle-input');
+            input.value = `${d.name} '${projectName}' 사업(예산 ${allocated}억 중 ${executed}억 집행, 집행률 ${rate}%) 성과 및 개선점 점검`;
+            if (currentMode !== 'budget') {
+                switchMode('budget');
+            }
+            generateAiJournalism();
+            showToast(`'${projectName}' 세부사업 취재 분석을 실행합니다.`);
+        }
+
+        function openBudgetModal() {
+            const d = busanDistricts.find(x => x.id === selectedDistrictId);
+            const bs = d.budgetSectors;
+            const sectorsArr = [
+                { color: 'bg-rose-600', ...bs.welfare },
+                { color: 'bg-sky-600', ...bs.economy },
+                { color: 'bg-emerald-500', ...bs.culture },
+                { color: 'bg-slate-600', ...bs.admin }
+            ];
+            document.getElementById('budget-modal-title').textContent = `${d.name} 2026회계연도 세출예산 세부 명세서 (총예산 ${d.budgetTotal})`;
+
+            const totalAlloc = d.budgetTotalNum;
+            const totalExec = sectorsArr.reduce((acc, s) => acc + s.executed, 0);
+
+            document.getElementById('budget-modal-body').innerHTML = `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-slate-100 p-3 rounded-xl border border-slate-200">
+                        <div class="text-[11px] text-slate-500 font-bold">총 예산현액</div>
+                        <div class="text-lg font-black text-slate-900 font-mono mt-0.5">${totalAlloc.toLocaleString()}억원</div>
+                    </div>
+                    <div class="bg-slate-100 p-3 rounded-xl border border-slate-200">
+                        <div class="text-[11px] text-slate-500 font-bold">누적 집행액</div>
+                        <div class="text-lg font-black text-emerald-700 font-mono mt-0.5">${totalExec.toLocaleString()}억원</div>
+                    </div>
+                    <div class="bg-slate-100 p-3 rounded-xl border border-slate-200">
+                        <div class="text-[11px] text-slate-500 font-bold">집행잔액(이월포함)</div>
+                        <div class="text-lg font-black text-amber-600 font-mono mt-0.5">${(totalAlloc - totalExec).toLocaleString()}억원</div>
+                    </div>
+                    <div class="bg-slate-100 p-3 rounded-xl border border-slate-200">
+                        <div class="text-[11px] text-slate-500 font-bold">전체 집행률</div>
+                        <div class="text-lg font-black text-slate-900 font-mono mt-0.5">${d.budgetRate.toFixed(1)}%</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-extrabold text-slate-800 mb-2">1. 기능별 세출예산 총괄표</h4>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold">
+                                    <th class="py-2.5 px-3">분야명</th>
+                                    <th class="py-2.5 px-3 text-right">구성비</th>
+                                    <th class="py-2.5 px-3 text-right">예산현액</th>
+                                    <th class="py-2.5 px-3 text-right">집행액</th>
+                                    <th class="py-2.5 px-3 text-right">집행잔액</th>
+                                    <th class="py-2.5 px-3 text-right">집행률</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${sectorsArr.map(s => {
+                                    const share = ((s.allocated / totalAlloc) * 100).toFixed(1);
+                                    return `
+                                        <tr>
+                                            <td class="py-2.5 px-3 font-bold text-slate-800 flex items-center gap-2">
+                                                <span class="w-2.5 h-2.5 rounded-full ${s.color}"></span>${s.label}
+                                            </td>
+                                            <td class="py-2.5 px-3 text-right font-mono text-slate-600">${share}%</td>
+                                            <td class="py-2.5 px-3 text-right font-mono text-slate-800">${s.allocated.toLocaleString()}억</td>
+                                            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">${s.executed.toLocaleString()}억</td>
+                                            <td class="py-2.5 px-3 text-right font-mono text-slate-500">${(s.allocated - s.executed).toLocaleString()}억</td>
+                                            <td class="py-2.5 px-3 text-right font-mono font-extrabold text-slate-900">${s.rate.toFixed(1)}%</td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-extrabold text-slate-800 mb-2">2. 핵심 단위사업별 집행 세부내역 (클릭 시 AI 기사화 연동)</h4>
+                    <div class="space-y-2">
+                        ${d.keyProjects.map(p => {
+                            const pRate = +((p.executed / p.allocated) * 100).toFixed(1);
+                            return `
+                                <div onclick="closeBudgetModal(); focusProjectInAi('${p.name}', ${pRate}, ${p.allocated}, ${p.executed});"
+                                    class="cursor-pointer p-3 rounded-xl border border-slate-200 hover:border-slate-400 bg-slate-50/70 hover:bg-white transition flex flex-wrap items-center justify-between gap-3">
+                                    <div>
+                                        <div class="text-xs font-extrabold text-slate-900">${p.name}</div>
+                                        <div class="text-[11px] text-slate-500 mt-0.5">소관부서: ${p.dept} · 추진상태: <strong class="text-slate-700">${p.status}</strong></div>
+                                    </div>
+                                    <div class="text-right font-mono">
+                                        <div class="text-xs font-extrabold text-slate-900">${p.executed}억 / ${p.allocated}억 (${pRate}%)</div>
+                                        <div class="text-[10px] text-slate-500">잔액 ${(p.allocated - p.executed)}억원</div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+            document.getElementById('budget-modal').classList.remove('hidden');
+        }
+
+        function closeBudgetModal() {
+            document.getElementById('budget-modal').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // 6. CHARTS (CHART.JS - AGE & BUDGET STACKED BAR + TREND CHART)
         // =========================================================================
         function renderComparisonChart() {
             const ctx = document.getElementById('districtComparisonChart').getContext('2d');
@@ -1103,7 +1707,10 @@
                     if (currentAgeFilter === 'all') return a.extinction - b.extinction;
                     return a.ageGroups[currentAgeFilter] - b.ageGroups[currentAgeFilter];
                 }
-                if (currentMode === 'budget') return a.budgetRate - b.budgetRate;
+                if (currentMode === 'budget') {
+                    if (currentBudgetSector === 'all') return a.budgetRate - b.budgetRate;
+                    return a.budgetSectors[currentBudgetSector].rate - b.budgetSectors[currentBudgetSector].rate;
+                }
                 return a.welfareScore - b.welfareScore;
             });
 
@@ -1112,15 +1719,111 @@
                 if (currentMode === 'extinction') {
                     return currentAgeFilter === 'all' ? d.extinction : d.ageGroups[currentAgeFilter];
                 }
-                if (currentMode === 'budget') return d.budgetRate;
+                if (currentMode === 'budget') {
+                    return currentBudgetSector === 'all' ? d.budgetRate : d.budgetSectors[currentBudgetSector].rate;
+                }
                 return d.welfareScore;
             });
 
-            // Split each district's metric bar height proportionally by its 4 age group sizes
-            const youthData = sorted.map((d, idx) => +(totalValues[idx] * (d.ageGroups.youthChild / 100)).toFixed(3));
-            const youngData = sorted.map((d, idx) => +(totalValues[idx] * (d.ageGroups.youngAdult / 100)).toFixed(3));
-            const middleData = sorted.map((d, idx) => +(totalValues[idx] * (d.ageGroups.middleAged / 100)).toFixed(3));
-            const seniorData = sorted.map((d, idx) => +(totalValues[idx] * (d.ageGroups.senior / 100)).toFixed(3));
+            const barTitleEl = document.getElementById('bar-chart-title');
+            const barSubEl = document.getElementById('bar-chart-subtitle');
+            const barLegendEl = document.getElementById('bar-chart-legend');
+
+            let datasets = [];
+
+            if (currentMode === 'budget') {
+                barTitleEl.textContent = '16개 구·군 예산 집행률 비교 (분야별 편성 비중 반영)';
+                barSubEl.textContent = '막대 높이는 집행률을, 내부 색상 분할은 각 구·군의 세출예산 분야별 구성 비중을 나타냅니다.';
+                barLegendEl.innerHTML = `
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-600"></span>사회복지</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-600"></span>산업·개발</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>교육·문화</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-500"></span>행정·안전</span>
+                `;
+
+                const wData = sorted.map((d, idx) => +(totalValues[idx] * (d.budgetSectors.welfare.allocated / d.budgetTotalNum)).toFixed(2));
+                const eData = sorted.map((d, idx) => +(totalValues[idx] * (d.budgetSectors.economy.allocated / d.budgetTotalNum)).toFixed(2));
+                const cData = sorted.map((d, idx) => +(totalValues[idx] * (d.budgetSectors.culture.allocated / d.budgetTotalNum)).toFixed(2));
+                const aData = sorted.map((d, idx) => +(totalValues[idx] * (d.budgetSectors.admin.allocated / d.budgetTotalNum)).toFixed(2));
+
+                datasets = [
+                    {
+                        label: '사회복지·보건',
+                        data: wData,
+                        backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#BE123C' : 'rgba(225, 29, 72, 0.85)'),
+                        borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
+                        borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0)
+                    },
+                    {
+                        label: '산업·교통·지역개발',
+                        data: eData,
+                        backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#0284C7' : 'rgba(14, 165, 233, 0.85)'),
+                        borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
+                        borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0)
+                    },
+                    {
+                        label: '교육·문화·환경',
+                        data: cData,
+                        backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#059669' : 'rgba(16, 185, 129, 0.85)'),
+                        borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
+                        borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0)
+                    },
+                    {
+                        label: '일반행정·안전',
+                        data: aData,
+                        backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#334155' : 'rgba(100, 116, 139, 0.78)'),
+                        borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
+                        borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0),
+                        borderRadius: { topLeft: 6, topRight: 6 }
+                    }
+                ];
+            } else {
+                barTitleEl.textContent = '16개 구·군 지표 비교 분석 (인구연령 구성 반영)';
+                barSubEl.textContent = '막대 높이는 지표 크기를, 내부 색상 분할은 각 구·군의 연령대별 인구 비중을 반영합니다.';
+                barLegendEl.innerHTML = `
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>유소년</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-600"></span>청년</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-500"></span>중장년</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-600"></span>고령</span>
+                `;
+
+                const youthData = sorted.map((d, idx) => +(totalValues[idx] * (d.ageGroups.youthChild / 100)).toFixed(3));
+                const youngData = sorted.map((d, idx) => +(totalValues[idx] * (d.ageGroups.youngAdult / 100)).toFixed(3));
+                const middleData = sorted.map((d, idx) => +(totalValues[idx] * (d.ageGroups.middleAged / 100)).toFixed(3));
+                const seniorData = sorted.map((d, idx) => +(totalValues[idx] * (d.ageGroups.senior / 100)).toFixed(3));
+
+                datasets = [
+                    {
+                        label: '유소년(0~14세)',
+                        data: youthData,
+                        backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#059669' : 'rgba(16, 185, 129, 0.85)'),
+                        borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
+                        borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0)
+                    },
+                    {
+                        label: '청년(15~39세)',
+                        data: youngData,
+                        backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#0284C7' : 'rgba(14, 165, 233, 0.85)'),
+                        borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
+                        borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0)
+                    },
+                    {
+                        label: '중장년(40~64세)',
+                        data: middleData,
+                        backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#334155' : 'rgba(100, 116, 139, 0.78)'),
+                        borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
+                        borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0)
+                    },
+                    {
+                        label: '고령(65세+)',
+                        data: seniorData,
+                        backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#BE123C' : 'rgba(225, 29, 72, 0.85)'),
+                        borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
+                        borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0),
+                        borderRadius: { topLeft: 6, topRight: 6 }
+                    }
+                ];
+            }
 
             const avgBadgeTextMap = {
                 all: '부산 평균: 0.440',
@@ -1130,45 +1833,23 @@
                 senior: '고령층 부산 평균: 23.8%'
             };
 
+            const budgetAvgTextMap = {
+                all: '부산 평균: 84.5%',
+                welfare: '사회복지 평균 집행률: 87.6%',
+                economy: '산업·개발 평균 집행률: 81.1%',
+                culture: '교육·문화 평균 집행률: 82.4%',
+                admin: '행정·안전 평균 집행률: 79.4%'
+            };
+
             document.getElementById('avg-badge').textContent =
                 currentMode === 'extinction' ? avgBadgeTextMap[currentAgeFilter] :
-                currentMode === 'budget' ? '부산 평균: 84.5%' : '부산 평균: 79.7점';
+                currentMode === 'budget' ? budgetAvgTextMap[currentBudgetSector] : '부산 평균: 79.7점';
 
             comparisonChart = new Chart(ctx, {
                 type: 'bar',
                 data: {
                     labels,
-                    datasets: [
-                        {
-                            label: '유소년(0~14세)',
-                            data: youthData,
-                            backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#059669' : 'rgba(16, 185, 129, 0.85)'),
-                            borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
-                            borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0)
-                        },
-                        {
-                            label: '청년(15~39세)',
-                            data: youngData,
-                            backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#0284C7' : 'rgba(14, 165, 233, 0.85)'),
-                            borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
-                            borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0)
-                        },
-                        {
-                            label: '중장년(40~64세)',
-                            data: middleData,
-                            backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#334155' : 'rgba(100, 116, 139, 0.78)'),
-                            borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
-                            borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0)
-                        },
-                        {
-                            label: '고령(65세+)',
-                            data: seniorData,
-                            backgroundColor: sorted.map(d => d.id === selectedDistrictId ? '#BE123C' : 'rgba(225, 29, 72, 0.85)'),
-                            borderColor: sorted.map(d => d.id === selectedDistrictId ? '#0F172A' : 'transparent'),
-                            borderWidth: sorted.map(d => d.id === selectedDistrictId ? 1.5 : 0),
-                            borderRadius: { topLeft: 6, topRight: 6 }
-                        }
-                    ]
+                    datasets
                 },
                 options: {
                     responsive: true,
@@ -1191,10 +1872,17 @@
                                 title: (items) => {
                                     const d = sorted[items[0].dataIndex];
                                     const val = totalValues[items[0].dataIndex];
-                                    return `${d.name} (${getModeTitle(currentMode)}: ${val})`;
+                                    return `${d.name} (${getModeTitle(currentMode)}: ${val}${currentMode === 'budget' ? '%' : ''})`;
                                 },
                                 label: (ctxItem) => {
                                     const d = sorted[ctxItem.dataIndex];
+                                    if (currentMode === 'budget') {
+                                        const bs = d.budgetSectors;
+                                        const arr = [bs.welfare, bs.economy, bs.culture, bs.admin];
+                                        const item = arr[ctxItem.datasetIndex];
+                                        const share = ((item.allocated / d.budgetTotalNum) * 100).toFixed(1);
+                                        return `${ctxItem.dataset.label}: 비중 ${share}% (${item.allocated.toLocaleString()}억, 집행률 ${item.rate}%)`;
+                                    }
                                     const ag = d.ageGroups;
                                     const ratioMap = [ag.youthChild, ag.youngAdult, ag.middleAged, ag.senior];
                                     return `${ctxItem.dataset.label}: ${ratioMap[ctxItem.datasetIndex]}%`;
@@ -1277,6 +1965,8 @@
         function generateFallbackScript() {
             const d = busanDistricts.find(x => x.id === selectedDistrictId);
             const ag = d.ageGroups;
+            const bs = d.budgetSectors;
+            const topProj = d.keyProjects[0];
             const out = document.getElementById('ai-output-content');
             let text = '';
 
@@ -1290,19 +1980,19 @@
                 }
             } else if (currentMode === 'budget') {
                 if (currentAiFormat === 'report') {
-                    text = `[앵커 멘트]\n연말을 앞두고 부산 각 자치구의 올해 예산 집행 성적표가 나왔습니다. ${d.name}는 전체 예산 ${d.budgetTotal} 가운데 ${d.budgetRate}%를 집행한 것으로 나타났습니다.\n\n[리포트 요약]\n지방재정365 데이터를 분석한 결과, ${d.name}의 전체 예산 중 사회복지 분야가 차지하는 비중은 ${d.welfareBudgetRatio}로 절반을 넘어섰습니다. 이월 및 불용 추정률은 ${d.unspentEst} 수준으로, 연말 민생·복지 사업 예산이 제때 현장에 전달될 수 있도록 꼼꼼한 집행 점검이 요구됩니다.`;
+                    text = `[앵커 멘트]\n연말을 앞두고 부산 각 자치구의 올해 예산 집행 성적표가 나왔습니다. ${d.name}는 전체 예산 ${d.budgetTotal} 가운데 ${d.budgetRate}%를 집행한 것으로 나타났습니다.\n\n[리포트 요약]\n지방재정365 세부내역을 분석한 결과, ${d.name}의 사회복지·보건 분야 집행률은 ${bs.welfare.rate}%(${bs.welfare.executed.toLocaleString()}억)로 양호한 반면, 산업·지역개발 분야는 ${bs.economy.rate}%(${bs.economy.executed.toLocaleString()}억) 수준을 기록했습니다. 특히 '${topProj.name}' 등 주요 세부사업 예산이 이월·불용 없이 현장에 전달되도록 꼼꼼한 집행 점검이 요구됩니다.`;
                 } else if (currentAiFormat === 'shortform') {
-                    text = `[0~3초 후킹 자막] 우리 구 예산 ${d.budgetTotal}, 어디에 얼마나 썼을까?\n[내레이션] ${d.name}의 올해 예산 집행률은 ${d.budgetRate}%! 특히 전체 예산의 ${d.welfareBudgetRatio}가 사회복지 분야에 편성됐습니다. 연말까지 남는 돈 없이 주민 생활에 꼭 필요한 곳에 쓰이고 있는지, B tv 부산DATA방송이 끝까지 추적합니다!`;
+                    text = `[0~3초 후킹 자막] 우리 구 예산 ${d.budgetTotal}, 어디에 얼마나 썼을까?\n[내레이션] ${d.name}의 올해 예산 집행률은 ${d.budgetRate}%! 사회복지 예산 ${bs.welfare.allocated.toLocaleString()}억 원 중 ${bs.welfare.rate}%가 집행됐고, '${topProj.name}' 사업에도 ${topProj.executed}억 원이 투입됐습니다. 주민 세금이 허투루 쓰이지 않는지 B tv가 끝까지 추적합니다!`;
                 } else {
-                    text = `■ 재정 데이터 분석 (${d.name})\n• 총예산 규모: ${d.budgetTotal} / 현재 집행률: ${d.budgetRate}%\n• 특징: 사회복지 예산 비중이 ${d.welfareBudgetRatio}로 경직성 경비 비율이 높음.\n• 체크포인트: 이월·불용 추정액(${d.unspentEst}) 최소화 및 소상공인·취약계층 신속 집행 모니터링 필요.`;
+                    text = `■ 재정 세부내역 진단 (${d.name} · 총예산 ${d.budgetTotal})\n• 분야별 집행률: 사회복지 ${bs.welfare.rate}% · 산업개발 ${bs.economy.rate}% · 교육문화 ${bs.culture.rate}% · 행정안전 ${bs.admin.rate}%\n• 주요 세부사업: '${topProj.name}' (${topProj.allocated}억 중 ${topProj.executed}억 집행)\n• 체크포인트: 이월·불용 추정률(${d.unspentEst}) 최소화 및 시설비성 사업의 연내 신속 집행 관리 필요.`;
                 }
             } else {
                 if (currentAiFormat === 'report') {
-                    text = `[앵커 멘트]\n고물가와 경기 침체 속에 지역 내 취약계층을 지탱하는 복지 안전망의 역할이 더욱 커지고 있습니다. ${d.name}의 민생·복지 지표를 AI로 분석했습니다.\n\n[리포트 요약]\n${d.name}의 취약계층 인구 비율은 ${d.vulnRatio}로, 올해 긴급복지 지원 실적만 ${d.emergencySupport}에 달합니다. 행정복지센터와 지역 기업의 민관 협력 기탁 사업이 더해지며 촘촘한 지역 돌봄망을 구축하고 있습니다.`;
+                    text = `[앵커 멘트]\n고물가와 경기 침체 속에 지역 내 취약계층을 지탱하는 복지 안전망의 역할이 더욱 커지고 있습니다. ${d.name}의 민생·복지 지표를 AI로 분석했습니다.\n\n[리포트 요약]\n${d.name}의 취약계층 인구 비율은 ${d.vulnRatio}로, 올해 긴급복지 지원 실적만 ${d.emergencySupport}에 달합니다. 사회복지·보건 분야 예산 ${bs.welfare.allocated.toLocaleString()}억 원이 집중 투입되며 촘촘한 지역 돌봄망을 구축하고 있습니다.`;
                 } else if (currentAiFormat === 'shortform') {
-                    text = `[0~3초 후킹 자막] ${d.name} 긴급복지 지원 ${d.emergencySupport}, 현장 상황은?\n[내레이션] 위기 가구를 지키는 최전선! ${d.name}는 취약계층 비율 ${d.vulnRatio}에 맞춰 맞춤형 복지 예산을 집중 투입하고 있습니다. 이웃의 온기와 데이터 기반 행정이 만나는 현장을 지금 확인하세요.`;
+                    text = `[0~3초 후킹 자막] ${d.name} 긴급복지 지원 ${d.emergencySupport}, 현장 상황은?\n[내레이션] 위기 가구를 지키는 최전선! ${d.name}는 취약계층 비율 ${d.vulnRatio}에 맞춰 복지 예산 ${bs.welfare.allocated.toLocaleString()}억 원을 집중 투입하고 있습니다. 이웃의 온기와 데이터 기반 행정이 만나는 현장을 지금 확인하세요.`;
                 } else {
-                    text = `■ 민생·복지 심층 분석 (${d.name})\n• 복지 안전망 지수: ${d.welfareScore}점 / 취약계층 비율: ${d.vulnRatio}\n• 현장 수요: 긴급복지 지원 ${d.emergencySupport} 집행.\n• 정책 방향: AI 위기가구 발굴 시스템 고도화 및 민관 지정기탁 사업과의 연계 강화.`;
+                    text = `■ 민생·복지 심층 분석 (${d.name})\n• 복지 안전망 지수: ${d.welfareScore}점 / 취약계층 비율: ${d.vulnRatio}\n• 예산 투입 현황: 사회복지·보건 편성액 ${bs.welfare.allocated.toLocaleString()}억 (집행률 ${bs.welfare.rate}%)\n• 정책 방향: AI 위기가구 발굴 시스템 고도화 및 민관 지정기탁 사업과의 연계 강화.`;
                 }
             }
 
@@ -1313,6 +2003,7 @@
         async function generateAiJournalism() {
             const d = busanDistricts.find(x => x.id === selectedDistrictId);
             const ag = d.ageGroups;
+            const bs = d.budgetSectors;
             const customAngle = document.getElementById('ai-angle-input').value.trim();
             const loadingEl = document.getElementById('ai-loading');
             const outEl = document.getElementById('ai-output-content');
@@ -1324,18 +2015,20 @@
                 currentAiFormat === 'shortform' ? '유튜브 쇼츠/릴스용 35초 숏폼 대본 (초반 3초 후킹 자막 포함)' :
                 '보도국 데스크용 데이터 심층 분석 및 정책 제언 브리핑';
 
+            const projectDetails = d.keyProjects.map(p => `- ${p.name}(${p.dept}): 편성 ${p.allocated}억 / 집행 ${p.executed}억 [${p.status}]`).join('\n');
+
             const prompt = `당신은 B tv 부산DATA방송의 베테랑 데이터 저널리즘 전문기자입니다.
-아래 부산 ${d.name}의 최신 공공데이터를 바탕으로 [${formatInstruction}]을 작성해 주세요.
+아래 부산 ${d.name}의 최신 공공데이터 및 세출예산 세부내역을 바탕으로 [${formatInstruction}]을 작성해 주세요.
 ${customAngle ? `특히 다음 취재 관점을 반드시 반영하세요: "${customAngle}"` : ''}
 
 [데이터 요약]
 - 자치구: 부산광역시 ${d.name} (총인구 ${d.totalPop})
 - 연령별 인구 구성: 유소년(0~14세) ${ag.youthChild}%, 청년(15~39세) ${ag.youngAdult}%, 중장년(40~64세) ${ag.middleAged}%, 고령(65세+) ${ag.senior}%
-- 인구소멸위험지수: ${d.extinction} (전년 대비 ${d.extinctionDiff}, 부산 평균 0.440)
-- 청년 순이동: ${d.youthFlow}
-- 2026 총예산: ${d.budgetTotal}, 현재 집행률: ${d.budgetRate}% (부산 평균 84.5%)
-- 사회복지 예산 비중: ${d.welfareBudgetRatio}, 이월·불용 추정률: ${d.unspentEst}
-- 취약계층 비율: ${d.vulnRatio}, 긴급복지 지원실적: ${d.emergencySupport}
+- 인구소멸위험지수: ${d.extinction} (전년 대비 ${d.extinctionDiff}, 부산 평균 0.440), 청년 순이동: ${d.youthFlow}
+- 2026 총예산: ${d.budgetTotal}, 전체 집행률: ${d.budgetRate}% (부산 평균 84.5%), 이월·불용 추정률: ${d.unspentEst}
+- 분야별 예산 집행률: 사회복지·보건 ${bs.welfare.rate}%(${bs.welfare.allocated}억), 산업·개발 ${bs.economy.rate}%(${bs.economy.allocated}억), 교육·문화 ${bs.culture.rate}%(${bs.culture.allocated}억), 행정·안전 ${bs.admin.rate}%(${bs.admin.allocated}억)
+- 주요 세부사업 집행 내역:
+${projectDetails}
 
 군더더기 없이 바로 방송 원고나 대본으로 쓸 수 있도록 명확하고 신뢰감 있는 한국어로 작성하세요.`;
 
@@ -1365,7 +2058,7 @@ ${customAngle ? `특히 다음 취재 관점을 반드시 반영하세요: "${cu
             } catch (err) {
                 generateFallbackScript();
                 if (customAngle) {
-                    outEl.textContent += `\n\n[추가 취재 포인트 반영: ${customAngle}]\n현장 취재 결과, ${d.name} 주민들은 체감할 수 있는 실질적 개선책과 투명한 행정 집행을 최우선 과제로 꼽았습니다.`;
+                    outEl.textContent += `\n\n[추가 취재 포인트 반영: ${customAngle}]\n현장 취재 결과, ${d.name} 주민들은 체감할 수 있는 실질적 개선책과 투명한 예산 집행을 최우선 과제로 꼽았습니다.`;
                 }
                 showToast('데이터 기반 방송 원고가 생성되었습니다.');
             } finally {
@@ -1427,6 +2120,7 @@ ${customAngle ? `특히 다음 취재 관점을 반드시 반영하세요: "${cu
 
             const d = busanDistricts.find(x => x.id === selectedDistrictId);
             const ag = d.ageGroups;
+            const bs = d.budgetSectors;
             const badge = document.getElementById('cg-badge');
             const headline = document.getElementById('cg-headline');
             const c1 = document.getElementById('cg-card-1').querySelector('span:last-child');
@@ -1449,10 +2143,10 @@ ${customAngle ? `특히 다음 취재 관점을 반드시 반영하세요: "${cu
                 boxDiff.textContent = d.extinctionDiff;
             } else if (currentMode === 'budget') {
                 badge.textContent = 'B tv 부산DATA방송 · 자치구 재정점검';
-                headline.innerHTML = `${d.name} 총예산 ${d.budgetTotal} 중 ${d.budgetRate}% 집행<br>사회복지 예산 비중 ${d.welfareBudgetRatio} 달해`;
-                c1.textContent = `전체 세출예산 ${d.budgetTotal} 규모 편성·운용`;
-                c2.textContent = `사회복지 분야 예산 비중 ${d.welfareBudgetRatio} 차지`;
-                c3.textContent = `연말 이월·불용 추정률 ${d.unspentEst} 최소화 과제`;
+                headline.innerHTML = `${d.name} 총예산 ${d.budgetTotal} 중 ${d.budgetRate}% 집행<br>사회복지 ${bs.welfare.rate}% · 산업개발 ${bs.economy.rate}%`;
+                c1.textContent = `사회복지·보건 ${bs.welfare.allocated.toLocaleString()}억 편성 (집행률 ${bs.welfare.rate}%)`;
+                c2.textContent = `산업·교통·지역개발 ${bs.economy.allocated.toLocaleString()}억 (집행률 ${bs.economy.rate}%)`;
+                c3.textContent = `주요사업 '${d.keyProjects[0].name}' 등 연내 집행 점검`;
                 boxVal.textContent = d.budgetRate.toFixed(1) + '%';
                 boxLabel.textContent = '2026 예산 집행률';
                 boxAvg.textContent = '84.5%';
@@ -1462,7 +2156,7 @@ ${customAngle ? `특히 다음 취재 관점을 반드시 반영하세요: "${cu
                 headline.innerHTML = `${d.name} 민생·복지 안전망 지수 ${d.welfareScore}점<br>긴급복지 ${d.emergencySupport} 지원으로 위기가구 보호`;
                 c1.textContent = `관내 취약계층 인구 비율 ${d.vulnRatio} 집중 관리`;
                 c2.textContent = `올해 긴급복지 지원 실적 총 ${d.emergencySupport} 달성`;
-                c3.textContent = `민관 협력 지정기탁 연계로 촘촘한 돌봄망 구축`;
+                c3.textContent = `사회복지 예산 ${bs.welfare.allocated.toLocaleString()}억 투입으로 돌봄망 강화`;
                 boxVal.textContent = d.welfareScore.toFixed(1) + '점';
                 boxLabel.textContent = '민생·복지 종합지수';
                 boxAvg.textContent = '79.7점';
