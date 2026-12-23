@@ -134,7 +134,7 @@
 
             <!-- Action Controls -->
             <div class="flex items-center gap-2">
-                <span id="last-updated" class="hidden xl:inline text-xs text-slate-500 font-mono mr-2">SYNC: 2026.12.07 15:43</span>
+                <span id="last-updated" class="hidden xl:inline text-xs text-slate-500 font-mono mr-2">SYNC: 2026.12.23 13:13</span>
                 <button onclick="simulateDataSync()" class="px-3 py-2 rounded-xl bg-gradient-to-b from-white to-slate-100 hover:to-slate-200 text-slate-700 text-xs font-bold border border-slate-300 shadow-xs transition flex items-center gap-1.5">
                     <i id="sync-icon" class="fa-solid fa-rotate text-slate-600"></i>
                     <span>데이터 갱신</span>
@@ -486,7 +486,7 @@
                 </div>
 
                 <!-- Gemini AI Data Journalism Agent Panel -->
-                <div class="glass-panel rounded-2xl p-5 relative overflow-hidden">
+                <div class="glass-panel rounded-2xl p-5 relative overflow-hidden" id="ai-agent-panel">
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2.5">
                             <div class="w-8 h-8 rounded-lg bg-slate-200 border border-slate-300 flex items-center justify-center text-slate-700">
@@ -550,6 +550,40 @@
                 </div>
             </div>
         </div>
+
+        <!-- ========================================================================= -->
+        <!-- NEW SECTION: RECENT BUSAN PUBLIC DATA JOURNALISM & REPORTING CASES        -->
+        <!-- ========================================================================= -->
+        <section class="glass-panel rounded-2xl p-5" id="recent-cases-section">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-200">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold tracking-wider uppercase">Archive · 최근 1~3개월</span>
+                        <h2 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-newspaper text-slate-700"></i>
+                            <span>부산 공공데이터 활용 주요 보도·분석 사례</span>
+                        </h2>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">
+                        2026년 10월~12월 기준 언론·공공기관에서 부산 관련 데이터를 활용해 발표한 대표 보도·인포그래픽 사례입니다. 카드를 클릭하면 AI 취재 관점이 상단에 자동 연동됩니다.
+                    </p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap items-center gap-1.5 bg-slate-200/80 p-1 rounded-xl border border-slate-300">
+                    <button onclick="filterCases('all')" id="case-filter-all" class="case-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-white shadow-2xs transition">전체</button>
+                    <button onclick="filterCases('population')" id="case-filter-population" class="case-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">인구·소멸</button>
+                    <button onclick="filterCases('economy')" id="case-filter-economy" class="case-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">경제·고용</button>
+                    <button onclick="filterCases('data')" id="case-filter-data" class="case-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">데이터·AX</button>
+                </div>
+            </div>
+
+            <!-- Cases List Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" id="recent-cases-grid">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </section>
+
     </main>
 
     <!-- Full Budget Details Modal -->
@@ -666,7 +700,7 @@
                     <!-- CG Footer -->
                     <div class="flex items-center justify-between text-[11px] font-semibold opacity-75 relative z-10">
                         <span>자료: 행정안전부 · 통계청 KOSIS · 지방재정365</span>
-                        <span id="cg-date">2026. 12. 07 기준</span>
+                        <span id="cg-date">2026. 12. 23 기준</span>
                     </div>
                 </div>
             </div>
@@ -1080,13 +1114,104 @@
             }
         ];
 
+        // =========================================================================
+        // 1-B. RECENT BUSAN PUBLIC DATA REPORTING CASES (2026.10 ~ 2026.12)
+        // =========================================================================
+        const recentDataCases = [
+            {
+                id: 'case-1',
+                date: '2026.12.23',
+                category: 'population',
+                categoryLabel: '인구·소멸',
+                badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
+                source: '복지타임즈/부산시 주민등록통계',
+                title: '〔심층기획〕 부산 인구 322만 명 시대, 도시의 지도가 바뀐다',
+                summary: '2026년 11월 기준 부산 인구는 전년 대비 1만 9,517명 감소(-0.6%)하며 322만 4천 명 선으로 축소. 원도심 공동화와 서부산·기장군 양극화 심화 데이터 분석.',
+                dataUsed: '행안부 주민등록 인구통계 (2025.11~2026.11)',
+                districtHint: 'yeongdo',
+                aiAngle: '부산 인구 322만 명 붕괴 위기 보도 연계, 영도구 등 원도심 인구 감소와 강서·기장 양극화 데이터 비교 분석',
+                url: 'https://www.wbcb.co.kr/news/articleView.html?idxno=108780'
+            },
+            {
+                id: 'case-2',
+                date: '2026.12.16',
+                category: 'economy',
+                categoryLabel: '경제·고용',
+                badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                source: '동남지방데이터청 인포그래픽',
+                title: '2026년 11월 동남권 고용동향 및 소비자물가동향 시각화',
+                summary: '부산·울산·경남의 최신 고용률·실업률·취업자 수 변동과 장바구니 체감 물가 지표를 한눈에 파악할 수 있는 인포그래픽 보도자료.',
+                dataUsed: '통계청 KOSIS 경제활동인구조사 · 소비자물가조사',
+                districtHint: 'busanjin',
+                aiAngle: '2026년 11월 동남권 고용동향 및 물가동향 인포그래픽 연계, 부산 주요 상권 자영업 체감경기 진단',
+                url: 'https://mods.go.kr/menu.es?mid=a60302000000'
+            },
+            {
+                id: 'case-3',
+                date: '2026.12.08',
+                category: 'economy',
+                categoryLabel: '경제·고용',
+                badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                source: '동남지방데이터청',
+                title: '데이터로 읽는 동남권 기업 10년의 궤적',
+                summary: '최근 10년간 부산을 포함한 동남권 사업체 생멸률, 종사자 규모 변화, 주력 산업 구조 재편 추이를 장기 시계열 데이터로 조명.',
+                dataUsed: '전국사업체조사 · 기업생멸행정통계',
+                districtHint: 'gangseo',
+                aiAngle: '동남권 기업 10년 궤적 데이터 기반, 부산 강서구 등 신산업 거점의 고용 창출력과 소상공인 폐업률 대조',
+                url: 'https://mods.go.kr/menu.es?mid=a60302000000'
+            },
+            {
+                id: 'case-4',
+                date: '2026.11.26',
+                category: 'data',
+                categoryLabel: '데이터·AX',
+                badgeColor: 'bg-sky-100 text-sky-800 border-sky-200',
+                source: '로컬세계 / 부산시',
+                title: "부산시, 데이터로 여는 혁신의 미래 '부산 데이터 주간 2026' 개최",
+                summary: '미래·비즈니스·공공/인프라·해양/물류 4개 분야 12개 강연을 통해 부산 공공데이터 개방 성과와 AI 전환(AX) 우수 사례 공유.',
+                dataUsed: '부산시 Big-데이터웨이브 · 공공·해양물류 데이터',
+                districtHint: 'haeundae',
+                aiAngle: '부산 데이터 주간 2026 주요 성과 연계, 공공데이터와 AI를 활용한 지역 현안 해결 및 방송 저널리즘 적용 방안',
+                url: 'https://localsegye.co.kr/news/view/1065609469477195'
+            },
+            {
+                id: 'case-5',
+                date: '2026.10.28',
+                category: 'data',
+                categoryLabel: '데이터·AX',
+                badgeColor: 'bg-sky-100 text-sky-800 border-sky-200',
+                source: '부산광역시 · 부산테크노파크',
+                title: '2026 데이터 활용 우수사례 공모전 및 Big Data 활용 대회 본선',
+                summary: '부산 빅데이터혁신센터 오픈랩 데이터와 Big-데이터웨이브를 활용해 도시문제·교통·복지 현안을 푼 14개 본선 팀의 분석 결과 발표.',
+                dataUsed: '부산 빅데이터혁신센터 오픈랩 미개방·공공데이터',
+                districtHint: 'saha',
+                aiAngle: '2026년 부산 데이터 활용 우수사례 공모전 연계, 사하구 등 지역 생활 현안을 데이터로 해결하는 시민참여형 모델 조명',
+                url: 'https://www.dxchallenge.co.kr/events/2026-big-data-poster'
+            },
+            {
+                id: 'case-6',
+                date: '2026.10.07',
+                category: 'population',
+                categoryLabel: '인구·소멸',
+                badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
+                source: '부산희망저널',
+                title: "부산 인구감소지역 5년 만에 재지정… 금정구 새로 포함, 동구는 '인구활력+지역'",
+                summary: '행안부 재지정 결과 부산 인구감소지역이 금정·서·영도구 등 4곳으로 확대되고 북구가 관심지역에 신규 진입. 동구는 기존 지원 유지.',
+                dataUsed: '행정안전부 인구감소지역 지수 (2026 재지정)',
+                districtHint: 'geumjeong',
+                aiAngle: '금정구 인구감소지역 신규 지정 및 동구 인구활력+지역 전환 분석, 자치구별 맞춤형 대응 예산 집행 점검',
+                url: 'https://www.busanhopejournal.kr/3017'
+            }
+        ];
+
         // Application State
         let currentMode = 'extinction'; // 'extinction' | 'budget' | 'economySafety'
-        let currentAgeFilter = 'all'; // 'all' | 'welfareScore' | 'vulnRatio' | 'female2039' | 'fertilityRate' | 'youthNetFlow' | 'singleHousehold' | 'emptyHouse' | 'youthChild' | 'youngAdult' | 'middleAged' | 'senior'
-        let currentEconFilter = 'vitalityScore'; // 'vitalityScore' | 'employmentRate' | 'bizClosureRate' | 'safetyIndex' | 'transitScore'
-        let currentBudgetSector = 'all'; // 'all' | 'welfare' | 'economy' | 'culture' | 'admin'
+        let currentAgeFilter = 'all';
+        let currentEconFilter = 'vitalityScore';
+        let currentBudgetSector = 'all';
+        let currentCaseFilter = 'all';
         let selectedDistrictId = 'yeongdo';
-        let currentAiFormat = 'report'; // 'report' | 'shortform' | 'insight'
+        let currentAiFormat = 'report';
         let comparisonChart = null;
         let trendChart = null;
         let cgThemeIndex = 0;
@@ -1149,6 +1274,7 @@
         // =========================================================================
         window.addEventListener('DOMContentLoaded', () => {
             renderAll();
+            renderRecentCases();
         });
 
         function renderAll() {
@@ -1185,6 +1311,89 @@
             renderComparisonChart();
             renderTrendChart();
             generateFallbackScript();
+        }
+
+        // =========================================================================
+        // 2-B. RECENT REPORTING CASES RENDER & INTERACTION
+        // =========================================================================
+        function filterCases(category) {
+            currentCaseFilter = category;
+            document.querySelectorAll('.case-filter-btn').forEach(btn => {
+                btn.className = 'case-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+            });
+            const activeBtn = document.getElementById(`case-filter-${category}`);
+            if (activeBtn) {
+                activeBtn.className = 'case-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-white shadow-2xs transition';
+            }
+            renderRecentCases();
+        }
+
+        function renderRecentCases() {
+            const grid = document.getElementById('recent-cases-grid');
+            if (!grid) return;
+
+            const filtered = currentCaseFilter === 'all'
+                ? recentDataCases
+                : recentDataCases.filter(c => c.category === currentCaseFilter);
+
+            grid.innerHTML = filtered.map(c => `
+                <article class="bg-white rounded-xl p-4 border border-slate-200 hover:border-slate-400 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${c.badgeColor}">${c.categoryLabel}</span>
+                            <span class="text-[11px] font-mono text-slate-500 font-semibold">${c.date}</span>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-slate-900 leading-snug mb-1.5">${c.title}</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${c.summary}</p>
+                    </div>
+                    <div class="space-y-2.5 pt-2.5 border-t border-slate-100">
+                        <div class="text-[11px] text-slate-500">
+                            <div class="flex items-center gap-1.5 truncate">
+                                <i class="fa-solid fa-database text-slate-400"></i>
+                                <span class="truncate"><strong class="text-slate-700">활용 데이터:</strong> ${c.dataUsed}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 mt-0.5">
+                                <i class="fa-solid fa-bullhorn text-slate-400"></i>
+                                <span><strong class="text-slate-700">출처:</strong> ${c.source}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="applyCaseToAi('${c.id}')" class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+                                <span>AI 취재 관점 연동</span>
+                            </button>
+                            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-[11px] font-bold transition flex items-center gap-1">
+                                <span>원문</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function applyCaseToAi(caseId) {
+            const target = recentDataCases.find(c => c.id === caseId);
+            if (!target) return;
+
+            if (target.districtHint) {
+                selectedDistrictId = target.districtHint;
+            }
+            if (target.category === 'economy') {
+                currentMode = 'economySafety';
+            } else if (target.category === 'population') {
+                currentMode = 'extinction';
+            }
+            renderAll();
+
+            const input = document.getElementById('ai-angle-input');
+            input.value = target.aiAngle;
+            const panel = document.getElementById('ai-agent-panel');
+            if (panel) {
+                panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            generateAiJournalism();
+            showToast(`보도 사례 관점이 AI 에이전트에 연동되었습니다.`);
         }
 
         function setAgeFilter(ageKey) {
@@ -2567,7 +2776,6 @@ ${projectDetails}
             canvas.height = 1080;
             const ctx = canvas.getContext('2d');
 
-            // Background Gradient matching active theme
             const grad = ctx.createLinearGradient(0, 0, 1920, 1080);
             grad.addColorStop(0, theme.stops[0]);
             grad.addColorStop(0.55, theme.stops[1]);
@@ -2575,7 +2783,6 @@ ${projectDetails}
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, 1920, 1080);
 
-            // B tv Logo Pill Top Right
             ctx.fillStyle = '#E11D48';
             ctx.beginPath();
             ctx.roundRect(1480, 75, 110, 54, 14);
@@ -2588,7 +2795,6 @@ ${projectDetails}
             ctx.font = 'bold 28px "Noto Sans KR", sans-serif';
             ctx.fillText('부산DATA방송', 1610, 112);
 
-            // Top Badge
             ctx.fillStyle = theme.badgeSolid;
             ctx.beginPath();
             ctx.roundRect(100, 80, 520, 56, 28);
@@ -2598,7 +2804,6 @@ ${projectDetails}
             ctx.font = 'bold 26px "Noto Sans KR", sans-serif';
             ctx.fillText(document.getElementById('cg-badge').textContent, 132, 117);
 
-            // Headline
             ctx.fillStyle = theme.isDark ? '#FFFFFF' : '#1E293B';
             ctx.font = '900 56px "Noto Sans KR", sans-serif';
             const lines = document.getElementById('cg-headline').innerText.split('\n');
@@ -2606,7 +2811,6 @@ ${projectDetails}
                 ctx.fillText(line, 100, 250 + idx * 78);
             });
 
-            // 3 Summary Cards
             const cardIds = ['cg-card-1', 'cg-card-2', 'cg-card-3'];
             cardIds.forEach((id, i) => {
                 const y = 450 + i * 125;
@@ -2620,7 +2824,6 @@ ${projectDetails}
                 ctx.fillText('•  ' + document.getElementById(id).innerText.trim(), 135, y + 60);
             });
 
-            // Right Highlight Card
             ctx.fillStyle = theme.isDark ? 'rgba(15,23,42,0.88)' : 'rgba(255,255,255,0.88)';
             ctx.beginPath();
             ctx.roundRect(1200, 260, 620, 580, 32);
@@ -2641,7 +2844,6 @@ ${projectDetails}
 
             ctx.fillText(`부산 평균: ${document.getElementById('cg-box-avg').textContent}  |  변동: ${document.getElementById('cg-box-diff').textContent}`, 1510, 720);
 
-            // Download Link Trigger
             const link = document.createElement('a');
             link.download = `Btv_부산DATA방송_CG_${d.name}_${currentMode}.png`;
             link.href = canvas.toDataURL('image/png');
